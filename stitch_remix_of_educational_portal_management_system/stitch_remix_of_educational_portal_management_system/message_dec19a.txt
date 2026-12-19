@@ -1,0 +1,469 @@
+Design a complete, modern, professional school management web application named EduGestion.
+
+PROJECT OBJECTIVE
+Build a comprehensive school management platform for administrators, teachers and students. Generate every interface described below, not just a homepage or dashboard.
+
+TECHNOLOGY
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui
+- Lucide icons
+- React Router
+
+LANGUAGE
+All visible interface text, navigation labels, forms, buttons, notifications and messages must be in French.
+
+DESIGN SYSTEM
+- Modern, professional educational SaaS interface.
+- Clean and minimalist design.
+- Primary color: deep blue.
+- Secondary color: emerald green.
+- Light neutral backgrounds.
+- Consistent typography, spacing and visual hierarchy.
+- Responsive design for desktop, tablet and mobile.
+- Collapsible sidebar navigation.
+- Top navigation bar with notifications and user profile.
+- Reusable tables, forms, charts, dialogs and dropdowns.
+- Support light and dark modes.
+- Use realistic fictional French-language school data.
+- Avoid excessive gradients, decorations and animations.
+
+GLOBAL APPLICATION STRUCTURE
+
+Create three separate role-based spaces inside one application:
+1. Administrateur
+2. Enseignant
+3. Élève
+
+Each role must have its own dashboard, navigation menu, permissions and relevant interfaces, while sharing the same visual design system.
+
+=================================
+1. AUTHENTIFICATION
+=================================
+
+Generate the following interfaces:
+
+- Page de connexion
+  - Adresse email
+  - Mot de passe
+  - Afficher/masquer le mot de passe
+  - Se connecter
+  - Mot de passe oublié
+
+- Page d'inscription
+  - Nom
+  - Prénom
+  - Email
+  - Mot de passe
+  - Confirmation du mot de passe
+  - Demande de création de compte
+  - The user cannot grant themselves administrator permissions.
+
+- Confirmation de demande d'inscription
+- Activation du compte
+- Mot de passe oublié
+- Réinitialisation du mot de passe
+- Page accès non autorisé (403)
+- Page introuvable (404)
+
+After login, redirect users to their respective dashboards according to their assigned roles.
+
+=================================
+2. ESPACE ADMINISTRATEUR
+=================================
+
+Create every interface listed below.
+
+A. Tableau de bord
+
+Display:
+- Nombre total d'élèves
+- Nombre total d'enseignants
+- Nombre de classes
+- Nombre de matières
+- Taux de présence
+- Évolution des inscriptions
+- Statistiques des absences
+- Répartition des élèves par niveau
+- Activités récentes
+- Prochaines séances
+
+Use charts, statistic cards and relevant tables.
+
+B. Gestion des utilisateurs
+
+- Liste des utilisateurs
+- Recherche et filtrage par rôle et statut
+- Ajouter un utilisateur
+- Modifier un utilisateur
+- Activer/désactiver un compte
+- Attribuer un rôle
+- Gérer les demandes d'inscription
+- Détails d'un utilisateur
+
+C. Gestion des élèves
+
+- Liste complète des élèves
+- Tableau avec matricule, nom, prénom, email, classe et statut
+- Recherche
+- Filtrage par classe, niveau, filière et statut
+- Pagination
+- Ajouter un élève
+- Modifier un élève
+- Consulter le profil détaillé
+- Historique des inscriptions
+- Historique des notes
+- Historique des absences
+- Confirmation de désactivation
+
+D. Gestion des enseignants
+
+- Liste des enseignants
+- Ajouter un enseignant
+- Modifier un enseignant
+- Profil détaillé
+- Spécialité
+- Matières enseignées
+- Classes affectées
+- Emploi du temps individuel
+- Recherche et filtres
+
+E. Gestion académique
+
+Create dedicated management screens for:
+
+- Niveaux
+- Filières
+- Classes
+- Matières
+- Années scolaires
+- Périodes académiques
+- Salles
+
+Each management screen must include:
+- List view
+- Create form
+- Edit form
+- Details view
+- Delete or archive confirmation
+- Search
+- Filters
+- Pagination when appropriate
+
+Class details must display enrolled students and assigned teachers and subjects.
+
+F. Gestion des inscriptions
+
+- Liste des inscriptions
+- Inscrire un élève à une classe
+- Sélectionner une année scolaire
+- Modifier une inscription
+- Transférer un élève
+- Historique des inscriptions
+- Statut de l'inscription
+
+G. Gestion des affectations
+
+- Liste des affectations
+- Affecter un enseignant à une matière et une classe
+- Sélectionner l'enseignant
+- Sélectionner la matière
+- Sélectionner la classe
+- Définir le coefficient de la matière
+- Modifier ou retirer une affectation
+
+H. Gestion des emplois du temps
+
+Create a complete interactive calendar.
+
+- Weekly and daily views
+- Timetable by class
+- Timetable by teacher
+- Timetable by classroom
+- Create a course session
+- Edit a course session
+- Cancel a session
+- Select teacher, subject, class, room and time
+- Visually display scheduling conflicts
+- Filter by academic year and date
+
+I. Suivi des notes
+
+- General grade overview
+- Filter by class, subject, student and academic period
+- Individual student grade details
+- Subject averages
+- General averages
+- Searchable grade records
+
+The administrator supervises grades without modifying teachers' results directly.
+
+J. Suivi des absences
+
+- General attendance dashboard
+- Attendance records table
+- Absences and delays statistics
+- Filter by student, class, date and status
+- Individual attendance history
+
+K. Gestion des bulletins
+
+- List of report cards
+- Filter by class, academic year and period
+- Generate report cards
+- Detailed report card preview
+- Display subjects, grades, coefficients and averages
+- Display attendance summary
+- Draft and published statuses
+- Publish report cards
+- Download as PDF interface
+
+=================================
+3. ESPACE ENSEIGNANT
+=================================
+
+A. Tableau de bord enseignant
+
+Display:
+- Mes classes
+- Mes matières
+- Séances du jour
+- Évaluations récentes
+- Prochains cours
+- Notes à compléter
+- Résumé de l'assiduité
+
+B. Mes classes
+
+- List of assigned classes
+- Class details
+- Student list
+- Student search
+- Academic information for assigned classes only
+
+C. Mes matières
+
+- Assigned subjects
+- Associated classes
+- Subject coefficients
+
+D. Mon emploi du temps
+
+- Weekly personal calendar
+- Daily view
+- Course details
+- Classroom information
+
+E. Gestion des évaluations
+
+- List of evaluations
+- Create an evaluation
+- Edit an evaluation
+- Select assigned class and subject
+- Evaluation title
+- Evaluation type
+- Evaluation date
+- Academic period
+- Grade scale
+- Coefficient
+
+F. Gestion des notes
+
+Create an efficient grade-entry interface.
+
+- Select class
+- Select subject
+- Select evaluation
+- Display enrolled students in a table
+- Editable grade input for each student
+- Validate grades according to the evaluation scale
+- Distinguish missing grades from zero
+- Save grades
+- Modify existing grades
+- Display subject averages
+
+G. Gestion des absences
+
+Create an attendance register.
+
+- Select scheduled course session
+- Display enrolled students
+- Attendance status:
+  Présent / Absent / Retard
+- Add justification or observation
+- Mark all students present
+- Save attendance
+- Consult attendance history
+
+H. Ressources pédagogiques
+
+- List of uploaded documents
+- Upload course materials
+- Document title
+- Description
+- Select class and subject
+- File upload area
+- Edit or delete documents
+- Preview and download documents
+
+I. Gestion des devoirs
+
+- List of assignments
+- Create and publish homework
+- Title and instructions
+- Target class and subject
+- Due date
+- Optional attached document
+- Edit or remove homework
+
+Teachers can only manage classes, students, subjects and sessions assigned to them.
+
+=================================
+4. ESPACE ÉLÈVE
+=================================
+
+A. Tableau de bord élève
+
+Display:
+- Moyenne générale
+- Prochains cours
+- Notes récentes
+- Nombre d'absences
+- Devoirs à venir
+- Ressources récentes
+
+B. Mon emploi du temps
+
+- Weekly calendar
+- Daily lessons
+- Subject
+- Teacher
+- Classroom
+- Session times
+
+C. Mes matières
+
+- List of enrolled subjects
+- Associated teachers
+- Subject coefficients
+
+D. Mes notes
+
+- Grades table
+- Subject
+- Evaluation title
+- Obtained grade
+- Evaluation scale
+- Coefficient
+- Date
+- Subject average
+- General average
+- Filter by subject and academic period
+- Academic performance charts
+
+E. Mes bulletins
+
+- List of published report cards
+- Select academic year and period
+- Detailed academic report
+- Subject averages
+- Coefficients
+- General average
+- Attendance summary
+- Download PDF button
+
+F. Mes absences
+
+- Attendance history
+- Date and course
+- Présent / Absent / Retard status
+- Justification information
+- Total absences and delays
+- Attendance rate
+- Date and status filters
+
+G. Ressources pédagogiques
+
+- List of available course documents
+- Categorization by subject
+- Search and filters
+- Document preview
+- Download button
+
+H. Mes devoirs
+
+- List of published assignments
+- Subject and teacher
+- Instructions
+- Deadline
+- Attached documents
+
+Students have read-only access to their own academic information.
+
+=================================
+5. INTERFACES COMMUNES
+=================================
+
+Create shared interfaces for:
+- Mon profil
+- Modifier le mot de passe
+- Déconnexion
+- Notifications and status messages
+- Loading skeletons
+- Empty states
+- Form validation errors
+- Confirmation dialogs
+- Success and error toasts
+- Responsive navigation
+
+=================================
+6. TECHNICAL REQUIREMENTS
+=================================
+
+Structure the frontend using reusable components.
+
+Shared components:
+- Sidebar
+- Navbar
+- DashboardLayout
+- DataTable
+- SearchBar
+- FilterPanel
+- Pagination
+- ConfirmDialog
+- StatCard
+- Calendar
+- FileUpload
+- LoadingSkeleton
+- EmptyState
+
+Use role-based navigation:
+- /admin/*
+- /enseignant/*
+- /eleve/*
+
+Every displayed interface must be consistent with the corresponding user permissions.
+
+Make all navigation links, tabs, forms, filters, dialogs and interface actions functional wherever possible using realistic mock data.
+
+Ensure the design is ready for future integration with:
+- Spring Boot REST APIs
+- Spring Security JWT authentication
+- Oracle SQL database
+
+Do not implement a separate backend or replace the planned Spring Boot backend.
+
+Use a modular frontend structure where each feature has its own pages, components, types, hooks and API services.
+
+FINAL DELIVERABLE
+
+Generate a complete multi-screen frontend prototype, covering every interface specified in this prompt.
+
+Do not stop after generating the three dashboards.
+
+Generate all management pages, details pages, forms, tables, calendar screens, dialogs, authentication pages and relevant interaction states.
+
+Maintain one coherent design system across all screens.
+
+Prioritize usable, realistic interfaces suitable for a professional school administration application.

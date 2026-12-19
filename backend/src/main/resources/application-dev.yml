@@ -1,0 +1,9 @@
+server:
+  address: 127.0.0.1
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/school;MODE=Oracle
+    username: sa
+    password: ""
+school:
+  password: ${ADMIN_PASSWORD:Campus-Local-2026}

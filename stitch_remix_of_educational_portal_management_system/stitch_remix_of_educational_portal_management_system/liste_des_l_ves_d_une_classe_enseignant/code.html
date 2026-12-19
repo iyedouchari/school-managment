@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste des élèves d&#39;une classe — Enseignant — EduGestion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4A',
+        'warning': '#A23F13',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#82F5C1',
+        'light-on-secondary-container': '#002114',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#380D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1A1B22',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DAD9E3',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F2FC',
+        'light-surface-container': '#EEEDF7',
+        'light-surface-container-high': '#E8E7F1',
+        'light-surface-container-highest': '#E3E1EB',
+        'light-on-surface': '#1A1B22',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#2F3037',
+        'light-inverse-on-surface': '#F1F0FA',
+        'light-inverse-primary': '#B8C4FF',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#68DBA9',
+        'dark-on-secondary': '#003825',
+        'dark-secondary-container': '#005137',
+        'dark-on-secondary-container': '#BEFFDC',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#802A00',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#12131A',
+        'dark-on-background': '#E3E1EB',
+        'dark-surface': '#12131A',
+        'dark-surface-dim': '#12131A',
+        'dark-surface-bright': '#383940',
+        'dark-surface-container-lowest': '#0D0E14',
+        'dark-surface-container-low': '#1A1B22',
+        'dark-surface-container': '#1E1F26',
+        'dark-surface-container-high': '#282A31',
+        'dark-surface-container-highest': '#33343C',
+        'dark-on-surface': '#E3E1EB',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E3E1EB',
+        'dark-inverse-on-surface': '#2F3037',
+        'dark-inverse-primary': '#3755C3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside id="sidebar" class="w-[260px] shrink-0 min-h-[1024px] border-r border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-low flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm overflow-hidden">
+            <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+            </div>
+            <span class="sidebar-label font-title text-title-lg whitespace-nowrap">EduGestion</span>
+          </div>
+          <button id="collapse-sidebar" type="button" aria-label="Réduire le menu" class="p-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav class="p-gutter-sm flex flex-col gap-gutter-xs" aria-label="Navigation Enseignant">
+          <p class="sidebar-label px-3 py-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Espace Enseignant</p>
+          <a href="../teacher-dashboard/EnseignantDashboard.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label">Tableau de bord</span>
+          </a>
+          <a href="../teacher-classes/MesClasses.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-light-primary/10 text-light-primary dark:bg-dark-primary/15 dark:text-dark-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-label">Mes classes</span>
+          </a>
+          <a href="../teacher-subjects/MesMatieres.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-label">Mes matières</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">calendar_today</span>
+            <span class="sidebar-label">Mon emploi du temps</span>
+          </a>
+
+          <p class="sidebar-label px-3 pt-3 pb-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Pédagogie</p>
+          <a href="../teacher-evaluations/ListeEvaluations.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">quiz</span>
+            <span class="sidebar-label">Évaluations</span>
+          </a>
+          <a href="../teacher-grades-entry/SaisieModificationNotes.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">edit_note</span>
+            <span class="sidebar-label">Saisie des notes</span>
+          </a>
+          <a href="../teacher-absences/GestionAbsences.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-label">Appel &amp; absences</span>
+          </a>
+          <a href="../teacher-resources/GestionRessources.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">folder_open</span>
+            <span class="sidebar-label">Ressources pédagogiques</span>
+          </a>
+          <a href="../teacher-homework/GestionDevoirs.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-body-md">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-label">Devoirs</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+        <a href="../shared-profile/MonProfilEtLayout.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low font-body text-body-md">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">person</span>
+          <span class="sidebar-label">Mon profil</span>
+        </a>
+        <a href="../auth-login/Connexion.html" class="flex items-center gap-gutter-sm px-3 py-2 rounded text-light-error dark:text-dark-error hover:bg-light-error-container/40 font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label">Déconnexion</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 px-gutter-lg border-b border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../teacher-classes/MesClasses.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Mes classes</span>
+          </a>
+          <span class="text-light-outline-variant dark:text-dark-outline-variant">/</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Terminale S1</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" type="button" aria-label="Basculer le thème" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-label text-label-md">TB</div>
+            <div class="hidden sm:flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Thomas Bernard</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Mathématiques</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Terminale S1 — Liste des élèves</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              32 élèves inscrits • Mathématiques (Coeff. 7) • Moyenne de classe : 12,80 / 20
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../teacher-attendance-register/RegistrePresenceSeance.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface dark:border-dark-outline-variant dark:bg-dark-surface-container dark:text-dark-on-surface font-label text-label-lg">
+              <span>Faire l&#39;appel</span>
+            </a>
+            <a href="../teacher-grades-entry/SaisieModificationNotes.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_note</span>
+              <span>Saisir des notes</span>
+            </a>
+          </div>
+        </div>
+
+        <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="relative w-full sm:w-80">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input type="search" placeholder="Rechercher un élève..." class="w-full pl-9 pr-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container-low font-body text-body-md">
+            </div>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">5 élèves affichés sur 32</span>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th class="py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Matricule</th>
+                  <th class="py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Élève</th>
+                  <th class="py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</th>
+                  <th class="py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Moyenne Maths</th>
+                  <th class="py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">Absences</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums">ELV-2026-0142</td>
+                  <td class="py-3 px-3 font-label text-label-lg">Camille Laurent</td>
+                  <td class="py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">camille.laurent@edugestion.fr</td>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary">16,25 / 20</td>
+                  <td class="py-3 px-3 font-mono text-body-sm tabular-nums text-right">0</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums">ELV-2026-0214</td>
+                  <td class="py-3 px-3 font-label text-label-lg">Inès Benali</td>
+                  <td class="py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ines.benali@edugestion.fr</td>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary">17,40 / 20</td>
+                  <td class="py-3 px-3 font-mono text-body-sm tabular-nums text-right">1</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums">ELV-2026-0158</td>
+                  <td class="py-3 px-3 font-label text-label-lg">Théo Girard</td>
+                  <td class="py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">theo.girard@edugestion.fr</td>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums text-right">11,50 / 20</td>
+                  <td class="py-3 px-3 font-mono text-body-sm tabular-nums text-right text-light-tertiary dark:text-dark-tertiary">3</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums">ELV-2026-0176</td>
+                  <td class="py-3 px-3 font-label text-label-lg">Manon Mercier</td>
+                  <td class="py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">manon.mercier@edugestion.fr</td>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums text-right">13,20 / 20</td>
+                  <td class="py-3 px-3 font-mono text-body-sm tabular-nums text-right">0</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums">ELV-2026-0201</td>
+                  <td class="py-3 px-3 font-label text-label-lg">Nathan Chevalier</td>
+                  <td class="py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">nathan.chevalier@edugestion.fr</td>
+                  <td class="py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-tertiary dark:text-dark-tertiary">09,10 / 20</td>
+                  <td class="py-3 px-3 font-mono text-body-sm tabular-nums text-right text-light-error dark:text-dark-error">4</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      document.documentElement.classList.toggle('dark');
+    });
+    const sidebar = document.getElementById('sidebar');
+    document.getElementById('collapse-sidebar').addEventListener('click', function () {
+      const collapsed = sidebar.classList.toggle('w-[72px]');
+      sidebar.classList.toggle('w-[260px]', !collapsed);
+      document.querySelectorAll('.sidebar-label').forEach(function (el) { el.hidden = collapsed; });
+    });
+  </script>
+
+
+</body></html>

@@ -1,0 +1,26 @@
+package com.school.management.bulletin.controller;
+
+import com.school.management.auth.service.AuthService;
+import com.school.management.bulletin.dto.BulletinDto;
+import com.school.management.bulletin.entity.Bulletin;
+import com.school.management.bulletin.service.BulletinService;
+import com.school.management.common.controller.CrudController;
+import jakarta.validation.Valid;
+import java.util.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/bulletins")
+public class BulletinController extends CrudController<Bulletin,BulletinDto> {
+    private final BulletinService service;
+    public BulletinController(AuthService accounts,BulletinService service){
+        super(accounts,service);
+        this.service=service;
+    }
+    @PostMapping("/lot")
+    public void reports(@AuthenticationPrincipal Jwt jwt,@RequestBody @Valid List<@Valid BulletinDto> records){
+        service.batch(accounts.current(jwt),records);
+    }
+}

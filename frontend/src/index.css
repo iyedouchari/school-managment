@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+@import '@fontsource/alata/latin-400.css';
+@import '@fontsource/instrument-sans/latin-400.css';
+@import '@fontsource/instrument-sans/latin-600.css';
+@import '@fontsource/spline-sans-mono/latin-500.css';
+@import 'material-symbols/outlined.css';
+@config "./assets/stitch/theme.js";
+@source "./assets/stitch";
+@custom-variant dark (&:where(.dark, .dark *));
+@layer base {
+  body {
+    @apply bg-light-surface-container-low text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased text-body-md;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  a:hover,
+  button:hover:not(:disabled) {
+    filter: brightness(0.92);
+  }
+  h2 {
+    @apply font-title text-title-lg;
+  }
+  th,
+  td {
+    vertical-align: middle;
+  }
+  td {
+    min-width: 5rem;
+  }
+  th {
+    white-space: nowrap;
+  }
+  input,
+  select,
+  textarea,
+  article,
+  section,
+  form,
+  label,
+  main > div {
+    min-width: 0;
+  }
+  select {
+    max-width: 100%;
+  }
+  article,
+  td {
+    overflow-wrap: anywhere;
+  }
+  main {
+    min-width: 0;
+  }
+  :focus-visible {
+    outline: 2px solid #6380da;
+    outline-offset: 2px;
+  }
+}
+.material-symbols-outlined {
+  font-size: 20px;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: middle;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sidebar.collapsed {
+  display: none;
+}
+.veil {
+  @apply fixed inset-0 z-40 bg-black/40 grid place-items-center;
+}
+.editor {
+  @apply rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container p-6 grid gap-4 overflow-y-auto;
+  max-height: 90dvh;
+  width: min(92vw, 480px);
+}
+.editor label {
+  @apply grid gap-1;
+}
+.editor :is(input, select, textarea) {
+  @apply border rounded border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-3 py-2 w-full;
+}
+.editor input[type='checkbox'] {
+  width: auto;
+  justify-self: start;
+}
+.editor [role='alert'] {
+  color: #ba1a1a;
+}
+@media (max-width: 1023px) {
+  .sidebar {
+    display: none;
+  }
+  .sidebar.opened {
+    display: flex;
+    position: fixed;
+    z-index: 30;
+    left: 0;
+  }
+}
+@media (max-width: 640px) {
+  main[class],
+  header[class],
+  section[class*='p-gutter'],
+  article[class*='p-gutter'] {
+    padding-inline: 14px;
+  }
+  main h1 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  main section {
+    max-width: 100%;
+  }
+}
+.stitch-action,
+.stitch-action:hover {
+  color: #fff;
+  background: #00288e;
+}
+.dark .stitch-action,
+.dark .stitch-action:hover {
+  background: #b8c4ff;
+  color: #002584;
+}
+.stitch-outline {
+  color: #00288e;
+}
+.dark .stitch-outline {
+  color: #b8c4ff;
+}
+.stitch-outline:hover {
+  background: #00288e12;
+}
+div.flex.justify-between > select,
+div.flex.flex-wrap.justify-between > select {
+  width: auto;
+}
+@media print {
+  aside.sidebar,
+  header,
+  button,
+  nav,
+  [role='status'] {
+    display: none !important;
+  }
+  body,
+  main,
+  article,
+  section {
+    background: white !important;
+    color: black !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  .overflow-x-auto {
+    overflow: visible;
+  }
+  th,
+  td {
+    white-space: normal;
+    min-width: 0;
+    font-size: 10px;
+  }
+}

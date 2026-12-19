@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: school-managment
+  profiles:
+    default: dev
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  error:
+    include-message: never
+school:
+  secret: ${JWT_SECRET:}
+  email: ${ADMIN_EMAIL:admin@school.local}
+  password: ${ADMIN_PASSWORD:}

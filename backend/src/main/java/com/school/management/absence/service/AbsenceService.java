@@ -1,0 +1,37 @@
+package com.school.management.absence.service;
+
+import com.school.management.absence.dto.AbsenceDto;
+import com.school.management.absence.dto.AbsenceEntry;
+import com.school.management.absence.entity.Absence;
+import com.school.management.absence.mapper.AbsenceMapper;
+import com.school.management.absence.repository.AbsenceRepository;
+import com.school.management.common.repository.Catalog;
+import com.school.management.common.service.CrudService;
+import com.school.management.emploidutemps.entity.Seance;
+import com.school.management.utilisateur.entity.Utilisateur;
+import java.util.*;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import static com.school.management.common.validation.Rules.*;
+
+@Service
+@Transactional
+public class AbsenceService extends CrudService<Absence,AbsenceDto> {
+    public AbsenceService(Catalog db,AbsenceRepository repository,AbsenceMapper mapper){
+        super(db,repository,mapper);
+    }
+
+    @Override
+    protected void validate(Utilisateur user,Absence a,Absence old,AbsenceDto input){
+        if(old!=null) require(java.util.Objects.equals(a.seance,old.seance));
+        if(old!=null) require(java.util.Objects.equals(a.inscription,old.inscription));
+        var s=db.get(Seance.class,a.seance);
+        enrolled(a.inscription,s.affectation);
+        require(!s.annulee && Set.of("PRESENT","ABSENT","RETARD").contains(a.statut));
+    }
+    public void batch(Utilisateur user,Long parentId,List<AbsenceEntry> rows){
+        for(var row:rows){
+            save(user,row.id(),new AbsenceDto(row.id(),parentId,row.inscription(),row.statut(),row.justification()));
+        }
+    }
+}

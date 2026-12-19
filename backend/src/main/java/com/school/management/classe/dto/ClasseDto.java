@@ -1,0 +1,11 @@
+package com.school.management.classe.dto;
+
+import jakarta.validation.constraints.*;
+
+public record ClasseDto(
+    Long id,
+    @NotNull Long annee,
+    @NotNull Long niveau,
+    Long filiere,
+    @NotBlank String nom
+) {}

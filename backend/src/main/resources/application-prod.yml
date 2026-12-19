@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+school:
+  secret: ${JWT_SECRET}
+  password: ${ADMIN_PASSWORD}

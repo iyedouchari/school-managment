@@ -1,0 +1,31 @@
+export const navigation: Record<string, string[][]> = {
+  admin: [
+    ['Administration'],
+    ['dashboard', 'dashboard', 'Tableau de bord'],
+    ['Suivi & Bulletins'],
+    ['notes', 'grading', 'Suivi des notes'],
+    ['absences', 'event_busy', 'Suivi des absences'],
+    ['bulletins', 'description', 'Bulletins'],
+  ],
+  enseignant: [
+    ['Espace Enseignant'],
+    ['dashboard', 'dashboard', 'Tableau de bord'],
+    ['mes-classes', 'groups', 'Mes classes'],
+    ['mes-matieres', 'menu_book', 'Mes matières'],
+    ['Pédagogie'],
+    ['evaluations', 'quiz', 'Évaluations'],
+    ['absences', 'fact_check', 'Appel & absences'],
+    ['ressources', 'folder_open', 'Ressources pédagogiques'],
+    ['devoirs', 'assignment', 'Devoirs'],
+  ],
+  eleve: [
+    ['Espace Élève'],
+    ['dashboard', 'dashboard', 'Tableau de bord'],
+    ['matieres', 'menu_book', 'Mes matières'],
+    ['notes', 'grade', 'Mes notes'],
+    ['bulletins', 'description', 'Mes bulletins'],
+    ['absences', 'event_available', 'Mes absences'],
+    ['ressources', 'folder_open', 'Ressources pédagogiques'],
+    ['devoirs', 'assignment', 'Mes devoirs'],
+  ],
+}

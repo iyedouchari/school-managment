@@ -1,0 +1,1524 @@
+{
+  "3": {
+    "source": "connexion_edugestion",
+    "title": "Connexion à votre espace",
+    "main": "flex-1 flex items-center justify-center py-gutter-xl",
+    "sections": [
+      "w-full max-w-[440px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg"
+    ],
+    "inner": [
+      [
+        "flex flex-col gap-gutter-xs",
+        "rounded border border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container px-gutter-md py-3 flex items-center gap-gutter-sm",
+        "flex flex-col gap-gutter-md",
+        "pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm text-center"
+      ]
+    ],
+    "articles": [
+      "w-full max-w-[440px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg"
+    ],
+    "tables": [],
+    "metrics": []
+  },
+  "4": {
+    "source": "consultation_des_notes_administrateur",
+    "title": "Consultation des notes",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-end",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "",
+        "inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface-variant dark:bg-dark-surface-container-high dark:text-dark-on-surface-variant font-label text-label-sm"
+      ],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+      ],
+      [
+        "lg:col-span-2 flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs"
+      ],
+      [
+        "flex flex-wrap items-center justify-between gap-gutter-sm",
+        "w-full overflow-x-auto",
+        "pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between"
+      ]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Matricule",
+          "Élève",
+          "Classe",
+          "Évaluations",
+          "Moyenne générale",
+          "Appréciation",
+          "Action"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-mono-md tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3 font-mono text-body-sm tabular-nums",
+          "py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary",
+          "py-3 px-3",
+          "py-3 px-3 text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": "hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high"
+      }
+    ],
+    "metrics": [
+      [
+        "Moyenne établissement",
+        "analytics",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Évaluations enregistrées",
+        "quiz",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Taux de réussite",
+        "check_circle",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Élèves en alerte",
+        "warning",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ]
+    ]
+  },
+  "5": {
+    "source": "cr_ation_d_une_valuation_enseignant",
+    "title": "Créer une évaluation",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-3xl w-full mx-auto",
+    "sections": [
+      "",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "grid grid-cols-1 sm:grid-cols-2 gap-gutter-md",
+        "flex flex-col gap-gutter-xs",
+        "grid grid-cols-1 sm:grid-cols-3 gap-gutter-md",
+        "grid grid-cols-1 sm:grid-cols-2 gap-gutter-md",
+        "pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-end gap-gutter-sm"
+      ]
+    ],
+    "articles": [],
+    "tables": [],
+    "metrics": []
+  },
+  "6": {
+    "source": "d_tails_d_un_bulletin_l_ve",
+    "title": "Bulletin Scolaire — Trimestre 1",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+      "grid grid-cols-2 lg:grid-cols-4 gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-sm"
+    ],
+    "inner": [
+      [
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col sm:items-end gap-gutter-xs"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md"
+      ],
+      ["font-title text-title-lg", "overflow-x-auto"],
+      [
+        "font-title text-title-lg",
+        "font-body text-body-lg",
+        "pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Matière",
+          "Coef.",
+          "Élève",
+          "Classe",
+          "Min / Max",
+          "Appréciation du professeur"
+        ],
+        "th": [
+          "py-2.5 pr-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-2.5 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 pl-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 pr-4",
+          "py-3 px-3 font-mono text-mono-md text-center tabular-nums",
+          "py-3 px-3 font-mono text-mono-md text-right font-semibold text-light-secondary dark:text-dark-secondary tabular-nums",
+          "py-3 px-3 font-mono text-mono-md text-right tabular-nums",
+          "py-3 px-3 font-mono text-mono-md text-right tabular-nums",
+          "py-3 pl-4 font-body text-body-md"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "7": {
+    "source": "d_tails_des_notes_d_un_l_ve_administrateur",
+    "title": "Camille Laurent",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      ["flex items-center gap-gutter-md", "flex items-center gap-gutter-lg"],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs"
+      ],
+      [
+        "flex flex-wrap items-center justify-between gap-gutter-sm",
+        "w-full overflow-x-auto"
+      ]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-xs"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Date",
+          "Matière",
+          "Évaluation",
+          "Type",
+          "Coeff.",
+          "Note obtenue"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-body-sm tabular-nums",
+          "py-3 px-3 font-label text-label-md",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-mono text-body-sm tabular-nums text-center",
+          "py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "8": {
+    "source": "d_tails_et_publication_d_un_bulletin_administrateur",
+    "title": "Bulletin scolaire — Camille Laurent",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-5xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg"
+    ],
+    "inner": [
+      [
+        "flex items-center gap-gutter-sm flex-wrap",
+        "flex items-center gap-gutter-sm"
+      ],
+      [
+        "pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap justify-between gap-gutter-md",
+        "w-full overflow-x-auto",
+        "grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant",
+        "flex flex-col gap-gutter-xs"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Matière",
+          "Coeff.",
+          "Élève",
+          "Classe",
+          "Appréciation du professeur"
+        ],
+        "th": [
+          "py-2.5 px-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-2.5 px-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 px-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 px-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 px-2 font-label text-label-md",
+          "py-3 px-2 font-mono text-body-sm tabular-nums text-center",
+          "py-3 px-2 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary",
+          "py-3 px-2 font-mono text-body-sm tabular-nums text-right",
+          "py-3 px-2 text-body-sm"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "9": {
+    "source": "gestion_des_absences_enseignant",
+    "title": "Appel et suivi des absences",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      ["font-title text-title-lg", "w-full overflow-x-auto"]
+    ],
+    "articles": [],
+    "tables": [
+      {
+        "headers": [
+          "Date & Horaire",
+          "Classe & Matière",
+          "Salle",
+          "Statut de l'appel",
+          "Action"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-body-sm tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3",
+          "py-3 px-3 text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "10": {
+    "source": "gestion_des_devoirs_enseignant",
+    "title": "Gestion des devoirs à faire",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "lg:col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "lg:col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "tables": [],
+    "metrics": [["Exercices Probabilités conditionnelles", "", ""]]
+  },
+  "11": {
+    "source": "gestion_des_ressources_p_dagogiques_enseignant",
+    "title": "Gestion des ressources pédagogiques",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start"
+    ],
+    "inner": [
+      [""],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "lg:col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "lg:col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "tables": [],
+    "metrics": [
+      [
+        "Cours Chapitre 4 — Fonctions exponentielles & logarithmes",
+        "picture_as_pdf",
+        "material-symbols-outlined text-[22px] text-light-primary dark:text-dark-primary mt-0.5"
+      ]
+    ]
+  },
+  "12": {
+    "source": "gestion_et_g_n_ration_des_bulletins_administrateur",
+    "title": "Gestion et génération des bulletins",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-end",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      ["", "flex items-center gap-gutter-sm"],
+      [
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs"
+      ],
+      ["flex items-center justify-between", "w-full overflow-x-auto"]
+    ],
+    "articles": [],
+    "tables": [
+      {
+        "headers": [
+          "Référence",
+          "Élève",
+          "Classe",
+          "Moyenne",
+          "Statut",
+          "Actions"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-mono-md tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary",
+          "py-3 px-3",
+          "py-3 px-3 text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "13": {
+    "source": "inscription_edugestion",
+    "title": "Demande de création de compte",
+    "main": "flex-1 flex items-center justify-center py-gutter-lg",
+    "sections": [
+      "w-full max-w-[480px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg"
+    ],
+    "inner": [
+      [
+        "flex flex-col gap-gutter-xs",
+        "rounded border border-light-error bg-light-error-container text-light-on-error-container dark:border-dark-error dark:bg-dark-error-container dark:text-dark-on-error-container px-gutter-md py-3 flex items-center gap-gutter-sm",
+        "flex flex-col gap-gutter-md",
+        "pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant text-center"
+      ]
+    ],
+    "articles": [
+      "w-full max-w-[480px] rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-xl flex flex-col gap-gutter-lg"
+    ],
+    "tables": [],
+    "metrics": []
+  },
+  "15": {
+    "source": "liste_des_l_ves_d_une_classe_enseignant",
+    "title": "Terminale S1 — Liste des élèves",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      ["", "flex items-center gap-gutter-sm"],
+      [
+        "flex flex-wrap items-center justify-between gap-gutter-md",
+        "w-full overflow-x-auto"
+      ]
+    ],
+    "articles": [],
+    "tables": [
+      {
+        "headers": ["Matricule", "Élève", "Email", "Moyenne Maths", "Absences"],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-mono-md tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary",
+          "py-3 px-3 font-mono text-body-sm tabular-nums text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "16": {
+    "source": "liste_des_valuations_enseignant",
+    "title": "Liste des évaluations",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "",
+        "inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg"
+      ],
+      ["w-full overflow-x-auto"]
+    ],
+    "articles": [],
+    "tables": [
+      {
+        "headers": [
+          "Date",
+          "Titre",
+          "Classe",
+          "Type",
+          "Barème / Coeff.",
+          "Saisie",
+          "Actions"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-body-sm tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3 text-body-sm",
+          "py-3 px-3 font-mono text-body-sm tabular-nums text-center",
+          "py-3 px-3",
+          "py-3 px-3 text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "17": {
+    "source": "mes_absences_l_ve",
+    "title": "Mes absences et retards",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex items-start gap-gutter-sm",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+      ],
+      [
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary mt-0.5",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+        "overflow-x-auto"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Date",
+          "Créneau",
+          "Matière",
+          "Type",
+          "Statut",
+          "Motif enregistré"
+        ],
+        "th": [
+          "py-2.5 pr-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 pl-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 pr-4 font-mono text-mono-md tabular-nums",
+          "py-3 px-4 font-mono text-mono-md tabular-nums",
+          "py-3 px-4 font-label text-label-md",
+          "py-3 px-4 font-body text-body-md",
+          "py-3 px-4",
+          "py-3 pl-4 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": "abs-row"
+      }
+    ],
+    "metrics": [
+      [
+        "Total absences",
+        "event_busy",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Justifiées",
+        "verified",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Non justifiées",
+        "pending_actions",
+        "material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "Retards",
+        "schedule",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ]
+    ]
+  },
+  "18": {
+    "source": "mes_bulletins_l_ve",
+    "title": "Mes bulletins scolaires",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "grid grid-cols-1 sm:grid-cols-3 gap-gutter-md",
+      "flex flex-col gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+      ],
+      [
+        "font-title text-title-lg",
+        "grid grid-cols-1 md:grid-cols-3 gap-gutter-md"
+      ],
+      ["font-title text-title-lg", "overflow-x-auto"]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Période",
+          "Date de publication",
+          "Moyenne",
+          "Mention",
+          "Action"
+        ],
+        "th": [
+          "py-2.5 pr-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 pl-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 pr-4 font-label text-label-md",
+          "py-3 px-4 font-mono text-mono-md tabular-nums",
+          "py-3 px-4 font-mono text-mono-md text-right font-semibold text-light-secondary dark:text-dark-secondary tabular-nums",
+          "py-3 px-4 font-body text-body-md",
+          "py-3 pl-4 text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": [
+      [
+        "Bulletins publiés",
+        "description",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Dernière moyenne",
+        "grade",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Mention obtenue",
+        "workspace_premium",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ]
+    ]
+  },
+  "19": {
+    "source": "mes_classes_enseignant",
+    "title": "Mes classes affectées",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"
+    ],
+    "inner": [
+      [""],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+    ],
+    "tables": [],
+    "metrics": [
+      [
+        "Prof. principal",
+        "arrow_forward",
+        "material-symbols-outlined text-[18px]"
+      ],
+      ["Coeff. 6", "arrow_forward", "material-symbols-outlined text-[18px]"],
+      ["Coeff. 4", "arrow_forward", "material-symbols-outlined text-[18px]"],
+      ["Coeff. 4", "arrow_forward", "material-symbols-outlined text-[18px]"]
+    ]
+  },
+  "20": {
+    "source": "mes_devoirs_l_ve",
+    "title": "Mes devoirs et travaux à rendre",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "grid grid-cols-1 sm:grid-cols-3 gap-gutter-md",
+      "flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+      "flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+      ],
+      [
+        "flex items-center gap-gutter-xs",
+        "px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container font-body text-body-md"
+      ],
+      [
+        "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+        "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+        "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+        "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md opacity-80",
+        "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md opacity-80"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+      "hw-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md"
+    ],
+    "tables": [],
+    "metrics": [
+      [
+        "À faire",
+        "assignment_late",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ],
+      [
+        "Terminés",
+        "task_alt",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Prochain rendu",
+        "event",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ]
+    ]
+  },
+  "21": {
+    "source": "mes_mati_res_enseignant",
+    "title": "Mes matières enseignées",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      ["w-full overflow-x-auto"]
+    ],
+    "articles": [],
+    "tables": [
+      {
+        "headers": [
+          "Code",
+          "Matière",
+          "Classe associée",
+          "Coefficient",
+          "Volume / sem.",
+          "Actions"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-mono-md",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3 font-mono text-mono-md tabular-nums text-center",
+          "py-3 px-3 font-mono text-body-sm tabular-nums text-center",
+          "py-3 px-3 text-right"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "22": {
+    "source": "mes_mati_res_l_ve",
+    "title": "Mes matières",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-3 gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"
+    ],
+    "inner": [
+      [""],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+      ],
+      ["relative flex-1 max-w-md", "flex flex-wrap items-center gap-gutter-xs"],
+      [
+        "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "subject-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+    ],
+    "tables": [],
+    "metrics": [
+      [
+        "Matières suivies",
+        "menu_book",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Volume hebdomadaire",
+        "schedule",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Total des coefficients",
+        "calculate",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ]
+    ]
+  },
+  "23": {
+    "source": "mes_notes_et_moyennes_l_ve",
+    "title": "Mes notes et moyennes",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      ["", "flex items-center gap-gutter-sm"],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+      ],
+      ["flex items-center justify-between", "overflow-x-auto"],
+      [
+        "flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md",
+        "overflow-x-auto"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Matière",
+          "Enseignant",
+          "Coef.",
+          "Ma moyenne",
+          "Moy. classe",
+          "Écart"
+        ],
+        "th": [
+          "py-2.5 pr-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 pl-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-3 pr-4 font-label text-label-md",
+          "py-3 px-4 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-4 font-mono text-mono-md text-center tabular-nums",
+          "py-3 px-4 font-mono text-mono-md text-right font-semibold text-light-secondary dark:text-dark-secondary tabular-nums",
+          "py-3 px-4 font-mono text-mono-md text-right tabular-nums",
+          "py-3 pl-4 font-mono text-mono-md text-right text-light-secondary dark:text-dark-secondary tabular-nums"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      },
+      {
+        "headers": [
+          "Date",
+          "Matière",
+          "Évaluation",
+          "Type",
+          "Coef.",
+          "Note",
+          "Commentaire"
+        ],
+        "th": [
+          "py-2.5 pr-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center",
+          "py-2.5 px-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right",
+          "py-2.5 pl-4 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 pr-4 font-mono text-mono-md tabular-nums",
+          "py-3 px-4 font-label text-label-md",
+          "py-3 px-4 font-body text-body-md",
+          "py-3 px-4",
+          "py-3 px-4 font-mono text-mono-md text-center tabular-nums",
+          "py-3 px-4 font-mono text-mono-md text-right font-semibold text-light-secondary dark:text-dark-secondary tabular-nums",
+          "py-3 pl-4 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": "grade-row"
+      }
+    ],
+    "metrics": [
+      [
+        "Moyenne générale",
+        "grade",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Classement estimé",
+        "leaderboard",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Évaluations notées",
+        "fact_check",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Point fort",
+        "trending_up",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ]
+    ]
+  },
+  "24": {
+    "source": "modification_d_une_valuation_enseignant",
+    "title": "Modifier l'évaluation",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-3xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [""],
+      [
+        "grid grid-cols-1 sm:grid-cols-2 gap-gutter-md",
+        "flex flex-col gap-gutter-xs",
+        "grid grid-cols-1 sm:grid-cols-3 gap-gutter-md",
+        "grid grid-cols-1 sm:grid-cols-2 gap-gutter-md",
+        "pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm"
+      ]
+    ],
+    "articles": [],
+    "tables": [],
+    "metrics": []
+  },
+  "28": {
+    "source": "registre_de_pr_sence_d_une_s_ance_enseignant",
+    "title": "Registre de présence",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      ["", "flex items-center gap-gutter-sm"],
+      ["w-full overflow-x-auto"]
+    ],
+    "articles": [],
+    "tables": [
+      {
+        "headers": ["Matricule", "Élève", "Statut", "Observation"],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-mono-md tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3",
+          "py-3 px-3"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": []
+  },
+  "29": {
+    "source": "ressources_p_dagogiques_l_ve",
+    "title": "Ressources pédagogiques",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col md:flex-row items-stretch md:items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      ["relative flex-1 max-w-md", "flex flex-wrap items-center gap-gutter-sm"],
+      [
+        "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+        "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md",
+      "res-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+    ],
+    "tables": [],
+    "metrics": []
+  },
+  "30": {
+    "source": "saisie_et_modification_des_notes_enseignant",
+    "title": "Saisie et modification des notes",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 lg:grid-cols-4 gap-gutter-md items-stretch",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [
+        "",
+        "inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg"
+      ],
+      [
+        "lg:col-span-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md grid grid-cols-1 sm:grid-cols-3 gap-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-center gap-gutter-xs"
+      ],
+      [
+        "flex flex-wrap items-center justify-between gap-gutter-sm",
+        "w-full overflow-x-auto"
+      ]
+    ],
+    "articles": [
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-center gap-gutter-xs"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Matricule",
+          "Élève",
+          "Note (/20)",
+          "Statut",
+          "Observation"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant w-36",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-mono-md tabular-nums",
+          "py-3 px-3 font-label text-label-lg",
+          "py-3 px-3",
+          "py-3 px-3",
+          "py-3 px-3"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": [["Moyenne de l'épreuve", "", ""]]
+  },
+  "31": {
+    "source": "suivi_des_absences_administrateur",
+    "title": "Suivi des absences et retards",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-end",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "inner": [
+      [""],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+      ],
+      [
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs",
+        "flex flex-col gap-gutter-xs"
+      ],
+      ["flex items-center justify-between", "w-full overflow-x-auto"]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+    ],
+    "tables": [
+      {
+        "headers": [
+          "Date & Séance",
+          "Élève",
+          "Classe",
+          "Matière",
+          "Statut",
+          "Justification"
+        ],
+        "th": [
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-3 px-3 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-3 px-3 font-mono text-body-sm tabular-nums",
+          "py-3 px-3 font-label text-label-md",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3 text-body-md",
+          "py-3 px-3",
+          "py-3 px-3 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": [
+      [
+        "Taux de présence",
+        "fact_check",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Absences (7 jours)",
+        "person_off",
+        "material-symbols-outlined text-[20px] text-light-error dark:text-dark-error"
+      ],
+      [
+        "Retards (7 jours)",
+        "schedule",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ],
+      [
+        "Justificatifs en attente",
+        "mark_email_unread",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ]
+    ]
+  },
+  "32": {
+    "source": "tableau_de_bord_administrateur",
+    "title": "Tableau de bord de l'établissement",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch",
+      "grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch",
+      "grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch",
+      "grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch"
+    ],
+    "inner": [
+      ["", "flex items-center gap-gutter-sm"],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+      ],
+      [
+        "lg:col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+      ],
+      [
+        "lg:col-span-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col justify-between gap-gutter-md"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+    ],
+    "tables": [
+      {
+        "headers": ["Horaire", "Classe & Matière", "Salle"],
+        "th": [
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": [
+          "py-2.5 font-mono text-mono-md tabular-nums",
+          "py-2.5 text-body-md",
+          "py-2.5 text-body-md"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": [
+      [
+        "Élèves",
+        "groups",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Enseignants",
+        "co_present",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Classes",
+        "meeting_room",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Matières",
+        "menu_book",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Taux de présence",
+        "fact_check",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ]
+    ]
+  },
+  "33": {
+    "source": "tableau_de_bord_enseignant",
+    "title": "Bonjour, Thomas Bernard",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "flex flex-wrap items-center justify-between gap-gutter-md",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch",
+      "grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch"
+    ],
+    "inner": [
+      ["", "flex items-center gap-gutter-sm"],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "tables": [
+      {
+        "headers": ["Évaluation", "Classe", "Statut"],
+        "th": [
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+        ],
+        "td": ["py-2.5 text-body-md", "py-2.5 text-body-md", "py-2.5"],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": [
+      [
+        "Mes classes",
+        "groups",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Séances du jour",
+        "schedule",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Notes à compléter",
+        "edit_note",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ],
+      [
+        "Assiduité moyenne",
+        "fact_check",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ]
+    ]
+  },
+  "34": {
+    "source": "tableau_de_bord_l_ve",
+    "title": "Bonjour, Camille Laurent",
+    "main": "flex-1 p-page-margin flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto",
+    "sections": [
+      "",
+      "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch",
+      "grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch"
+    ],
+    "inner": [
+      [
+        "font-headline text-headline-lg",
+        "font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      ],
+      [
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+        "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm"
+      ],
+      [
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md",
+        "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+      ]
+    ],
+    "articles": [
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-sm",
+      "rounded-md border border-light-outline-variant bg-light-surface-container-lowest dark:border-dark-outline-variant dark:bg-dark-surface-container p-gutter-lg flex flex-col gap-gutter-md"
+    ],
+    "tables": [
+      {
+        "headers": ["Matière & Évaluation", "Date", "Note"],
+        "th": [
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant",
+          "py-2 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-right"
+        ],
+        "td": [
+          "py-2.5 text-body-md",
+          "py-2.5 font-mono text-body-sm tabular-nums",
+          "py-2.5 font-mono text-mono-md tabular-nums text-right text-light-secondary dark:text-dark-secondary"
+        ],
+        "table": "w-full text-left border-collapse",
+        "thead": "border-b border-light-outline-variant dark:border-dark-outline-variant",
+        "tr": ""
+      }
+    ],
+    "metrics": [
+      [
+        "Moyenne générale",
+        "grade",
+        "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
+      ],
+      [
+        "Prochain cours",
+        "schedule",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Absences",
+        "event_available",
+        "material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary"
+      ],
+      [
+        "Devoirs à venir",
+        "assignment",
+        "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
+      ]
+    ]
+  }
+}
