@@ -90,7 +90,7 @@ export function Evaluation() {
             className={t.field}
             required
             name="titre"
-            maxLength={240}
+            maxLength={150}
             defaultValue={e?.titre}
           />
         </Field>

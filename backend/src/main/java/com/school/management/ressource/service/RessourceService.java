@@ -24,18 +24,27 @@ public class RessourceService extends CrudService<Ressource,RessourceDto> {
 
     @Override
     protected void validate(Utilisateur user,Ressource f,Ressource old,RessourceDto input){
+        f.dateAjout=old==null?java.time.LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS):old.dateAjout;
         if(old!=null) require(java.util.Objects.equals(f.affectation,old.affectation));
-        require(Set.of("SUPPORT","DEVOIR").contains(f.type));
+        require(Set.of("SUPPORT","DEVOIR","COURS","EXERCICE","CORRECTION","DOCUMENT","AUTRE").contains(f.type));
         if(input.fichier()!=null){
             f.fichier=Base64.getDecoder().decode(input.fichier());
             require(f.fichier.length<=5000000 && f.fichier.length>=5 &&
-                new String(f.fichier,0,5,java.nio.charset.StandardCharsets.US_ASCII).equals("%PDF-"));
+                new String(f.fichier,0,5,java.nio.charset.StandardCharsets.US_ASCII).equals("%PDF-") &&
+                new String(f.fichier,Math.max(0,f.fichier.length-1024),Math.min(1024,f.fichier.length),
+                    java.nio.charset.StandardCharsets.US_ASCII).stripTrailing().endsWith("%%EOF"));
         }else if(old!=null) f.fichier=old.fichier;
-        require(f.fichier!=null || f.consignes!=null);
+        if(f.fichierUrl!=null){
+            var uri=java.net.URI.create(f.fichierUrl);
+            require("https".equalsIgnoreCase(uri.getScheme()) && uri.getHost()!=null && uri.getUserInfo()==null);
+        }
+        boolean instructions=f.consignes!=null && !f.consignes.isBlank();
+        require(instructions || (!"DEVOIR".equals(f.type) && (f.fichier!=null || f.fichierUrl!=null)));
     }
     public byte[] download(Utilisateur user,Long id){
         var resource=db.get(Ressource.class,id);
-        allow(new Scope(db,user).read(resource));
+        var scope=new Scope(db,user);
+        allow(!scope.admin && scope.read(resource));
         if(resource.fichier==null) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         return resource.fichier;
     }

@@ -23,14 +23,18 @@ public class AbsenceService extends CrudService<Absence,AbsenceDto> {
 
     @Override
     protected void validate(Utilisateur user,Absence a,Absence old,AbsenceDto input){
+        a.dateSaisie=old==null?java.time.LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS):old.dateSaisie;
         if(old!=null) require(java.util.Objects.equals(a.seance,old.seance));
         if(old!=null) require(java.util.Objects.equals(a.inscription,old.inscription));
         var s=db.get(Seance.class,a.seance);
         enrolled(a.inscription,s.affectation);
-        require(!s.annulee && Set.of("PRESENT","ABSENT","RETARD").contains(a.statut));
+        require(!s.annulee && Set.of("PRESENT","ABSENT","RETARD","JUSTIFIE").contains(a.statut));
     }
     public void batch(Utilisateur user,Long parentId,List<AbsenceEntry> rows){
+        allow("ENSEIGNANT".equals(user.role));
+        var seen=new java.util.HashSet<Long>();
         for(var row:rows){
+            require(seen.add(row.inscription()));
             save(user,row.id(),new AbsenceDto(row.id(),parentId,row.inscription(),row.statut(),row.justification()));
         }
     }

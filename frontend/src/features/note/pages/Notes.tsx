@@ -49,6 +49,7 @@ export function Results({
     average,
     averages,
     grades,
+    gradeCourses,
     student,
     me,
     current,
@@ -65,7 +66,8 @@ export function Results({
   const periods = d.periodes.filter(
     (p) =>
       !personal ||
-      regs.some((i) => get('classes', i.classe)?.annee === p.annee),
+      regs.some((i) => get('classes', i.classe)?.annee === p.annee) ||
+      grades(0, p.id).length > 0,
   )
   const [p, setP] = useState(
     Number(new URLSearchParams(location.search).get('periode')) ||
@@ -99,7 +101,7 @@ export function Results({
     <Pick
       all="Toutes les matières"
       rows={d.matieres.filter(
-        (m) => !personal || d.affectations.some((a) => a.matiere === m.id),
+        (m) => !personal || gradeCourses.some((a) => a.matiere === m.id),
       )}
       value={m}
       set={setM}
@@ -193,7 +195,7 @@ export function Results({
   const summary = d.statistiques?.find(
     (s) => s.periode === p && ids.includes(s.inscription),
   )
-  const courses = d.affectations
+  const courses = gradeCourses
     .filter((a) => ns.some((n) => ev(n)?.affectation === a.id))
     .map((a) => {
       const mine = average(ns.filter((n) => ev(n)?.affectation === a.id))

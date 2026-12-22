@@ -31,7 +31,7 @@ export function Report({ personal = false }: { personal?: boolean }) {
     snapshot = b.snapshot ? JSON.parse(b.snapshot) : null,
     lines = Object.values(snapshot?.subjects || {}) as Row[]
   const draft = b.statut === 'BROUILLON',
-    status = draft ? 'Brouillon' : 'Publié • ' + date(b.publication)
+    status = b.statut === 'VALIDE' ? 'Valid\u00e9' : draft ? 'Brouillon' : 'Publié • ' + date(b.publication)
   const info =
     full(pupil) +
     ' • ' +
@@ -39,7 +39,7 @@ export function Report({ personal = false }: { personal?: boolean }) {
     ' • Matricule ' +
     pupil?.matricule
   const rank = snapshot ? snapshot.rang + ' / ' + snapshot.effectif : '—'
-  const save = (publish: boolean) => {
+  const save = (publish: boolean, validate = false) => {
     if (publish && !confirm('Publier ce bulletin définitivement ?')) return
     run(
       () =>
@@ -47,9 +47,9 @@ export function Report({ personal = false }: { personal?: boolean }) {
           inscription: b.inscription,
           periode: b.periode,
           appreciation: text,
-          statut: publish ? 'PUBLIE' : 'BROUILLON',
+          statut: publish ? 'PUBLIE' : validate ? 'VALIDE' : 'BROUILLON',
         }),
-      publish ? 'Bulletin publié.' : 'Brouillon actualisé.',
+      validate ? 'Bulletin valid\u00e9.' : publish ? 'Bulletin publié.' : 'Brouillon actualisé.',
     )
   }
   return (
@@ -67,6 +67,11 @@ export function Report({ personal = false }: { personal?: boolean }) {
           Imprimer / PDF
         </Action>
         {!personal && draft && (
+          <Action outline disabled={busy} onClick={() => save(false, true)}>
+            Valider le bulletin
+          </Action>
+        )}
+        {!personal && b.statut === 'VALIDE' && (
           <Action disabled={busy} icon="publish" onClick={() => save(true)}>
             Publier le bulletin
           </Action>
@@ -125,7 +130,7 @@ export function Report({ personal = false }: { personal?: boolean }) {
         {!personal && draft ? (
           <>
             <textarea
-              maxLength={240}
+              maxLength={1000}
               value={text}
               className={t.field}
               onChange={(e) => set(e.target.value)}

@@ -14,10 +14,11 @@ public class RessourceMapper implements DtoMapper<Ressource,RessourceDto> {
         entity.type = input.type();
         entity.consignes = input.consignes();
         entity.echeance = input.echeance();
+        entity.fichierUrl=input.fichierUrl();
         return entity;
     }
 
     public RessourceDto toDto(Ressource entity) {
-        return new RessourceDto(entity.id, entity.affectation, entity.titre, entity.type, entity.consignes, entity.echeance, null, entity.isDocument());
+        return new RessourceDto(entity.id, entity.affectation, entity.titre, entity.type, entity.consignes, entity.echeance, null, entity.isDocument(),entity.fichierUrl,entity.dateAjout);
     }
 }

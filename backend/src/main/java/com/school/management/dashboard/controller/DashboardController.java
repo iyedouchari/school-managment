@@ -1,5 +1,6 @@
 package com.school.management.dashboard.controller;
 
+import com.school.management.dashboard.dto.Overview;
 import com.school.management.auth.service.AuthService;
 import com.school.management.dashboard.dto.Summary;
 import com.school.management.dashboard.service.DashboardService;
@@ -16,6 +17,10 @@ public class DashboardController {
     public DashboardController(AuthService accounts, DashboardService service){
         this.accounts=accounts;
         this.service=service;
+    }
+    @GetMapping("/dashboard")
+    public Overview overview(@AuthenticationPrincipal Jwt jwt){
+        return service.overview(accounts.current(jwt));
     }
     @GetMapping("/statistiques")
     public List<Summary> stats(@AuthenticationPrincipal Jwt jwt){

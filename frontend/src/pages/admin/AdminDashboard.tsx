@@ -49,8 +49,6 @@ export function AdminDashboard() {
     grades,
     averages,
     period,
-    presence,
-    attendance,
     upcoming,
     group,
     subject,
@@ -65,6 +63,7 @@ export function AdminDashboard() {
   const evaluations = d.evaluations.filter((e) => !p || e.periode === p)
   const entered = new Set(ns.map((n) => n.evaluation)).size
   const published = reports.filter((b) => b.statut === 'PUBLIE').length
+  const { presents, retards, absences } = d.dashboard[0]
   const months = [...new Set(d.inscriptions.map((i) => i.entree.slice(0, 7)))]
     .sort()
     .slice(-6)
@@ -89,7 +88,7 @@ export function AdminDashboard() {
             d.niveaux.length + ' niveaux • ' + d.filieres.length + ' filières',
           ],
           [d.matieres.length, 'Programme scolaire'],
-          [presence(attendance), 'Séances renseignées'],
+          [rate(presents + retards, presents + retards + absences), 'Séances renseignées'],
         ]}
       />
       <section className={s.sections[2]}>
@@ -215,7 +214,7 @@ export function AdminDashboard() {
             total={reports.length}
             caption={published + ' / ' + reports.length}
           />
-          <p>{reports.length - published} brouillons</p>
+          <p>{reports.filter((b) => b.statut === 'BROUILLON').length} brouillons / {reports.filter((b) => b.statut === 'VALIDE').length} validés</p>
           <Link to="/admin/bulletins" className={primary}>
             Ouvrir les bulletins →
           </Link>

@@ -14,4 +14,6 @@ public class Ressource extends Row {
     @Column(name="c_echeance") public LocalDate echeance;
     @com.fasterxml.jackson.annotation.JsonIgnore @Lob @Column(name="c_fichier") public byte[] fichier;
     public boolean isDocument(){return fichier!=null;}
+    @Column(name="c_date_ajout") public java.time.LocalDateTime dateAjout;
+    @Column(name="c_fichier_url",length=1000) public String fichierUrl;
 }

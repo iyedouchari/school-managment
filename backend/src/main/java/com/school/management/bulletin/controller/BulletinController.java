@@ -6,6 +6,7 @@ import com.school.management.bulletin.entity.Bulletin;
 import com.school.management.bulletin.service.BulletinService;
 import com.school.management.common.controller.CrudController;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
 import java.util.*;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -20,7 +21,7 @@ public class BulletinController extends CrudController<Bulletin,BulletinDto> {
         this.service=service;
     }
     @PostMapping("/lot")
-    public void reports(@AuthenticationPrincipal Jwt jwt,@RequestBody @Valid List<@Valid BulletinDto> records){
+    public void reports(@AuthenticationPrincipal Jwt jwt,@RequestBody @Valid @NotNull List<@NotNull @Valid BulletinDto> records){
         service.batch(accounts.current(jwt),records);
     }
 }

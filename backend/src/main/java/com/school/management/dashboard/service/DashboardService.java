@@ -1,5 +1,9 @@
 package com.school.management.dashboard.service;
 
+import com.school.management.absence.entity.Absence;
+import com.school.management.bulletin.entity.Bulletin;
+import com.school.management.dashboard.dto.Overview;
+import com.school.management.emploidutemps.entity.Seance;
 import com.school.management.affectation.entity.Affectation;
 import com.school.management.bulletin.service.ReportCalculator;
 import com.school.management.classe.entity.Classe;
@@ -30,6 +34,60 @@ public class DashboardService {
         return values.isEmpty()?null:values.stream().reduce(BigDecimal.ZERO,BigDecimal::add)
             .divide(BigDecimal.valueOf(values.size()),2,RoundingMode.HALF_UP);
     }
+    public Overview overview(Utilisateur user){
+        var scope=new Scope(db,user);
+        Map<Long,Evaluation> exams=new HashMap<>();
+        for(var e:db.all(Evaluation.class)) if(scope.read(e)) exams.put(e.id,e);
+
+        Map<Long,Set<Long>> entered=new HashMap<>();
+        Map<Long,ReportCalculator> results=new HashMap<>();
+        int count=0;
+        for(var n:db.all(Note.class)){
+            if(!scope.read(n)) continue;
+            // A student's own historical marks remain visible after class access ends.
+            var e=db.get(Evaluation.class,n.evaluation);
+            var a=db.get(Affectation.class,e.affectation);
+            entered.computeIfAbsent(e.id,k->new HashSet<>()).add(n.inscription);
+            // The student dashboard combines all visible enrollments across periods.
+            var key=scope.admin || scope.teacher ? n.inscription : user.id;
+            results.computeIfAbsent(key,k->new ReportCalculator())
+                .add(a.id,"",a.coefficient,"",n.valeur,e.bareme,e.coefficient);
+            count++;
+        }
+        long pending=0;
+        if(scope.teacher){
+            Map<Long,List<Long>> roster=new HashMap<>();
+            for(var i:db.all(Inscription.class)) if(scope.read(i) && "ACTIVE".equals(i.statut))
+                roster.computeIfAbsent(i.classe,k->new ArrayList<>()).add(i.id);
+            for(var e:exams.values()){
+                var ids=entered.getOrDefault(e.id,Set.of());
+                var classe=db.get(Affectation.class,e.affectation).classe;
+                pending+=roster.getOrDefault(classe,List.of()).stream().filter(id->!ids.contains(id)).count();
+            }
+        }
+        int present=0,absent=0,late=0,justified=0;
+        for(var r:db.all(Absence.class)){
+            if(!scope.read(r) || db.get(Seance.class,r.seance).annulee) continue;
+            switch(r.statut){
+                case "PRESENT" -> present++;
+                case "ABSENT" -> {
+                    absent++;
+                    if(r.justification!=null && !r.justification.isBlank()) justified++;
+                }
+                case "JUSTIFIE" -> { absent++; justified++; }
+                case "RETARD" -> late++;
+            }
+        }
+        long drafts=0,published=0,validated=0;
+        if(!scope.teacher) for(var b:db.all(Bulletin.class)) if(scope.read(b)){
+            if("PUBLIE".equals(b.statut)) published++;
+            else if("VALIDE".equals(b.statut)) validated++;
+            else drafts++;
+        }
+        var average=mean(results.values().stream().map(ReportCalculator::result).toList());
+        return new Overview(average,count,pending,present,absent,late,drafts,published,validated,justified);
+    }
+
     public Summary summary(Inscription target,Periode p){
         Map<Long,ReportCalculator> totals=new HashMap<>();
         Map<Long,Map<Long,ReportCalculator>> courses=new LinkedHashMap<>();

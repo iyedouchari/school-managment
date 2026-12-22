@@ -25,6 +25,7 @@ public class NoteService extends CrudService<Note,NoteDto> {
 
     @Override
     protected void validate(Utilisateur user,Note n,Note old,NoteDto input){
+        n.dateSaisie=old==null?java.time.LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS):old.dateSaisie;
         if(old!=null) require(java.util.Objects.equals(n.evaluation,old.evaluation));
         if(old!=null) require(java.util.Objects.equals(n.inscription,old.inscription));
         var e=db.get(Evaluation.class,n.evaluation);
@@ -33,7 +34,10 @@ public class NoteService extends CrudService<Note,NoteDto> {
         require(n.valeur.signum()>=0 && n.valeur.compareTo(e.bareme)<=0);
     }
     public void batch(Utilisateur user,Long parentId,List<NoteEntry> rows){
+        allow("ENSEIGNANT".equals(user.role));
+        var seen=new java.util.HashSet<Long>();
         for(var row:rows){
+            require(seen.add(row.inscription()));
             save(user,row.id(),new NoteDto(row.id(),parentId,row.inscription(),row.valeur(),row.commentaire()));
         }
     }

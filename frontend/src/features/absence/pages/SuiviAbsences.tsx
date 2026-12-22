@@ -15,7 +15,7 @@ import {
   Tabs,
 } from '../../../components/shared'
 export function Attendance({ personal = false }: { personal?: boolean }) {
-  const { d, attendance, student, lesson, subject, group, course, presence } =
+  const { d, attendance, student, lesson, group, course, presence } =
     useSchool()
   const [q, setQ] = useState(''),
     [c, setC] = useState(0),
@@ -25,7 +25,7 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
     [to, end] = useState('')
   const rows = attendance
     .filter((x) => {
-      const s = lesson(x)!,
+      const s = lesson(x) ?? x,
         a = course(s)
       return (
         match(q, full(student(x)), student(x)?.matricule) &&
@@ -35,13 +35,13 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
         (!to || s.debut.slice(0, 10) <= to)
       )
     })
-    .sort((a, b) => lesson(b)!.debut.localeCompare(lesson(a)!.debut))
-  const abs = rows.filter((x) => x.statut === 'ABSENT'),
+    .sort((a, b) => b.debut.localeCompare(a.debut))
+  const abs = rows.filter((x) => x.statut === 'ABSENT' || x.statut === 'JUSTIFIE'),
     late = rows.filter((x) => x.statut === 'RETARD'),
-    excused = abs.filter((x) => x.justification)
+    excused = abs.filter((x) => x.statut === 'JUSTIFIE' || x.justification?.trim())
   const week = (xs: Row[]) =>
     xs.filter((x) => {
-      const diff = Date.now() - Date.parse(lesson(x)!.debut)
+      const diff = Date.now() - Date.parse(x.debut)
       return diff >= 0 && diff < 604800000
     }).length
   const events = rows.filter((x) => x.statut !== 'PRESENT'),
@@ -142,17 +142,18 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
         <Table
           i={i}
           rows={list.map((r) => {
-            const s = lesson(r)!,
+            const s = lesson(r) ?? r,
               a = course(s),
               kind = r.statut === 'RETARD' ? 'Retard' : 'Absence'
+            const justified = r.statut === 'JUSTIFIE' || !!r.justification?.trim()
             return personal
               ? [
                   date(s.debut),
                   time(s.debut) + ' – ' + time(s.fin),
-                  subject(a),
+                  r.matiere,
                   kind,
-                  <Badge warn={!r.justification}>
-                    {r.justification ? 'Justifié' : 'Non justifié'}
+                  <Badge warn={!justified}>
+                    {justified ? 'Justifié' : 'Non justifié'}
                   </Badge>,
                   r.justification || '—',
                 ]
@@ -160,9 +161,9 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
                   date(s.debut) + ' • ' + time(s.debut),
                   full(student(r)),
                   group(a),
-                  subject(a),
-                  <Badge warn={!r.justification}>{kind}</Badge>,
-                  r.justification || 'En attente',
+                  r.matiere,
+                  <Badge warn={!justified}>{kind}</Badge>,
+                  r.justification || (justified ? 'Justifi\u00e9' : 'En attente'),
                 ]
           })}
         />

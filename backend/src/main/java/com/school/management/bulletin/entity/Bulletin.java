@@ -14,6 +14,7 @@ public class Bulletin extends Row {
     @Lob @Column(name="c_details") public String details;
     @Column(name="c_statut") public String statut;
     @Lob @Column(name="c_snapshot") public String snapshot;
-    @Column(name="c_appreciation") public String appreciation;
+    @Column(name="c_appreciation",length=1000) public String appreciation;
     @Column(name="c_publication") public LocalDate publication;
+    @Column(name="c_date_generation") public java.time.LocalDateTime dateGeneration;
 }

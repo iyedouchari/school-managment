@@ -39,7 +39,7 @@ export function Materials({
     JSON.parse(localStorage.getItem(key) || '[]'),
   )
   const all = d.ressources
-    .filter((r) => r.type === (homework ? 'DEVOIR' : 'SUPPORT'))
+    .filter((r) => (r.type === 'DEVOIR') === homework)
     .reverse()
   const tasks = all.filter((r) => !done.includes(r.id)),
     next = tasks
@@ -52,7 +52,7 @@ export function Materials({
       (!tab ||
         (homework
           ? done.includes(r.id) === (tab === 2)
-          : !!r.document === (tab === 1))),
+          : !!(r.document || r.fichierUrl) === (tab === 1))),
   )
   const download = (r: Row) => (
     <button
@@ -96,7 +96,8 @@ export function Materials({
         editing ? 'PUT' : 'POST',
         {
           titre: v.get('titre'),
-          type: homework ? 'DEVOIR' : 'SUPPORT',
+          type: homework ? 'DEVOIR' : v.get('type'),
+          fichierUrl: v.get('fichierUrl') || null,
           affectation: editing?.affectation || Number(v.get('cours')),
           consignes: v.get('consignes') || null,
           echeance: v.get('date') || null,
@@ -131,11 +132,24 @@ export function Materials({
                   ? 'Publier un devoir'
                   : 'Déposer un document'}
             </h2>
+            {!homework && (
+              <Field label="Type">
+                <select name="type" className={t.field} defaultValue={editing?.type || 'SUPPORT'}>
+                  {['SUPPORT', 'COURS', 'EXERCICE', 'CORRECTION', 'DOCUMENT', 'AUTRE'].map((type) => (
+                    <option key={type}>{type}</option>
+                  ))}
+                </select>
+              </Field>
+            )}
+            <Field label="Lien HTTPS (facultatif)">
+              <input name="fichierUrl" type="url" maxLength={1000} pattern="https://.*"
+                className={t.field} defaultValue={editing?.fichierUrl || ''} />
+            </Field>
             <Field label="Titre">
               <input
                 name="titre"
                 className={t.field}
-                maxLength={240}
+                maxLength={200}
                 required
                 defaultValue={editing?.titre}
               />
@@ -171,7 +185,7 @@ export function Materials({
                 className={t.field}
                 required={homework}
                 rows={4}
-                name="consignes"
+                name="consignes" maxLength={1000}
                 defaultValue={editing?.consignes}
               />
             </Field>
@@ -220,7 +234,10 @@ export function Materials({
                   <p>{r.consignes}</p>
                 </div>
                 <div className="flex gap-3">
-                  {r.document && download(r)}
+                  {r.fichierUrl && (
+                  <a className={primary} href={r.fichierUrl} target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>
+                )}
+                {r.document && download(r)}
                   <button className={primary} onClick={() => edit(r)}>
                     Modifier
                   </button>
@@ -278,7 +295,7 @@ export function Materials({
                   'À faire (' + tasks.length + ')',
                   'Terminés (' + (all.length - tasks.length) + ')',
                 ]
-              : ['Tous formats', 'PDF', 'Texte']
+              : ['Tous formats', 'PDF ou lien', 'Texte']
           }
         />
         {choose}
@@ -303,7 +320,7 @@ export function Materials({
                           : 'À faire'
                       : r.document
                         ? 'PDF'
-                        : 'Texte'}
+                        : r.fichierUrl ? 'Lien' : 'Texte'}
                   </span>
                 </div>
                 <h3 className={t.h2 + ' my-2'}>{r.titre}</h3>
@@ -311,6 +328,9 @@ export function Materials({
               </div>
               <div className="flex gap-3 items-center flex-wrap justify-between">
                 <span className={muted}>{teacher(course(r))}</span>
+                {r.fichierUrl && (
+                  <a className={primary} href={r.fichierUrl} target="_blank" rel="noopener noreferrer">Ouvrir le lien</a>
+                )}
                 {r.document && download(r)}
                 {homework && (
                   <label>

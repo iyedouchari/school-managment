@@ -12,6 +12,7 @@ public record BulletinDto(
     String details,
     @NotBlank String statut,
     String snapshot,
-    String appreciation,
-    LocalDate publication
+    @Size(max=1000) String appreciation,
+    LocalDate publication,
+    @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY) LocalDateTime dateGeneration
 ) {}

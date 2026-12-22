@@ -34,19 +34,20 @@ export function Reports() {
       (!status || b.statut === status),
   )
   const drafts = rows.filter((b) => b.statut === 'BROUILLON')
+  const validated = rows.filter((b) => b.statut === 'VALIDE')
   const candidates = eligible.filter(
     (r) =>
       p &&
       grades(r.id, p).length &&
       !d.bulletins.some((b) => b.inscription === r.id && b.periode === p),
   )
-  const batch = (publish: boolean) => {
-    const payload = publish
-      ? drafts.map((b) => ({
+  const batch = (publish: boolean, validate = false) => {
+    const payload = publish || validate
+      ? (publish ? validated : drafts).map((b) => ({
           id: b.id,
           inscription: b.inscription,
           periode: b.periode,
-          statut: 'PUBLIE',
+          statut: publish ? 'PUBLIE' : 'VALIDE',
           appreciation: b.appreciation,
         }))
       : candidates.map((i) => ({
@@ -59,13 +60,13 @@ export function Reports() {
       !confirm(
         'Publier définitivement les ' +
           payload.length +
-          ' brouillons de cette sélection ?',
+          ' bulletins de cette sélection ?',
       )
     )
       return
     run(
       () => api('bulletins/lot', session.token, 'POST', payload),
-      publish ? 'Bulletins publiés.' : 'Brouillons générés.',
+      validate ? 'Bulletins valid\u00e9s.' : publish ? 'Bulletins publiés.' : 'Brouillons générés.',
     )
   }
   return (
@@ -75,12 +76,18 @@ export function Reports() {
         sub="Préparation, vérification et publication officielle par période académique"
       >
         <Action
+          disabled={busy || !drafts.length || !p}
+          onClick={() => batch(false, true)}
+        >
+          Valider les brouillons
+        </Action>
+        <Action
           icon="publish"
           outline
-          disabled={busy || !drafts.length || !p}
+          disabled={busy || !validated.length || !p}
           onClick={() => batch(true)}
         >
-          Publier les brouillons
+          Publier les bulletins validés
         </Action>
         <Action
           icon="auto_awesome"
@@ -128,6 +135,7 @@ export function Reports() {
           >
             <option value="">Tous les statuts</option>
             <option value="PUBLIE">Publié</option>
+            <option value="VALIDE">Validé</option>
             <option value="BROUILLON">Brouillon</option>
           </select>
         </Field>
@@ -137,8 +145,7 @@ export function Reports() {
           'Bulletins • ' + (get('periodes', p)?.nom || 'Toutes les périodes')
         }
         extra={
-          rows.length -
-          drafts.length +
+          validated.length + ' valid\u00e9s / ' + (rows.length - validated.length - drafts.length) +
           ' publiés • ' +
           drafts.length +
           ' brouillons'
@@ -161,7 +168,7 @@ export function Reports() {
             group(get('inscriptions', b.inscription)),
             score(b.moyenne),
             <Badge warn={b.statut === 'BROUILLON'}>
-              {b.statut === 'PUBLIE' ? 'Publié' : 'Brouillon'}
+              {b.statut === 'PUBLIE' ? 'Publié' : b.statut === 'VALIDE' ? 'Valid\u00e9' : 'Brouillon'}
             </Badge>,
             <Link className={primary} to={String(b.id)}>
               {b.statut === 'PUBLIE' ? 'Consulter' : 'Aperçu & publication'} →

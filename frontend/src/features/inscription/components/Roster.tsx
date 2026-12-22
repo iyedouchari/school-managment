@@ -43,7 +43,7 @@ export function Roster({
           id: current?.id,
           inscription: i.id,
           ...(grades
-            ? { valeur: Number(value) }
+            ? { valeur: Number(value), commentaire: current?.commentaire ?? null }
             : {
                 statut: value,
                 justification: form.get('motif' + i.id) || null,
@@ -91,13 +91,15 @@ export function Roster({
                   <option>PRESENT</option>
                   <option>ABSENT</option>
                   <option>RETARD</option>
+                    <option>JUSTIFIE</option>
                 </select>
               )}
             </label>
             {!grades && (
               <input
                 name={'motif' + i.id}
-                placeholder="Justification"
+                maxLength={1000}
+                  placeholder="Justification"
                 defaultValue={String(current?.justification ?? '')}
               />
             )}

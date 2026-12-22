@@ -17,6 +17,10 @@ public class EvaluationController extends CrudController<Evaluation,EvaluationDt
         super(accounts,service);
         this.service=service;
     }
+    @GetMapping("/{id}")
+    public EvaluationDto get(@AuthenticationPrincipal Jwt jwt,@PathVariable Long id){
+        return service.get(accounts.current(jwt),id);
+    }
     @DeleteMapping("/{id}")
     public void delete(@AuthenticationPrincipal Jwt jwt,@PathVariable Long id){
         service.delete(accounts.current(jwt),id);

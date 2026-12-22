@@ -8,9 +8,9 @@ public record EvaluationDto(
     Long id,
     @NotNull Long affectation,
     @NotNull Long periode,
-    @NotBlank String titre,
-    @NotBlank String type,
+    @NotBlank @Size(max=150) String titre,
+    @NotBlank @Size(max=30) String type,
     @NotNull LocalDate jour,
-    @NotNull @Positive BigDecimal coefficient,
-    @NotNull @Positive BigDecimal bareme
+    @NotNull @Positive @Digits(integer=10,fraction=4) BigDecimal coefficient,
+    @NotNull @Positive @Digits(integer=10,fraction=4) BigDecimal bareme
 ) {}

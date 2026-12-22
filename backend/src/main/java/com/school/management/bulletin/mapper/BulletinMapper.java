@@ -17,6 +17,6 @@ public class BulletinMapper implements DtoMapper<Bulletin,BulletinDto> {
     }
 
     public BulletinDto toDto(Bulletin entity) {
-        return new BulletinDto(entity.id, entity.inscription, entity.periode, entity.moyenne, entity.details, entity.statut, entity.snapshot, entity.appreciation, entity.publication);
+        return new BulletinDto(entity.id, entity.inscription, entity.periode, entity.moyenne, entity.details, entity.statut, entity.snapshot, entity.appreciation, entity.publication,entity.dateGeneration);
     }
 }

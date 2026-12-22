@@ -31,11 +31,17 @@ public class EvaluationService extends CrudService<Evaluation,EvaluationDto> {
         require(within(e.jour,p.debut,p.fin));
         for(var n:db.all(Note.class)) if(n.evaluation.equals(e.id)) require(n.valeur.compareTo(e.bareme)<=0);
     }
+    @Transactional(readOnly=true)
+    public EvaluationDto get(Utilisateur user,Long id){
+        var entity=db.get(Evaluation.class,id);
+        allow(new Scope(db,user).read(entity));
+        return mapper.toDto(entity);
+    }
     public void delete(Utilisateur user,Long id){
         db.lock();
         var entity=db.get(Evaluation.class,id);
         allow(new Scope(db,user).write(entity));
-        require(!db.get(Periode.class,entity.periode).cloture);
+        period(db.get(Periode.class,entity.periode),db.get(Affectation.class,entity.affectation).classe);
         require(db.all(Note.class).stream().noneMatch(note->note.evaluation.equals(id)));
         repository.delete(entity);
     }

@@ -55,7 +55,7 @@ export function TeacherDashboard() {
           [d.classes.length, d.eleves.length + ' élèves suivis'],
           [day.length, next.length ? 'Prochaine à ' + time(next[0].debut) : ''],
           [
-            d.evaluations.reduce((v, e) => v + pending(e), 0),
+            d.dashboard[0].aSaisir,
             'Toutes les évaluations',
           ],
           [presence(attendance), 'Sur vos classes'],

@@ -50,13 +50,18 @@ export function school(data: Data, session: Session) {
   const get = (type: string, id: number) => lookup[type]?.get(id)
   const name = (type: string, id: number) => get(type, id)?.nom || '—'
   const subject = (a?: Row) => name('matieres', a?.matiere)
-  const teacher = (a?: Row) => full(get('enseignants', a?.enseignant))
+  const teacher = (a?: Row) => a?.archiveTeacher ?? full(get('enseignants', a?.enseignant))
   const group = (a?: Row) => name('classes', a?.classe)
   const student = (r: Row) =>
     get('eleves', get('inscriptions', r.inscription)?.eleve)
-  const course = (r?: Row) => get('affectations', r?.affectation)
+  const gradeCourses = new Map(d.affectations.map((a) => [a.id, a]))
+  for (const { archive } of d.notes) {
+    if (archive && !gradeCourses.has(archive.cours.id))
+      gradeCourses.set(archive.cours.id, { ...archive.cours, archiveTeacher: archive.enseignant })
+  }
+  const course = (r?: Row) => gradeCourses.get(r?.affectation)
   const room = (s?: Row) => get('salles', s?.salle)?.numero || '—'
-  const ev = (n: Row) => get('evaluations', n.evaluation)
+  const ev = (n: Row): Row | undefined => get('evaluations', n.evaluation) ?? n.archive?.evaluation
   const lesson = (r: Row) => get('seances', r.seance)
   const active = d.inscriptions.filter((i) => i.statut === 'ACTIVE')
   const roster = (a?: Row) => active.filter((x) => x.classe === a?.classe)
@@ -64,9 +69,9 @@ export function school(data: Data, session: Session) {
     .filter((s) => !s.annulee)
     .sort((a, b) => a.debut.localeCompare(b.debut))
   const upcoming = lessons.filter((s) => new Date(s.fin) > new Date())
-  const attendance = d.absences.filter((r) => !lesson(r)?.annulee)
+  const attendance = d.absences.filter((r) => !r.annulee)
   const presence = (rs: Row[]) =>
-    rate(rs.filter((a) => a.statut !== 'ABSENT').length, rs.length)
+    rate(rs.filter((a) => a.statut !== 'ABSENT' && a.statut !== 'JUSTIFIE').length, rs.length)
   const period = (id: number) => name('periodes', id)
   const notes = d.notes.filter((n) => ev(n))
   const normal = (n: Row) => (n.valeur * 20) / ev(n)!.bareme
@@ -155,6 +160,7 @@ export function school(data: Data, session: Session) {
     notes,
     normal,
     grades,
+    gradeCourses: [...gradeCourses.values()],
     average,
     averages,
     me,

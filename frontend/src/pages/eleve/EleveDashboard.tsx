@@ -18,12 +18,10 @@ export function StudentDashboard() {
     me,
     active,
     group,
-    average,
     notes,
     ev,
     subject,
     course,
-    attendance,
     room,
     upcoming,
     teacher,
@@ -42,13 +40,13 @@ export function StudentDashboard() {
       <Stats
         i={34}
         items={[
-          [score(average(notes)), 'Toutes les périodes'],
+          [score(d.dashboard[0].moyenne), 'Toutes les périodes'],
           [
             time(next?.debut),
             next && subject(course(next)) + ' • Salle ' + room(next),
           ],
           [
-            attendance.filter((x) => x.statut === 'ABSENT').length,
+            d.dashboard[0].absences,
             'Absences enregistrées',
           ],
           [tasks.length, 'Échéances à venir'],
@@ -72,13 +70,13 @@ export function StudentDashboard() {
           </Link>
         </Panel>
         <Panel title="Devoirs à venir & Ressources">
-          {[...tasks, ...d.ressources.filter((r) => r.type === 'SUPPORT')]
+          {[...tasks, ...d.ressources.filter((r) => r.type !== 'DEVOIR')]
             .slice(0, 6)
             .map((r) => (
               <Link
                 key={r.id}
                 to={
-                  r.type === 'SUPPORT' ? '/eleve/ressources' : '/eleve/devoirs'
+                  r.type !== 'DEVOIR' ? '/eleve/ressources' : '/eleve/devoirs'
                 }
               >
                 <b>{r.titre}</b>

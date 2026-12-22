@@ -107,7 +107,7 @@ export function Register({ grades = false }: { grades?: boolean }) {
             Marquer tous présents
           </Action>
         )}
-        <Action icon="save" disabled={busy || !rows.length}>
+        <Action icon="save" disabled={busy || !(grades ? filled : rows).length}>
           {grades ? 'Enregistrer les notes' : 'Enregistrer l’appel'}
         </Action>
       </Heading>
@@ -195,7 +195,7 @@ export function Register({ grades = false }: { grades?: boolean }) {
                   ]
                 : [
                     <div className="flex gap-1">
-                      {['PRESENT', 'ABSENT', 'RETARD'].map((x, j) => (
+                      {['PRESENT', 'ABSENT', 'RETARD', 'JUSTIFIE'].map((x, j) => (
                         <button
                           type="button"
                           key={x}
@@ -207,12 +207,13 @@ export function Register({ grades = false }: { grades?: boolean }) {
                                   'bg-light-secondary text-white',
                                   'bg-light-error text-white',
                                   'bg-light-tertiary-container text-light-tertiary',
+                                  'bg-light-primary text-white',
                                 ][j]
                               : 'border border-light-outline-variant')
                           }
                           onClick={() => update(r.id, 'statut', x)}
                         >
-                          {['Présent', 'Absent', 'Retard'][j]}
+                          {['Présent', 'Absent', 'Retard', 'Justifi\u00e9'][j]}
                         </button>
                       ))}
                     </div>,
@@ -221,7 +222,7 @@ export function Register({ grades = false }: { grades?: boolean }) {
                 className={t.field + ' min-w-40'}
                 aria-label={'Observation ' + full(student)}
                 value={v[k] ?? ''}
-                maxLength={240}
+                maxLength={grades ? 500 : 1000}
                 onChange={(e) => update(r.id, k, e.target.value)}
               />,
             ]
