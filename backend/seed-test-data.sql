@@ -1,0 +1,160 @@
+-- SCHOOLJEE demo seed data for the tables mapped by this backend.
+-- Run while connected as ADMINSCHOOL to FREEPDB1.
+-- Demo password for every account: password
+-- BCrypt hash below was generated with Spring Security BCryptPasswordEncoder
+-- and verified to match "password".
+-- Inserts are guarded so rerunning this file does not duplicate these rows.
+
+-- Users
+INSERT INTO UTILISATEUR (EMAIL, PASSWORD_HASH, ROLE, ACTIF)
+SELECT 'admin.demo@schooljee.test',
+       '$2a$10$hI9UH0z4G2ouGosSaCVN..l1OR1f4T1XldTyniLW7v.lZDEGbyGxi',
+       'ADMIN', 'O'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM UTILISATEUR WHERE EMAIL = 'admin.demo@schooljee.test');
+
+INSERT INTO UTILISATEUR (EMAIL, PASSWORD_HASH, ROLE, ACTIF)
+SELECT 'enseignant.demo@schooljee.test',
+       '$2a$10$hI9UH0z4G2ouGosSaCVN..l1OR1f4T1XldTyniLW7v.lZDEGbyGxi',
+       'ENSEIGNANT', 'O'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM UTILISATEUR WHERE EMAIL = 'enseignant.demo@schooljee.test');
+
+INSERT INTO UTILISATEUR (EMAIL, PASSWORD_HASH, ROLE, ACTIF)
+SELECT 'eleve1.demo@schooljee.test',
+       '$2a$10$hI9UH0z4G2ouGosSaCVN..l1OR1f4T1XldTyniLW7v.lZDEGbyGxi',
+       'ELEVE', 'O'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM UTILISATEUR WHERE EMAIL = 'eleve1.demo@schooljee.test');
+
+INSERT INTO UTILISATEUR (EMAIL, PASSWORD_HASH, ROLE, ACTIF)
+SELECT 'eleve2.demo@schooljee.test',
+       '$2a$10$hI9UH0z4G2ouGosSaCVN..l1OR1f4T1XldTyniLW7v.lZDEGbyGxi',
+       'ELEVE', 'O'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM UTILISATEUR WHERE EMAIL = 'eleve2.demo@schooljee.test');
+
+-- Correct the hash for these accounts too, including accounts from an earlier seed run.
+UPDATE UTILISATEUR
+SET PASSWORD_HASH = '$2a$10$hI9UH0z4G2ouGosSaCVN..l1OR1f4T1XldTyniLW7v.lZDEGbyGxi',
+    ACTIF = 'O'
+WHERE EMAIL IN (
+  'admin.demo@schooljee.test',
+  'enseignant.demo@schooljee.test',
+  'eleve1.demo@schooljee.test',
+  'eleve2.demo@schooljee.test'
+);
+
+-- Teacher and student profiles
+INSERT INTO ENSEIGNANT (UTILISATEUR_ID, MATRICULE, NOM, PRENOM, SPECIALITE, TELEPHONE, DATE_EMBAUCHE)
+SELECT u.ID, 'ENS-DEMO-001', 'Ben Salem', 'Youssef', 'Mathematiques', '20123456', DATE '2022-09-01'
+FROM UTILISATEUR u
+WHERE u.EMAIL = 'enseignant.demo@schooljee.test'
+  AND NOT EXISTS (SELECT 1 FROM ENSEIGNANT e WHERE e.UTILISATEUR_ID = u.ID);
+
+INSERT INTO ELEVE (UTILISATEUR_ID, MATRICULE, NOM, PRENOM, DATE_NAISSANCE, TELEPHONE, ADRESSE)
+SELECT u.ID, 'ELV-DEMO-001', 'Trabelsi', 'Amira', DATE '2009-04-15', '22111222', 'Ariana, Tunisie'
+FROM UTILISATEUR u
+WHERE u.EMAIL = 'eleve1.demo@schooljee.test'
+  AND NOT EXISTS (SELECT 1 FROM ELEVE e WHERE e.UTILISATEUR_ID = u.ID);
+
+INSERT INTO ELEVE (UTILISATEUR_ID, MATRICULE, NOM, PRENOM, DATE_NAISSANCE, TELEPHONE, ADRESSE)
+SELECT u.ID, 'ELV-DEMO-002', 'Mansouri', 'Omar', DATE '2009-11-03', '22333444', 'Tunis, Tunisie'
+FROM UTILISATEUR u
+WHERE u.EMAIL = 'eleve2.demo@schooljee.test'
+  AND NOT EXISTS (SELECT 1 FROM ELEVE e WHERE e.UTILISATEUR_ID = u.ID);
+
+-- Academic reference data
+INSERT INTO ANNEESCOLAIRE (LIBELLE, DATE_DEBUT, DATE_FIN, ACTIF)
+SELECT '2025-2026', DATE '2025-09-01', DATE '2026-06-30', 'O'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM ANNEESCOLAIRE WHERE LIBELLE = '2025-2026');
+
+INSERT INTO PERIODE (ANNEE_ID, NOM, DATE_DEBUT, DATE_FIN)
+SELECT a.ID, 'Trimestre 1', DATE '2025-09-01', DATE '2025-12-20'
+FROM ANNEESCOLAIRE a
+WHERE a.LIBELLE = '2025-2026'
+  AND NOT EXISTS (SELECT 1 FROM PERIODE p WHERE p.ANNEE_ID = a.ID AND p.NOM = 'Trimestre 1');
+
+INSERT INTO NIVEAU (NOM)
+SELECT '2eme annee secondaire'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM NIVEAU WHERE NOM = '2eme annee secondaire');
+
+INSERT INTO FILIERE (NOM, DESCRIPTION)
+SELECT 'Sciences', 'Filiere sciences - donnees de demonstration'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM FILIERE WHERE NOM = 'Sciences');
+
+INSERT INTO CLASSE (ANNEE_ID, NIVEAU_ID, FILIERE_ID, NOM, CAPACITE)
+SELECT a.ID, n.ID, f.ID, '2 Sciences A', 30
+FROM ANNEESCOLAIRE a
+CROSS JOIN NIVEAU n
+CROSS JOIN FILIERE f
+WHERE a.LIBELLE = '2025-2026'
+  AND n.NOM = '2eme annee secondaire'
+  AND f.NOM = 'Sciences'
+  AND NOT EXISTS (SELECT 1 FROM CLASSE c WHERE c.NOM = '2 Sciences A' AND c.ANNEE_ID = a.ID);
+
+INSERT INTO MATIERE (CODE, NOM, DESCRIPTION)
+SELECT 'MATH-DEMO', 'Mathematiques', 'Matiere de demonstration'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM MATIERE WHERE CODE = 'MATH-DEMO');
+
+INSERT INTO SALLE (NUMERO, CAPACITE, TYPE_SALLE)
+SELECT 'D-101', 32, 'Cours'
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM SALLE WHERE NUMERO = 'D-101');
+
+-- Enrollment, teacher assignment, and one timetable session
+INSERT INTO INSCRIPTION (ELEVE_ID, CLASSE_ID, ANNEE_SCOLAIRE_ID, DATE_INSCRIPTION, STATUT)
+SELECT e.ID, c.ID, a.ID, DATE '2025-09-05', 'ACTIVE'
+FROM ELEVE e
+CROSS JOIN CLASSE c
+CROSS JOIN ANNEESCOLAIRE a
+WHERE e.MATRICULE IN ('ELV-DEMO-001', 'ELV-DEMO-002')
+  AND c.NOM = '2 Sciences A'
+  AND a.LIBELLE = '2025-2026'
+  AND c.ANNEE_ID = a.ID
+  AND NOT EXISTS (
+    SELECT 1 FROM INSCRIPTION i
+    WHERE i.ELEVE_ID = e.ID AND i.CLASSE_ID = c.ID AND i.ANNEE_SCOLAIRE_ID = a.ID
+  );
+
+INSERT INTO AFFECTATION (ENSEIGNANT_ID, CLASSE_ID, MATIERE_ID, COEFFICIENT)
+SELECT e.ID, c.ID, m.ID, 1
+FROM ENSEIGNANT e
+CROSS JOIN CLASSE c
+CROSS JOIN MATIERE m
+WHERE e.MATRICULE = 'ENS-DEMO-001'
+  AND c.NOM = '2 Sciences A'
+  AND m.CODE = 'MATH-DEMO'
+  AND NOT EXISTS (
+    SELECT 1 FROM AFFECTATION x
+    WHERE x.ENSEIGNANT_ID = e.ID AND x.CLASSE_ID = c.ID AND x.MATIERE_ID = m.ID
+  );
+
+INSERT INTO SEANCE (AFFECTATION_ID, SALLE_ID, DATE_DEBUT, DATE_FIN, TYPE_SEANCE)
+SELECT af.ID, s.ID, TIMESTAMP '2025-10-06 08:00:00', TIMESTAMP '2025-10-06 09:00:00', 'COURS'
+FROM AFFECTATION af
+CROSS JOIN SALLE s
+WHERE af.CLASSE_ID = (SELECT ID FROM CLASSE WHERE NOM = '2 Sciences A' AND ROWNUM = 1)
+  AND af.MATIERE_ID = (SELECT ID FROM MATIERE WHERE CODE = 'MATH-DEMO')
+  AND s.NUMERO = 'D-101'
+  AND NOT EXISTS (
+    SELECT 1 FROM SEANCE z
+    WHERE z.AFFECTATION_ID = af.ID AND z.DATE_DEBUT = TIMESTAMP '2025-10-06 08:00:00'
+  );
+
+COMMIT;
+
+-- Confirm the demo accounts and their active status (does not print password hashes).
+SELECT EMAIL, ROLE, ACTIF
+FROM UTILISATEUR
+WHERE EMAIL IN (
+  'admin.demo@schooljee.test',
+  'enseignant.demo@schooljee.test',
+  'eleve1.demo@schooljee.test',
+  'eleve2.demo@schooljee.test'
+)
+ORDER BY EMAIL;
