@@ -1,13 +1,21 @@
-import { defineConfig } from 'vite'
-import tailwindcss from '@tailwindcss/vite'
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import path from 'node:path';
+import { defineConfig } from 'vite';
+
 export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  optimizeDeps: {
+    include: ['react', 'react-dom', 'react-dom/client', 'react-router-dom', 'lucide-react'],
+  },
   resolve: {
+    dedupe: ['react', 'react-dom'],
     alias: {
-      '@': decodeURIComponent(
-        new URL('./src', import.meta.url).pathname,
-      ).replace(/^\/(.:)/, '$1'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
-  plugins: [tailwindcss()],
-  server: { host: '127.0.0.1', proxy: { '/api': 'http://127.0.0.1:8080' } },
-})
+  server: {
+    port: 3000,
+    host: '0.0.0.0',
+  },
+});
