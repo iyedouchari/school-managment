@@ -12,7 +12,7 @@ if(env.DB_USER!=='EDUGESTION_DEV'||env.DB_URL!=='jdbc:oracle:thin:@//127.0.0.1:1
 const jar = 'target/school-managment-1.1.0.jar'
 const {randomBytes} = await import('node:crypto')
 const id = () => randomBytes(18).toString('base64url')
-const domain='@lycee-el-wifak.invalid'
+const domain='@lycee-el-wifak.com'
 const people=[
   ['ADMIN','Rim','Ben Saad','direction'],
   ['ADMIN','Kais','Trabelsi','scolarite'],
