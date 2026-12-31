@@ -42,6 +42,7 @@ export function Reports() {
       !d.bulletins.some((b) => b.inscription === r.id && b.periode === p),
   )
   const batch = (publish: boolean, validate = false) => {
+    if (!p) return
     const payload = publish || validate
       ? (publish ? validated : drafts).map((b) => ({
           id: b.id,
@@ -55,20 +56,25 @@ export function Reports() {
           periode: p,
           statut: 'BROUILLON',
         }))
-    if (
-      publish &&
-      !confirm(
-        'Publier définitivement les ' +
-          payload.length +
-          ' bulletins de cette sélection ?',
-      )
-    )
-      return
+    if (!payload.length) return
+    const prompt = validate
+      ? 'Valider les ' + payload.length + ' bulletin(s) en brouillon de cette sélection ?'
+      : publish
+        ? 'Publier définitivement les ' + payload.length + ' bulletin(s) validé(s) de cette sélection ?'
+        : 'Générer ' + payload.length + ' bulletin(s) en brouillon pour cette période ?'
+    if (!confirm(prompt)) return
     run(
       () => api('bulletins/lot', session.token, 'POST', payload),
-      validate ? 'Bulletins valid\u00e9s.' : publish ? 'Bulletins publiés.' : 'Brouillons générés.',
+      validate
+        ? 'Bulletins valid\u00e9s.'
+        : publish
+          ? 'Bulletins publiés.'
+          : 'Brouillons générés.',
     )
   }
+  const periodHint = !p
+    ? 'Sélectionnez une période pour générer, valider ou publier des bulletins.'
+    : ''
   return (
     <>
       <Heading
@@ -77,6 +83,12 @@ export function Reports() {
       >
         <Action
           disabled={busy || !drafts.length || !p}
+          title={
+            periodHint ||
+            (!drafts.length
+              ? 'Aucun bulletin en brouillon dans la sélection actuelle.'
+              : '')
+          }
           onClick={() => batch(false, true)}
         >
           Valider les brouillons
@@ -85,13 +97,25 @@ export function Reports() {
           icon="publish"
           outline
           disabled={busy || !validated.length || !p}
+          title={
+            periodHint ||
+            (!validated.length
+              ? 'Aucun bulletin validé à publier dans la sélection actuelle.'
+              : '')
+          }
           onClick={() => batch(true)}
         >
           Publier les bulletins validés
         </Action>
         <Action
           icon="auto_awesome"
-          disabled={busy || !candidates.length}
+          disabled={busy || !p || !candidates.length}
+          title={
+            periodHint ||
+            (!candidates.length
+              ? 'Aucun dossier éligible avec notes à générer pour cette sélection.'
+              : '')
+          }
           onClick={() => batch(false)}
         >
           Générer les bulletins
@@ -153,11 +177,12 @@ export function Reports() {
       >
         {!p ? (
           <p className={muted}>
-            Choisissez une période pour générer ou publier des bulletins.
+            Choisissez une période pour générer, valider ou publier des bulletins (les boutons restent désactivés sans période sélectionnée).
           </p>
         ) : (
           <p className={muted}>
-            {candidates.length} dossier(s) avec notes à générer.
+            {candidates.length} dossier(s) avec notes à générer · {drafts.length} brouillon(s) à valider · {validated.length} validé(s) à publier
+            {status ? ' (filtre Statut actif : passez sur « Tous les statuts » pour agir sur les autres statuts).' : '.'}
           </p>
         )}
         <Table
