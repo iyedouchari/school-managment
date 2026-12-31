@@ -30,11 +30,13 @@ export function Editor({
           : ['BROUILLON']
         : path === 'absences'
           ? ['PRESENT', 'ABSENT', 'RETARD']
-          : ['ACTIVE', 'CLOTUREE'],
+          : ['ACTIVE', 'CLOTUREE', 'ANNULEE', 'TERMINEE', 'TRANSFEREE'],
     type:
-      path === 'ressources'
-        ? ['SUPPORT', 'DEVOIR']
-        : ['Contrôle', 'Examen', 'Devoir', 'Projet', 'Oral'],
+      path === 'seances'
+        ? ['COURS', 'TP', 'EXAMEN', 'AUTRE']
+        : path === 'ressources'
+          ? ['SUPPORT', 'DEVOIR', 'COURS', 'EXERCICE', 'CORRECTION', 'DOCUMENT', 'AUTRE']
+          : ['Contrôle', 'Examen', 'Devoir', 'Projet', 'Oral'],
   }
   const inputs = fields(path)
   if (path === 'utilisateurs' && !row.id)
@@ -113,7 +115,7 @@ export function Editor({
           const props = {
             name: key,
             required,
-            defaultValue: String(row[key] ?? ''),
+            defaultValue: type === 't' ? String(row[key] ?? '').slice(0, 16) : String(row[key] ?? (path === 'seances' && key === 'type' ? 'COURS' : '')),
           }
           return (
             <label key={key}>
@@ -157,7 +159,12 @@ export function Editor({
                     (['email', 'password'].includes(key) ? key : 'text')
                   }
                   minLength={key === 'password' ? 10 : 1}
-                  maxLength={240}
+                  maxLength={{
+                    email: 254, password: 72, matricule: 30, libelle: 30,
+                    numero: 30, code: 30, specialite: 150, telephone: 30,
+                    type: 50, adresse: 500, description: 500,
+                    nom: path === 'periodes' ? 50 : path === 'niveaux' ? 80 : path === 'matieres' ? 120 : 100,
+                  }[key] ?? 100}
                   step={type === 'n' ? '0.0001' : undefined}
                   min={
                     key === 'valeur'

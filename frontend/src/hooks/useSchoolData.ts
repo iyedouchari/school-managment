@@ -1,5 +1,6 @@
 import { dashboardSchema, summarySchema } from '../features/dashboard/schemas/dashboard.schema'
 import { useQueryClient } from '@tanstack/react-query'
+import { listUtilisateur } from '../features/utilisateur/api/utilisateurApi'
 import { api, type Session, type Data } from '../api/axiosClient'
 import { listEleve } from '../features/eleve/api/eleveApi'
 import { listEnseignant } from '../features/enseignant/api/enseignantApi'
@@ -49,6 +50,8 @@ export function useSchoolData(session: Session) {
         })
       }),
     )
+    if (session.user.role === 'ADMIN')
+      result.utilisateurs = await listUtilisateur(session.token)
     result.dashboard = [dashboardSchema.parse(await api('me/dashboard', session.token))]
     if (session.user.role === 'ELEVE')
       result.statistiques = summarySchema.array().parse(

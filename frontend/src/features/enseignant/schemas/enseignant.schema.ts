@@ -5,5 +5,5 @@ export const enseignantSchema = z.looseObject({
   matricule: z.string(),
   nom: z.string(),
   prenom: z.string(),
-  specialite: z.string(),
+  specialite: z.string().nullish(),
 })

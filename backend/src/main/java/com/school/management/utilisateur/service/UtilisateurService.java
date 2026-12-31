@@ -30,11 +30,20 @@ public class UtilisateurService extends CrudService<Utilisateur,UtilisateurDto> 
         u.email=u.email.strip().toLowerCase(Locale.ROOT);
         require(u.email.matches("[^@\\s]+@[^@\\s]+"));
         if(old!=null){
+            if(u.nom==null && u.prenom==null){
+                u.nom=old.nom;
+                u.prenom=old.prenom;
+            }
             if(!old.role.equals(u.role)){
                 require(db.all(Eleve.class).stream().noneMatch(e->e.utilisateur.equals(u.id)));
                 require(db.all(Enseignant.class).stream().noneMatch(e->e.utilisateur.equals(u.id)));
             }
-            u.hash=old.hash; u.revision=old.revision+1;
+            u.dateModification=java.time.LocalDateTime.now();
+            u.hash=old.hash;
+            boolean changed=!old.email.equals(u.email) || !old.role.equals(u.role) || !old.actif.equals(u.actif);
+            u.revision=changed?old.revision+1:old.revision;
+            u.resetHash=changed?null:old.resetHash;
+            u.resetExpiration=changed?null:old.resetExpiration;
         }else{
             u.hash=accounts.hash(input.password()); u.revision=0;
         }

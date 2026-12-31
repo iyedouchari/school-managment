@@ -63,6 +63,12 @@ export function Report({ personal = false }: { personal?: boolean }) {
         }
         sub={status}
       >
+        {b.statut === 'PUBLIE' && (
+          <Action outline icon="download" disabled={busy}
+            onClick={() => run(() => api('bulletins/' + b.id + '/pdf', session.token))}>
+            Télécharger le PDF
+          </Action>
+        )}
         <Action outline icon="picture_as_pdf" onClick={() => window.print()}>
           Imprimer / PDF
         </Action>

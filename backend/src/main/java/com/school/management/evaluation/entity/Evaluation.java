@@ -6,13 +6,16 @@ import java.math.*;
 import java.time.*;
 
 @Entity
-@Table(name="sc_evaluation")
+@Table(name="EVALUATION")
 public class Evaluation extends Row {
-    @Column(name="c_affectation") public Long affectation;
-    @Column(name="c_periode") public Long periode;
-    @Column(name="c_titre") public String titre;
-    @Column(name="c_type") public String type;
-    @Column(name="c_jour") public LocalDate jour;
-    @Column(name="c_coefficient") public BigDecimal coefficient;
-    @Column(name="c_bareme") public BigDecimal bareme;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="AFFECTATION_ID", nullable=false) public Long affectation;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="PERIODE_ID", nullable=false) public Long periode;
+    @Column(name="TITRE", nullable=false, length=150) public String titre;
+    @Column(name="TYPE_EVALUATION", length=30) public String type;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.TIMESTAMP)
+    @Column(name="DATE_EVALUATION") public LocalDate jour;
+    @Column(name="COEFFICIENT", nullable=false, precision=14, scale=4) public BigDecimal coefficient;
+    @Column(name="BAREME", nullable=false, precision=14, scale=4) public BigDecimal bareme;
 }

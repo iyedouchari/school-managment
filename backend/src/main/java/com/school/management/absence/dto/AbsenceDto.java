@@ -8,7 +8,7 @@ public record AbsenceDto(
     Long id,
     @NotNull Long seance,
     @NotNull Long inscription,
-    @NotBlank String statut,
+    @NotBlank @Size(max=20) String statut,
     @Size(max=1000) String justification,
     @JsonProperty(access=JsonProperty.Access.READ_ONLY) LocalDateTime debut,
     @JsonProperty(access=JsonProperty.Access.READ_ONLY) LocalDateTime fin,

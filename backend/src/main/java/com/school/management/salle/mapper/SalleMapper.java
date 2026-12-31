@@ -11,10 +11,11 @@ public class SalleMapper implements DtoMapper<Salle,SalleDto> {
         var entity=new Salle();
         entity.numero = input.numero();
         entity.capacite = input.capacite();
+        entity.type = input.type();
         return entity;
     }
 
     public SalleDto toDto(Salle entity) {
-        return new SalleDto(entity.id, entity.numero, entity.capacite);
+        return new SalleDto(entity.id, entity.numero, entity.capacite, entity.type);
     }
 }

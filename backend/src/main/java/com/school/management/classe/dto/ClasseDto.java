@@ -7,5 +7,6 @@ public record ClasseDto(
     @NotNull Long annee,
     @NotNull Long niveau,
     Long filiere,
-    @NotBlank String nom
+    @NotBlank @Size(max=100) String nom,
+    @Positive Integer capacite
 ) {}

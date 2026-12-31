@@ -9,5 +9,6 @@ public record SeanceDto(
     @NotNull Long salle,
     @NotNull LocalDateTime debut,
     @NotNull LocalDateTime fin,
-    @NotNull Boolean annulee
+    @NotNull Boolean annulee,
+    @Size(max=30) String type
 ) {}

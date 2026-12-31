@@ -1,19 +1,50 @@
-import {spawn} from 'node:child_process'
+import {spawn, spawnSync} from 'node:child_process'
+import {mkdtempSync, readFileSync, writeFileSync, rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {preview} from 'vite'
 import {once} from 'node:events'
 import {createInterface} from 'node:readline'
 
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const backend=spawn('java',['-jar','target/school-managment-1.1.0.jar',
+if (!process.argv.includes('--prepare-test-db')) {
+  throw Error('Use Test School.cmd to explicitly prepare a temporary H2 database.')
+}
+const folder = mkdtempSync(join(tmpdir(), 'school-demo-'))
+const url = 'jdbc:h2:file:' + join(folder, 'practice').replaceAll('\\','/') + ';MODE=Oracle'
+const jar = 'target/school-managment-1.1.0.jar'
+// Only the throwaway H2 fixture substitutes generated columns for Oracle expression indexes.
+const script = join(folder, 'schema.sql')
+const ddl = readFileSync('../database/schema.sql','utf8')
+  .replace(/CREATE UNIQUE INDEX UQ_INSCRIPTION_ACTIVE[^;]+;/, `
+    ALTER TABLE INSCRIPTION ADD ACTIVE_ELEVE NUMBER GENERATED ALWAYS AS
+      (CASE WHEN STATUT='ACTIVE' THEN ELEVE_ID END);
+    ALTER TABLE INSCRIPTION ADD ACTIVE_ANNEE NUMBER GENERATED ALWAYS AS
+      (CASE WHEN STATUT='ACTIVE' THEN ANNEE_SCOLAIRE_ID END);
+    CREATE UNIQUE INDEX UQ_INSCRIPTION_ACTIVE ON INSCRIPTION(ACTIVE_ELEVE,ACTIVE_ANNEE);`)
+  .replace(/CREATE UNIQUE INDEX UQ_ANNEE_COURANTE[^;]+;/, `
+    ALTER TABLE ANNEESCOLAIRE ADD COURANTE NUMBER GENERATED ALWAYS AS
+      (CASE WHEN ACTIF='O' THEN 1 END);
+    CREATE UNIQUE INDEX UQ_ANNEE_COURANTE ON ANNEESCOLAIRE(COURANTE);`)
+writeFileSync(script,ddl)
+const result = spawnSync('java', [
+  '-Dloader.main=org.h2.tools.RunScript','-cp',jar,'org.springframework.boot.loader.launch.PropertiesLauncher',
+  '-url',url,'-user','sa','-script',script,
+], {cwd:'../backend',stdio:'inherit'})
+if (result.status !== 0) throw Error('H2 preparation failed')
+const backend=spawn('java',['-jar',jar,
  '--spring.profiles.active=dev','--server.address=127.0.0.1','--server.port=0',
- '--spring.datasource.url=jdbc:h2:mem:practice;MODE=Oracle','--spring.datasource.username=sa',
+ '--spring.datasource.url='+url+';IFEXISTS=TRUE','--spring.datasource.username=sa',
  '--spring.datasource.password=','--school.email=admin@school.local','--school.password=Campus-Local-2026','--school.secret='],
  {cwd:'../backend',stdio:['ignore','pipe','inherit']})
 process.on('exit',()=>backend.kill())
-process.on('SIGINT',()=>process.exit(0))
-process.on('SIGTERM',()=>process.exit(0))
-backend.on('exit',code=>process.exit(code??1))
+process.on('SIGINT',()=>backend.kill())
+process.on('SIGTERM',()=>backend.kill())
+backend.on('exit',code=>{
+  rmSync(folder,{recursive:true,force:true,maxRetries:4})
+  process.exit(code??1)
+})
 const lines=createInterface({input:backend.stdout})
 let server
 const ready=new Promise(resolve=>lines.on('line',line=>{

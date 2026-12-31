@@ -15,6 +15,24 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     private final AuthService service;
     public AuthController(AuthService service){this.service=service;}
+    @PostMapping("/recovery/{id}")
+    public org.springframework.http.ResponseEntity<Map<String,String>> issue(@AuthenticationPrincipal Jwt jwt,@PathVariable Long id){
+        return org.springframework.http.ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
+            .body(Map.of("code",service.issueCode(jwt,id)));
+    }
+
+    @PostMapping("/reset-password")
+    public void reset(@RequestBody @Valid AccountController.Recovery input){
+        service.reset(input.email(),input.code(),input.newPassword());
+    }
+
+    @PostMapping("/register")
+    @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
+    public Map<String,Object> signup(@Valid @RequestBody AccountController.Registration request){
+        return AccountController.profile(service.requestAccount(new Credentials(request.email(),request.password()),
+            request.firstName(),request.lastName(),request.role()==null?"ELEVE":request.role()));
+    }
+
     @PostMapping("/inscription") public void register(@Valid @RequestBody Credentials c){
         service.register(c);
     }

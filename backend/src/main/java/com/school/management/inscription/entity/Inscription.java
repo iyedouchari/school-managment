@@ -5,10 +5,15 @@ import jakarta.persistence.*;
 import java.time.*;
 
 @Entity
-@Table(name="sc_inscription")
+@Table(name="INSCRIPTION")
 public class Inscription extends Row {
-    @Column(name="c_eleve") public Long eleve;
-    @Column(name="c_classe") public Long classe;
-    @Column(name="c_entree") public LocalDate entree;
-    @Column(name="c_statut") public String statut;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="ELEVE_ID", nullable=false) public Long eleve;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="CLASSE_ID", nullable=false) public Long classe;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.TIMESTAMP)
+    @Column(name="DATE_INSCRIPTION", nullable=false) public LocalDate entree;
+    @Column(name="STATUT", nullable=false, length=20) public String statut;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="ANNEE_SCOLAIRE_ID", nullable=false) public Long annee;
 }

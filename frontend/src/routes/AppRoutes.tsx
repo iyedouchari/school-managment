@@ -18,7 +18,38 @@ import { SaisieNotes } from '../features/note/pages/SaisieNotes'
 import { RegistrePresence } from '../features/absence/pages/RegistrePresence'
 import { EleveDetails } from '../features/eleve/pages/EleveDetails'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { Management, Profile } from '../features/utilisateur/components/Management'
+import { useAuth } from '../context/AuthContext'
+
+export const administration = [
+  'utilisateurs',
+  'eleves',
+  'enseignants',
+  'annees-scolaires',
+  'periodes',
+  'niveaux',
+  'filieres',
+  'classes',
+  'matieres',
+  'inscriptions',
+  'affectations',
+  'salles',
+  'emploi-du-temps',
+] as const
+
+function Account() {
+  const { exit } = useAuth()
+  return <Profile exit={exit} />
+}
+
 export const routes = [
+  ...administration.map((slug) => [
+    'admin/' + slug, 32,
+    <Management key={slug} path={slug === 'emploi-du-temps' ? 'seances' : slug} structure={[]} />,
+  ] as const),
+  ...['admin', 'enseignant', 'eleve'].map((role) => [
+    role + '/profil', 32, <Account />,
+  ] as const),
   ['admin/notes', 4, <Results />],
   ['admin/notes/:eleveId', 7, <EleveDetails />],
   ['admin/absences', 31, <Attendance />],

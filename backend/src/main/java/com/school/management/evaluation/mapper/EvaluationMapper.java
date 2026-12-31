@@ -20,6 +20,6 @@ public class EvaluationMapper implements DtoMapper<Evaluation,EvaluationDto> {
     }
 
     public EvaluationDto toDto(Evaluation entity) {
-        return new EvaluationDto(entity.id, entity.affectation, entity.periode, entity.titre, entity.type, entity.jour, entity.coefficient, entity.bareme);
+        return new EvaluationDto(entity.id, entity.affectation, entity.periode, entity.titre, java.util.Objects.toString(entity.type,""), entity.jour, entity.coefficient, entity.bareme);
     }
 }

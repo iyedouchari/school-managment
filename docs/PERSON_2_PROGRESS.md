@@ -1,8 +1,8 @@
 # Person 2 - Backend Development Journal
 
 ## Current Project Status
-- SCHOOLJEE V4 compatibility on main. Oracle currently unavailable. H2 in Oracle mode available for tests.
-- Backend and React builds passed. Four unit tests, two H2 integration tests, six React contract tests and one route test passed. All six modules implemented. Checkboxes indicate local implementation, with full integration pending.
+- Integration locale Database First, integration/database-first. Oracle reel en attente de PDB isolee.
+- Verification globale : Maven package 14/14. Frontend 9/9 et build valide. H2 et navigateur testes. Historique Git a finaliser.
 
 ## Module Progress
 - [x] Evaluation
@@ -14,7 +14,7 @@
 - [x] Dashboard
 - [x] Frontend integration
 - [x] H2 and React contract integration testing
-- [ ] Oracle and interactive browser testing
+- [ ] Oracle testing
 
 ## Daily Development Log
 
@@ -289,3 +289,65 @@ Added a populated V3 H2 migration test for timestamp defaults, grade precision, 
 
 #### GitHub delivery
 - User authorized committing and pushing the Person 2 implementation to origin/main. Reference PDF excluded.
+
+### 2026-12-31 - Integration
+- Inspected journal and Git, fetched both branches and created integration/database-first from main. PDF already untracked. Compared SC_* and SCHOOLJEE V2. Planned selective integration of health, management and profile with one Spring context and role router.
+- Disabled runtime schema initialization and Flyway, enabled Hibernate validation and prepared test-only H2 before startup. Adapted the health controller to the active repository and omitted public user counts.
+
+- Initial Hibernate validation failed for NUMBER identities and Oracle-mode DATE. Mapped numeric identifiers and flags explicitly and bound LocalDate through TIMESTAMP for Oracle-mode metadata. Maven passed 6 tests after corrections.
+- Reconnected management pages, student registration and authenticated profile. Added health and anonymous denial checks.
+
+- Fixed a TypeScript account-list mismatch by limiting the user schema to public fields. Added tests for the 13 admin collections, activation, password change and JWT revision.
+
+- Maven 6/6, Node 8/8, TypeScript and Vite passed. Prepared fresh H2 manually via RunScript in backend/target. Spring Boot started on loopback port 18087 and returned UP. Chrome logged in and rendered all 18 administration menu links. Corrected favicon, user form autocomplete and profile alias.
+
+- Chrome traversed all 34 menu links across three roles with isolated accounts. Ported the 11 administrative delete operations via a dedicated base controller and transactional repository calls. Added denial, conflict, self-delete and missing-record cases.
+
+- Maven 6/6 after administrative DELETE tests. Restricted Flyway dependencies to test scope. Dev now requires an existing database. Updated README for manual preparation.
+
+- Packaged JAR started with IFEXISTS on H2. GET /api/health returned UP. Confirmed React form creation of a level through the packaged service. Updated demo launcher to explicitly prepare an isolated temporary fixture before validation. Oracle V2 remains incompatible.
+
+- Final browser pass on a populated H2 class and two reports via Test School.cmd. 18 admin + 8 teacher + 8 student menu entries and 8 dynamic pages rendered. Demo server stopped. See docs/integration-report.md for file inventory, routes, manual setup and outstanding V2 conflicts.
+- Remains pending: final branch merge, approved storage for V2 differences, legacy recovery and activation functionality, actual Oracle validation. Next session check git status and report first. Integration work uncommitted. No push.
+
+### 2026-12-31 - SCHOOLJEE V2
+- Reviewed integration notes, local changes, branch ancestry and V2. User authorized controlled script preparation. Added database SQL for new and existing installations. Oracle XE is outside the isolated test boundary. Docker daemon unavailable.
+
+- Aligned 18 entities on the unprefixed tables and IDENTITY. Numeric foreign keys stay explicit. Added year derivation, class capacity and active year support. V1-V4 are retained for history. Integration fixture loads the final schema externally before Spring.
+
+- Targeted SchoolTest passed against the unified SQL with two H2-only translations for conditional unique indexes. Updated fixture launcher, administration fields and DTO lengths, and added enrollment capacity checks.
+
+- SchoolTest passed on the unified schema. Ported branch 1 MockMvc scenarios with an isolated test database and non-production credentials. Added /api/admin and /api/auth compatibility paths routed through the existing services.
+
+- Original branch 1 tests exposed a stale JWT on password restoration and missing timetable assignment creation. The test now explicitly verifies old-token rejection then uses the renewed token. Adapted automatic assignment creation under the same transaction as the timetable write, so a collision rolls it back.
+
+- Four original branch 1 scenarios now pass. Added controlled account recovery with an admin-issued 15-minute single-use code stored as a BCrypt digest and invalidated with the JWT revision. Added two required columns in both manual installation paths.
+
+- Added PDF export from frozen report contents and the permitted student/admin UI. Teacher and unrelated student checks, timetable rollback and class capacity rollback added to tests.
+
+- Resolved PDF fixture local variable collision. Targeted backend rerun queued after test compilation failed.
+
+- Targeted tests passed 5/5 with PDF download and rollback checks. Parsed the PDF using strict pypdf and extracted the mean. Added schema constraint probes and an application initializer enforcing Database First across profiles.
+
+- Targeted 6/6 tests passed for schema constraints, workflow and branch 1 including transactional rollback and concurrent duplicate submission. Examined the two Git trees via cat-file and matched V2 metadata to final SQL and entities.
+
+- Added matching by unique profile email, nullable teacher specialty from V2, guarded profile edits and role-based registration routes. Added environment override regression tests.
+
+- Isolated schema policy test and original workflow compiled. Tightened Oracle checks for identity columns, FK count, LOB types and JWT revision. Global validation started.
+
+- Offline Maven package passed all 12 tests. Frontend TypeScript/build passed with the existing bundle warning. Browser test via the new schema and demo passed ADMIN level create/update/delete, draft validation and publication, ENSEIGNANT report changes, grade form, attendance correction and material creation, ELEVE consultation and access redirect. Additional account path checks queued.
+
+- Isolated demo action checks successful for administration changes and grade publication. Added file-based H2 reopen fixture and extended legacy DTO data. Oracle environment not used.
+
+- Negative Hibernate validation, filtered admin data, null V2 details and dates, explicit WRITE_LOCK validation. Oracle is outside the isolated fixture.
+
+- Five targeted tests passed including rejection of a renamed RESSOURCE.FICHIER, before any automatic repair. Node 9/9, frontend production build exit 0. Adapted SCHOOLJEE V2 plus database/upgrade_from_v2.sql on a separate H2 memory database preserved the level, active user, year and lock defaults. SQL*Plus guards and true Oracle execution still require the DBA.
+
+- Enabled pending student and teacher signup with the legacy profile fields. Verified privileged self-assignment refusal and both legacy role denials in MockMvc assertions. Frontend tests now assert required registration fields.
+
+- Academic service owns class capacity. Preserved sessions on non-sensitive name updates. Extended year activation, room update, bootstrap scope and SQL account checks.
+- Second browser pass after final packaging: admin 18/18, teacher 8/8, student 8/8 in Chrome. Approved pending test signup in React. Verified grade/attendance edits and student consultation. Maven package 14/14, TypeScript/Vite passed, Node 9/9 (bundle warning).
+- Updated README, docs/architecture.md, docs/integration-report.md and database/README.md. The latter contains a conservative SC_* V4 transfer procedure. Reference PDF excluded.
+- Local commit blocked by approval review. No push or main merge. Keep both source histories. Outstanding DBA-only checks and remaining manual paths in the integration report.
+
+- Last run with the packaged server and compiled SPA. Activated a newly registered student in the management form. Rechecked 34/34 links with populated data, registration, role redirect, grades, publication, attendance and materials. Local commits blocked by approval. Main and the remote were not changed.

@@ -11,7 +11,7 @@ export async function api(
   method = 'GET',
   body?: unknown,
 ) {
-  const download = path.endsWith('/fichier')
+  const download = path.endsWith('/fichier') || path.endsWith('/pdf')
   const response = await axiosClient.request({
     url: path,
     method,
@@ -34,10 +34,10 @@ export async function api(
       )[response.status] || 'Service indisponible.',
     )
   }
-  if (path.endsWith('/fichier')) {
+  if (download) {
     const link = document.createElement('a')
     link.href = URL.createObjectURL(response.data)
-    link.download = 'document.pdf'
+    link.download = path.endsWith('/pdf') ? 'bulletin-' + path.split('/')[1] + '.pdf' : 'document.pdf'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 10000)
     return

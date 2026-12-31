@@ -22,6 +22,13 @@ public class AnneeService extends CrudService<Annee,AnneeDto> {
     @Override
     protected void validate(Utilisateur user,Annee y,Annee old,AnneeDto input){
         require(y.debut.isBefore(y.fin));
+        if(y.actif==null) y.actif=!y.cloture && old!=null && Boolean.TRUE.equals(old.actif);
+        if(y.actif){
+            require(!y.cloture);
+            for(var current:db.all(Annee.class))
+                if(!current.id.equals(y.id) && Boolean.TRUE.equals(current.actif)) current.actif=false;
+            repository.flush();
+        }
         for(var p:db.all(Periode.class)) if(p.annee.equals(y.id))
             require(!p.debut.isBefore(y.debut) && !p.fin.isAfter(y.fin));
     }

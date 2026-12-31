@@ -5,15 +5,18 @@ import jakarta.persistence.*;
 import java.time.*;
 
 @Entity
-@Table(name="sc_ressource")
+@Table(name="RESSOURCE")
 public class Ressource extends Row {
-    @Column(name="c_affectation") public Long affectation;
-    @Column(name="c_titre") public String titre;
-    @Column(name="c_type") public String type;
-    @Lob @Column(name="c_consignes") public String consignes;
-    @Column(name="c_echeance") public LocalDate echeance;
-    @com.fasterxml.jackson.annotation.JsonIgnore @Lob @Column(name="c_fichier") public byte[] fichier;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="AFFECTATION_ID", nullable=false) public Long affectation;
+    @Column(name="TITRE", nullable=false, length=200) public String titre;
+    @Column(name="TYPE", nullable=false, length=30) public String type;
+    @Column(name="DESCRIPTION", length=1000) public String consignes;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.TIMESTAMP)
+    @Column(name="ECHEANCE") public LocalDate echeance;
+    @com.fasterxml.jackson.annotation.JsonIgnore @Lob
+    @Column(name="FICHIER") public byte[] fichier;
     public boolean isDocument(){return fichier!=null;}
-    @Column(name="c_date_ajout") public java.time.LocalDateTime dateAjout;
-    @Column(name="c_fichier_url",length=1000) public String fichierUrl;
+    @Column(name="DATE_AJOUT", nullable=false) public java.time.LocalDateTime dateAjout;
+    @Column(name="FICHIER_URL", length=1000) public String fichierUrl;
 }

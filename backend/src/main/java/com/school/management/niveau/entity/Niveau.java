@@ -4,7 +4,7 @@ import com.school.management.common.entity.Row;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="sc_niveau")
+@Table(name="NIVEAU")
 public class Niveau extends Row {
-    @Column(name="c_nom") public String nom;
+    @Column(name="NOM", nullable=false, length=80) public String nom;
 }

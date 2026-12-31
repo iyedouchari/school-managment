@@ -4,5 +4,5 @@ import jakarta.validation.constraints.*;
 
 public record NiveauDto(
     Long id,
-    @NotBlank String nom
+    @NotBlank @Size(max=80) String nom
 ) {}

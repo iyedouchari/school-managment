@@ -5,10 +5,13 @@ import jakarta.persistence.*;
 import java.math.*;
 
 @Entity
-@Table(name="sc_affectation")
+@Table(name="AFFECTATION")
 public class Affectation extends Row {
-    @Column(name="c_enseignant") public Long enseignant;
-    @Column(name="c_classe") public Long classe;
-    @Column(name="c_matiere") public Long matiere;
-    @Column(name="c_coefficient") public BigDecimal coefficient;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="ENSEIGNANT_ID", nullable=false) public Long enseignant;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="CLASSE_ID", nullable=false) public Long classe;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="MATIERE_ID", nullable=false) public Long matiere;
+    @Column(name="COEFFICIENT", nullable=false, precision=14, scale=4) public BigDecimal coefficient;
 }

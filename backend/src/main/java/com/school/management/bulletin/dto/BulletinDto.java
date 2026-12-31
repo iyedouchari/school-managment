@@ -10,7 +10,7 @@ public record BulletinDto(
     @NotNull Long periode,
     BigDecimal moyenne,
     String details,
-    @NotBlank String statut,
+    @NotBlank @Size(max=20) String statut,
     String snapshot,
     @Size(max=1000) String appreciation,
     LocalDate publication,

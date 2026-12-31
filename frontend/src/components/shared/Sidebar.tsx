@@ -56,7 +56,7 @@ export function Sidebar({
               <Icon name="menu_open" />
             </button>
           </div>
-          <nav className={t.nav}>
+          <nav className={t.nav + " overflow-y-auto"}>
             {menu.map(([key, icon, name]) => {
               const selected = path === key
               return icon ? (

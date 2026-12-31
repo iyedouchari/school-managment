@@ -20,6 +20,13 @@ public class BulletinController extends CrudController<Bulletin,BulletinDto> {
         super(accounts,service);
         this.service=service;
     }
+    @GetMapping(value="/{id}/pdf",produces="application/pdf")
+    public org.springframework.http.ResponseEntity<byte[]> download(@AuthenticationPrincipal Jwt token,@PathVariable Long id){
+        return org.springframework.http.ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
+            .header("Content-Disposition","attachment; filename=bulletin-"+id+".pdf")
+            .body(service.pdf(accounts.current(token),id));
+    }
+
     @PostMapping("/lot")
     public void reports(@AuthenticationPrincipal Jwt jwt,@RequestBody @Valid @NotNull List<@NotNull @Valid BulletinDto> records){
         service.batch(accounts.current(jwt),records);

@@ -26,7 +26,8 @@ public class SecurityConfig {
     @Bean SecurityFilterChain chain(HttpSecurity http) throws Exception {
         return http.csrf(c->c.disable())
             .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(a->a.requestMatchers("/api/v1/auth/login","/api/v1/auth/inscription").permitAll()
+            .authorizeHttpRequests(a->a.requestMatchers(org.springframework.http.HttpMethod.GET,"/api/health").permitAll()
+                .requestMatchers("/api/v1/auth/login","/api/v1/auth/inscription","/api/v1/auth/register","/api/auth/login","/api/auth/register","/api/auth/forgot-password","/api/auth/reset-password","/api/v1/auth/reset-password").permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(o->o.jwt(j->{})).build();
     }

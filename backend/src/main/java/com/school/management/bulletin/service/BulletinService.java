@@ -53,6 +53,14 @@ public class BulletinService extends CrudService<Bulletin,BulletinDto> {
             .skip((long)page*size).limit(size).toList();
     }
 
+    @Transactional(readOnly=true)
+    public byte[] pdf(Utilisateur user,Long id){
+        var report=db.get(Bulletin.class,id);
+        allow(new Scope(db,user).read(report) && !"ENSEIGNANT".equals(user.role));
+        require("PUBLIE".equals(report.statut) && report.moyenne!=null);
+        return ReportPdf.render(report);
+    }
+
     private BulletinDto teacherView(Bulletin b,Scope scope){
         if(b.snapshot==null) return null;
         try {

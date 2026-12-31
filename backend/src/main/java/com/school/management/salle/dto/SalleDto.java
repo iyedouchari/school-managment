@@ -4,6 +4,7 @@ import jakarta.validation.constraints.*;
 
 public record SalleDto(
     Long id,
-    @NotBlank String numero,
-    @NotNull @Positive Integer capacite
+    @NotBlank @Size(max=30) String numero,
+    @NotNull @Positive Integer capacite,
+    @Size(max=50) String type
 ) {}

@@ -11,10 +11,19 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import com.fasterxml.jackson.databind.*;
 
-@SpringBootTest(properties={"spring.datasource.url=jdbc:h2:mem:test;MODE=Oracle","school.email=admin@school.local","school.password=Campus-Local-2026"})
+@org.springframework.test.context.ContextConfiguration(initializers=SchoolTest.TestDatabase.class)
+@SpringBootTest(properties={"spring.datasource.url="+SchoolTest.URL,"spring.datasource.username=sa","spring.datasource.password=","spring.profiles.active=test","school.email=admin@school.local","school.password=Campus-Local-2026"})
 @AutoConfigureMockMvc
 class SchoolTest {
     @Autowired org.springframework.jdbc.core.JdbcTemplate jdbc;
+    static final String URL="jdbc:h2:mem:school_test;MODE=Oracle;DB_CLOSE_DELAY=-1";
+    // Prepare the isolated fixture before Spring starts. The application only validates it.
+    public static class TestDatabase implements org.springframework.context.ApplicationContextInitializer<org.springframework.context.ConfigurableApplicationContext> {
+        public void initialize(org.springframework.context.ConfigurableApplicationContext context){
+            UnifiedSchema.prepare(URL);
+        }
+    }
+    @Autowired jakarta.persistence.EntityManagerFactory entityManager;
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
     String root="/api/v1/";
@@ -31,6 +40,10 @@ class SchoolTest {
         send(post(root+path),token,"{"+body+"}",201);
     }
     @Test void workflow()throws Exception{
+        assertEquals("validate",entityManager.getProperties().get("hibernate.hbm2ddl.auto"));
+        assertEquals(0,jdbc.queryForObject("select count(*) from information_schema.tables where table_name like 'SC!_%' escape '!' or lower(table_name)='flyway_schema_history'",Integer.class));
+        assertEquals("UP",send(get("/api/health"),null,"",200).path("status").asText());
+        send(get(root+"utilisateurs"),null,"",401);
         String a=login("admin");
         add(a,"utilisateurs","'email':'teacher@school.local','password':'Campus-Local-2026','role':'ENSEIGNANT','actif':true");
         add(a,"utilisateurs","'email':'student@school.local','password':'Campus-Local-2026','role':'ELEVE','actif':true");
@@ -93,10 +106,42 @@ class SchoolTest {
             .andExpect(status().isOk()).andExpect(content().bytes(pdf));
         send(get(root+"ressources/1/fichier"),a,"",403);
         send(delete(root+"evaluations/1"),t,"",400);
+        mvc.perform(get(root+"bulletins/1/pdf").header("Authorization","Bearer "+s))
+            .andExpect(status().isOk()).andExpect(content().contentType("application/pdf"))
+            .andExpect(result->{
+                var reportBytes=result.getResponse().getContentAsByteArray();
+                assertTrue(new String(reportBytes,java.nio.charset.StandardCharsets.US_ASCII).startsWith("%PDF-"));
+                java.nio.file.Files.write(java.nio.file.Path.of("target/test-report.pdf"),reportBytes);
+            });
+        send(get(root+"bulletins/1/pdf"),t,"",403);
         verifyClassBoundaries(a,t,s);
         verifyReactContracts(a,t,s);
         verifySchooljee(a,t,s);
         verifyHistory(a,t,s);
+        verifyAdministration(a,t,s);
+        String request="{'firstName':'Jean','lastName':'Test','role':'ENSEIGNANT','email':'demande@example.org','password':'Campus-Example-2026'}";
+        send(post(root+"auth/register"),null,request.replace("ENSEIGNANT","ADMIN"),400);
+        var signup=send(post(root+"auth/register"),null,request,201);
+        assertEquals("PENDING",signup.get("status").asText());
+        assertEquals("ENSEIGNANT",signup.get("role").asText());
+        send(get("/api/admin/bootstrap"),t,"",403);
+        send(get("/api/admin/teachers"),s,"",403);
+        verifyConcurrentWrites(a);
+        var yearRecord=send(get(root+"annees-scolaires"),a,"",200).get(0);
+        send(patch("/api/admin/school-years/"+yearRecord.get("id")+"/activate"),s,"",403);
+        send(patch("/api/admin/school-years/"+yearRecord.get("id")+"/activate"),a,"",200);
+        assertTrue(send(get(root+"annees-scolaires"),a,"",200).get(0).get("actif").asBoolean());
+        var form=send(get(root+"salles"),a,"",200).get(0).deepCopy();
+        String room=mapper.writeValueAsString(form);
+        send(put(root+"salles/"+form.get("id")),t,room,403);
+        send(put(root+"salles/"+form.get("id")),a,room,200);
+        send(get("/api/admin/bootstrap"),s,"",403);
+        send(get("/api/admin/bootstrap"),t,"",403);
+        var lists=send(get("/api/admin/bootstrap"),a,"",200);
+        assertTrue(lists.get("assignments").isArray());
+        assertTrue(lists.get("teachers").isArray());
+        for(var internal:java.util.List.of("resetHash","passwordHash","revision","resetExpiration"))
+            assertFalse(lists.toString().contains(internal));
     }
 
     private void verifySchooljee(String admin,String teacher,String student)throws Exception{
@@ -125,17 +170,85 @@ class SchoolTest {
 
     private void verifyConstraints(){
         var violation=org.springframework.dao.DataIntegrityViolationException.class;
-        assertThrows(violation,()->jdbc.update("update sc_bulletin set c_moyenne=21"));
-        assertThrows(violation,()->jdbc.update("update sc_bulletin set c_statut='INVALID'"));
-        assertThrows(violation,()->jdbc.update("update sc_absence set c_statut='INVALID'"));
-        assertThrows(violation,()->jdbc.update("update sc_ressource set c_type='INVALID'"));
-        assertThrows(violation,()->jdbc.update("update sc_evaluation set c_bareme=null"));
+        assertThrows(violation,()->jdbc.update("update bulletin set moyenne=21"));
+        assertThrows(violation,()->jdbc.update("update bulletin set statut='INVALID'"));
+        assertThrows(violation,()->jdbc.update("update absence set statut='INVALID'"));
+        assertThrows(violation,()->jdbc.update("update ressource set type='INVALID'"));
+        assertThrows(violation,()->jdbc.update("update evaluation set bareme=null"));
         assertEquals(4,jdbc.queryForObject("""
             select count(*) from information_schema.columns
             where column_default is not null and is_nullable='NO' and
-            ((table_name='SC_EVALUATION' and column_name in ('C_BAREME','C_COEFFICIENT')) or
-            (table_name in ('SC_ABSENCE','SC_BULLETIN') and column_name='C_STATUT'))
+            ((table_name='EVALUATION' and column_name in ('BAREME','COEFFICIENT')) or
+            (table_name in ('ABSENCE','BULLETIN') and column_name='STATUT'))
             """,Integer.class));
+    }
+
+    private void verifyConcurrentWrites(String admin) throws Exception {
+        var ready=new java.util.concurrent.CountDownLatch(2);
+        var go=new java.util.concurrent.CountDownLatch(1);
+        var pool=java.util.concurrent.Executors.newFixedThreadPool(2);
+        try {
+            java.util.concurrent.Callable<Integer> submit=()->{
+                ready.countDown();
+                assertTrue(go.await(10,java.util.concurrent.TimeUnit.SECONDS));
+                return mvc.perform(post(root+"niveaux").header("Authorization","Bearer "+admin)
+                    .contentType("application/json").content("{'nom':'Concurrent'}".replace((char)39,(char)34)))
+                    .andReturn().getResponse().getStatus();
+            };
+            var left=pool.submit(submit);
+            var right=pool.submit(submit);
+            assertTrue(ready.await(10,java.util.concurrent.TimeUnit.SECONDS));
+            go.countDown();
+            var codes=java.util.List.of(left.get(15,java.util.concurrent.TimeUnit.SECONDS),
+                right.get(15,java.util.concurrent.TimeUnit.SECONDS));
+            assertEquals(java.util.List.of(201,409),codes.stream().sorted().toList());
+            assertEquals(1,jdbc.queryForObject("select count(*) from niveau where nom='Concurrent'",Integer.class));
+        } finally {
+            go.countDown();
+            pool.shutdownNow();
+        }
+    }
+
+    private void verifyAdministration(String admin,String teacher,String student)throws Exception{
+        for(String collection:java.util.List.of("utilisateurs","eleves","enseignants","annees-scolaires",
+            "periodes","niveaux","filieres","classes","matieres","inscriptions","affectations","salles","seances")){
+            assertTrue(send(get(root+collection+"?page=0&size=500"),admin,"",200).isArray(),collection);
+        }
+        send(delete(root+"niveaux/1"),student,"",403);
+        send(delete(root+"niveaux/1"),teacher,"",403);
+        send(delete(root+"niveaux/1"),admin,"",409);
+        send(delete(root+"utilisateurs/1"),admin,"",400);
+        send(delete(root+"periodes/1"),admin,"",405);
+        var level=send(post(root+"niveaux"),admin,"{'nom':'Temporary'}",201);
+        String levelPath=root+"niveaux/"+level.get("id");
+        send(delete(levelPath),admin,"",204);
+        send(delete(levelPath),admin,"",404);
+        String email="pending@school.local";
+        String credentials="{'email':'"+email+"','password':'Campus-Local-2026'}";
+        send(post(root+"auth/inscription"),null,credentials,200);
+        send(post(root+"auth/login"),null,credentials,401);
+        var user=send(get(root+"utilisateurs?q=pending"),admin,"",200).get(0);
+        assertFalse(user.get("actif").asBoolean());
+        assertFalse(user.has("password"));
+        String body="{'email':'"+email+"','role':'ELEVE','actif':true}";
+        String path=root+"utilisateurs/"+user.get("id");
+        send(put(path),teacher,body,403);
+        send(put(path),student,body,403);
+        send(put(path),admin,body,200);
+        String token=login("pending");
+        send(get(root+"auth/me"),token,"",200);
+        send(post(root+"auth/password"),token,"{'previous':'Campus-Local-2026','password':'Changed-Local-2026'}",200);
+        send(get(root+"auth/me"),token,"",401);
+        var next=send(post(root+"auth/login"),null,credentials.replace("Campus-","Changed-"),200).get("token").asText();
+        var issue=root+"auth/recovery/"+user.get("id");
+        send(post(issue),student,"",403);
+        String code=send(post(issue),admin,"",200).get("code").asText();
+        String reset="{'email':'"+email+"','code':'"+code+"','newPassword':'Changed-Local-2027'}";
+        send(post("/api/auth/reset-password"),null,reset.replace(code,"wrong"),400);
+        send(post("/api/auth/reset-password"),null,reset,200);
+        send(post("/api/auth/reset-password"),null,reset,400);
+        send(get(root+"auth/me"),next,"",401);
+        send(post(root+"auth/login"),null,credentials.replace("Campus-Local-2026","Changed-Local-2027"),200);
     }
 
     private void verifyHistory(String admin,String teacher,String student)throws Exception{
@@ -182,6 +295,7 @@ class SchoolTest {
             assertEquals(0,send(get(root+path),peer,"",200).size());
             assertEquals(0,send(get(root+path),other,"",200).size());
         }
+        send(get(root+"bulletins/1/pdf"),peer,"",403);
         send(get(root+"evaluations/1"),other,"",403);
         send(delete(root+"evaluations/1"),other,"",403);
         send(get(root+"ressources/1/fichier"),other,"",403);

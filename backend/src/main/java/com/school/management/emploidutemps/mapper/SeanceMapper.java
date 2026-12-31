@@ -14,10 +14,11 @@ public class SeanceMapper implements DtoMapper<Seance,SeanceDto> {
         entity.debut = input.debut();
         entity.fin = input.fin();
         entity.annulee = input.annulee();
+        entity.type = input.type();
         return entity;
     }
 
     public SeanceDto toDto(Seance entity) {
-        return new SeanceDto(entity.id, entity.affectation, entity.salle, entity.debut, entity.fin, entity.annulee);
+        return new SeanceDto(entity.id, entity.affectation, entity.salle, entity.debut, entity.fin, entity.annulee, entity.type);
     }
 }

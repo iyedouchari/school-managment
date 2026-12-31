@@ -8,5 +8,5 @@ public record InscriptionDto(
     @NotNull Long eleve,
     @NotNull Long classe,
     @NotNull LocalDate entree,
-    @NotBlank String statut
+    @NotBlank @Size(max=20) String statut
 ) {}

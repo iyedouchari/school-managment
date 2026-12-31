@@ -25,5 +25,10 @@ public class ClasseService extends CrudService<Classe,ClasseDto> {
         if(old!=null) require(java.util.Objects.equals(c.niveau,old.niveau));
         if(old!=null) require(java.util.Objects.equals(c.filiere,old.filiere));
         require(!db.get(Annee.class,c.annee).cloture);
+        if(c.capacite!=null && old!=null){
+            long enrolled=db.all(com.school.management.inscription.entity.Inscription.class).stream()
+                .filter(i->i.classe.equals(old.id) && "ACTIVE".equals(i.statut)).count();
+            require(enrolled<=c.capacite);
+        }
     }
 }

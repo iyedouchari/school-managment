@@ -10,10 +10,11 @@ public class FiliereMapper implements DtoMapper<Filiere,FiliereDto> {
     public Filiere toEntity(FiliereDto input) {
         var entity=new Filiere();
         entity.nom = input.nom();
+        entity.description = input.description();
         return entity;
     }
 
     public FiliereDto toDto(Filiere entity) {
-        return new FiliereDto(entity.id, entity.nom);
+        return new FiliereDto(entity.id, entity.nom, entity.description);
     }
 }

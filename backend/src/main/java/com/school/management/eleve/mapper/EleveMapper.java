@@ -13,10 +13,13 @@ public class EleveMapper implements DtoMapper<Eleve,EleveDto> {
         entity.matricule = input.matricule();
         entity.nom = input.nom();
         entity.prenom = input.prenom();
+        entity.dateNaissance = input.dateNaissance();
+        entity.telephone = input.telephone();
+        entity.adresse = input.adresse();
         return entity;
     }
 
     public EleveDto toDto(Eleve entity) {
-        return new EleveDto(entity.id, entity.utilisateur, entity.matricule, entity.nom, entity.prenom);
+        return new EleveDto(entity.id, entity.utilisateur, entity.matricule, entity.nom, entity.prenom, entity.dateNaissance, entity.telephone, entity.adresse);
     }
 }

@@ -24,6 +24,8 @@ public class SeanceService extends CrudService<Seance,SeanceDto> {
     @Override
     protected void validate(Utilisateur user,Seance s,Seance old,SeanceDto input){
         if(old!=null) require(java.util.Objects.equals(s.affectation,old.affectation));
+        if(s.type==null) s.type=old==null?"COURS":old.type;
+        require(java.util.Set.of("COURS","TP","EXAMEN","AUTRE").contains(s.type));
         var a=db.get(Affectation.class,s.affectation);
         var y=year(a.classe);
         require(!y.cloture && s.debut.isBefore(s.fin) && s.debut.toLocalDate().equals(s.fin.toLocalDate())

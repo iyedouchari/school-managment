@@ -3,10 +3,18 @@ spring:
     name: school-managment
   profiles:
     default: dev
+  sql:
+    init:
+      mode: never
+  flyway:
+    enabled: false
+  liquibase:
+    enabled: false
   jpa:
+    generate-ddl: false
     open-in-view: false
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
   jackson:
     deserialization:
       fail-on-unknown-properties: true

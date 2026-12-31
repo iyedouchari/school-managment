@@ -4,11 +4,13 @@ import com.school.management.common.entity.Row;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="sc_absence")
+@Table(name="ABSENCE")
 public class Absence extends Row {
-    @Column(name="c_seance") public Long seance;
-    @Column(name="c_inscription") public Long inscription;
-    @Column(name="c_statut") public String statut;
-    @Column(name="c_justification",length=1000) public String justification;
-    @Column(name="c_date_saisie") public java.time.LocalDateTime dateSaisie;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="SEANCE_ID", nullable=false) public Long seance;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="INSCRIPTION_ID", nullable=false) public Long inscription;
+    @Column(name="STATUT", nullable=false, length=20) public String statut;
+    @Column(name="JUSTIFICATION", length=1000) public String justification;
+    @Column(name="DATE_SAISIE", nullable=false) public java.time.LocalDateTime dateSaisie;
 }

@@ -14,10 +14,12 @@ public class EnseignantMapper implements DtoMapper<Enseignant,EnseignantDto> {
         entity.nom = input.nom();
         entity.prenom = input.prenom();
         entity.specialite = input.specialite();
+        entity.telephone = input.telephone();
+        entity.dateEmbauche = input.dateEmbauche();
         return entity;
     }
 
     public EnseignantDto toDto(Enseignant entity) {
-        return new EnseignantDto(entity.id, entity.utilisateur, entity.matricule, entity.nom, entity.prenom, entity.specialite);
+        return new EnseignantDto(entity.id, entity.utilisateur, entity.matricule, entity.nom, entity.prenom, entity.specialite, entity.telephone, entity.dateEmbauche);
     }
 }

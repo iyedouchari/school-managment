@@ -1,5 +1,7 @@
 # Architecture et API
 
+La base Oracle est geree par le DBA. SQL puis mapping JPA, repository, service, DTO et REST. Le contrat est consomme par React avec validation Zod. Voir [le referentiel](../database/README.md) et [la matrice des 18 modules](integration-report.md). Hibernate valide les colonnes et la connexion. L'application utilise uniquement les transactions metier.
+
 ## Backend · page 3
 
 Le monolithe Spring Boot organise ses modules sous [com.school.management](../backend/src/main/java/com/school/management/). Les packages composés suivent la convention minuscule autorisée dans le dossier de conception. Les deux modules anneescolaire et emploidutemps contiennent les entités Annee et Seance.
@@ -11,15 +13,15 @@ Exemple pour [eleve](../backend/src/main/java/com/school/management/eleve/)
 | controller | EleveController.java | Exposer la collection /api/v1/eleves et les opérations HTTP héritées |
 | service | EleveService.java | Valider le rôle et la liaison au compte |
 | repository | EleveRepository.java | Accéder aux données avec Spring Data JPA |
-| entity | Eleve.java | Mapper la table sc_eleve |
+| entity | Eleve.java | Mapper la table ELEVE |
 | dto | EleveDto.java | Définir et valider les données échangées |
 | mapper | EleveMapper.java | Convertir l’entité et le DTO |
 
-Les 18 modules persistants réutilisent CrudController et CrudService dans common pour les opérations communes. Les règles spécifiques restent dans les services métier. Scope vérifie les droits sur chaque enregistrement. AuthService et JwtService gèrent la session. DashboardService calcule les statistiques et BulletinService fige les résultats à la publication. Les migrations sont dans backend/src/main/resources/db/migration. Les tests sont regroupés dans unit et integration.
+Les 18 modules persistants réutilisent CrudController et CrudService dans common pour les opérations communes. Les règles spécifiques restent dans les services métier. Scope vérifie les droits sur chaque enregistrement. AuthService et JwtService gèrent la session. DashboardService calcule les statistiques et BulletinService fige les résultats à la publication. Le SQL actif est dans database/schema.sql. Les migrations SC historiques restent archivees. Les tests sont regroupés dans unit et integration.
 
 ## Frontend · page 4
 
-Le point d’entrée main.tsx charge App.tsx, QueryProvider et AuthContext. ProtectedRoute limite la navigation aux routes de chaque rôle. AppRoutes déclare les 25 pages demandées et le tableau de bord administrateur. Les autres destinations redirigent vers le tableau de bord du rôle. Les écrans non demandés restent désactivés.
+Le point d’entrée main.tsx charge App.tsx, QueryProvider et AuthContext. ProtectedRoute limite la navigation aux routes de chaque rôle. AppRoutes déclare les 42 pages demandées et le tableau de bord administrateur. Les autres destinations redirigent vers le tableau de bord du rôle. Les écrans non demandés restent désactivés.
 
 - features/eleve contient api, components, pages, hooks, types et schemas.
 - pages/admin, pages/enseignant et pages/eleve contiennent les tableaux de bord.

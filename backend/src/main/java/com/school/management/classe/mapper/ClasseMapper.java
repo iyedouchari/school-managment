@@ -13,10 +13,11 @@ public class ClasseMapper implements DtoMapper<Classe,ClasseDto> {
         entity.niveau = input.niveau();
         entity.filiere = input.filiere();
         entity.nom = input.nom();
+        entity.capacite = input.capacite();
         return entity;
     }
 
     public ClasseDto toDto(Classe entity) {
-        return new ClasseDto(entity.id, entity.annee, entity.niveau, entity.filiere, entity.nom);
+        return new ClasseDto(entity.id, entity.annee, entity.niveau, entity.filiere, entity.nom, entity.capacite);
     }
 }

@@ -5,7 +5,7 @@ export const evaluationSchema = z.looseObject({
   periode: z.number(),
   titre: z.string(),
   type: z.string(),
-  jour: z.string(),
+  jour: z.string().nullable(),
   coefficient: z.number(),
   bareme: z.number(),
 })

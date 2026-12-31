@@ -18,16 +18,21 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 @Service
 @Transactional
 public class AuthService implements ApplicationRunner {
+    private final com.school.management.common.repository.Catalog catalog;
     final UtilisateurRepository users;
     final BCryptPasswordEncoder passwords;
     final JwtService jwt;
     @Value("${school.email}") String email;
     @Value("${school.password}") String password;
-    public AuthService(UtilisateurRepository users, BCryptPasswordEncoder passwords, JwtService jwt){
+    public AuthService(UtilisateurRepository users, BCryptPasswordEncoder passwords, JwtService jwt,
+        com.school.management.common.repository.Catalog catalog){
+        this.catalog=catalog;
         this.users=users; this.passwords=passwords; this.jwt=jwt;
     }
     
     public void run(ApplicationArguments args){
+        catalog.verifyWriteLock();
+        catalog.lock();
         if(users.count()==0) create(new Credentials(email,password),"ADMIN",true);
     }
     public String hash(String password){
@@ -41,27 +46,78 @@ public class AuthService implements ApplicationRunner {
         u.hash=hash(c.password()); u.role=role; u.actif=active; u.revision=0;
         return users.save(u);
     }
+    public Utilisateur requestAccount(Credentials c,String first,String last,String role){
+        if(!Set.of("ELEVE","ENSEIGNANT").contains(role)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        var user=create(c,role,false);
+        user.prenom=first.strip();
+        user.nom=last.strip();
+        return user;
+    }
+
     public void register(Credentials c){
         create(c,"ELEVE",false);
     }
     public Map<String,Object> login(Credentials c){
+        return login(c,false);
+    }
+
+    public Map<String,Object> login(Credentials c,boolean reportPending){
         var u=users.findByEmail(c.email().strip().toLowerCase(Locale.ROOT));
-        if(u==null || !u.actif || !passwords.matches(c.password(),u.hash)) throw unauthorized();
+        if(u==null || !passwords.matches(c.password(),u.hash)) throw unauthorized();
+        if(!u.actif){
+            if(reportPending) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+            throw unauthorized();
+        }
         return Map.of("user",u,"token",jwt.issue(u));
     }
     private ResponseStatusException unauthorized(){return new ResponseStatusException(HttpStatus.UNAUTHORIZED);}
     public Utilisateur current(Jwt token){
+        if(token==null || token.getSubject()==null || !token.getSubject().matches("[0-9]{1,18}")) throw unauthorized();
         var u=users.findById(Long.valueOf(token.getSubject())).orElseThrow(this::unauthorized);
         if(!u.actif || !u.revision.toString().equals(token.getClaimAsString("rev"))) throw unauthorized();
         return u;
     }
     
+    /** Delivery is restricted to the administrator after an identity check. */
+    public String issueCode(Jwt token,Long id){
+        catalog.lock();
+        var admin=current(token);
+        if(!"ADMIN".equals(admin.role) || admin.id.equals(id))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        var user=catalog.get(Utilisateur.class,id);
+        if(!user.actif || "ADMIN".equals(user.role)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        var code=UUID.randomUUID().toString();
+        user.resetHash=passwords.encode(code);
+        user.resetExpiration=java.time.LocalDateTime.now().plusMinutes(15);
+        return code;
+    }
+
+    public void reset(String address,String code,String password){
+        catalog.lock();
+        var user=users.findByEmail(address.strip().toLowerCase(Locale.ROOT));
+        if(user==null || !user.actif || user.resetHash==null || user.resetExpiration==null
+                || !user.resetExpiration.isAfter(java.time.LocalDateTime.now())
+                || !passwords.matches(code,user.resetHash))
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        user.hash=hash(password);
+        invalidate(user);
+    }
+
+    private void invalidate(Utilisateur user){
+        user.resetHash=null;
+        user.resetExpiration=null;
+        user.revision++;
+    }
+
     public void change(Jwt token,Change c){
+        catalog.lock();
         var u=current(token);
-        if(!passwords.matches(c.previous(),u.hash)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
-        u.hash=hash(c.password()); u.revision++;
+        if(c.previous()==null || !passwords.matches(c.previous(),u.hash)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        if(c.previous().equals(c.password())) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        u.hash=hash(c.password()); invalidate(u);
     }
     public void logout(Jwt token){
-        current(token).revision++;
+        catalog.lock();
+        invalidate(current(token));
     }
 }

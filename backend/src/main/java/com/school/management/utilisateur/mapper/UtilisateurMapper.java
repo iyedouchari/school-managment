@@ -12,10 +12,12 @@ public class UtilisateurMapper implements DtoMapper<Utilisateur,UtilisateurDto> 
         entity.email = input.email();
         entity.role = input.role();
         entity.actif = input.actif();
+        entity.prenom = input.prenom();
+        entity.nom = input.nom();
         return entity;
     }
 
     public UtilisateurDto toDto(Utilisateur entity) {
-        return new UtilisateurDto(entity.id, entity.email, entity.role, entity.actif, null);
+        return new UtilisateurDto(entity.id, entity.email, entity.role, entity.actif, null, entity.prenom, entity.nom);
     }
 }

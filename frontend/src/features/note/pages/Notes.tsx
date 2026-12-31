@@ -286,7 +286,7 @@ export function Results({
           i={personal ? 23 : 7}
           index={personal ? 1 : 0}
           rows={[...ns]
-            .sort((a, b) => ev(b)!.jour.localeCompare(ev(a)!.jour))
+            .sort((a, b) => (ev(b)?.jour ?? '').localeCompare(ev(a)?.jour ?? ''))
             .map((n) => {
               const e = ev(n)!
               return [

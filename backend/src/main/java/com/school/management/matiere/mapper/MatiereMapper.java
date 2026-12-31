@@ -11,10 +11,11 @@ public class MatiereMapper implements DtoMapper<Matiere,MatiereDto> {
         var entity=new Matiere();
         entity.code = input.code();
         entity.nom = input.nom();
+        entity.description = input.description();
         return entity;
     }
 
     public MatiereDto toDto(Matiere entity) {
-        return new MatiereDto(entity.id, entity.code, entity.nom);
+        return new MatiereDto(entity.id, entity.code, entity.nom, entity.description);
     }
 }

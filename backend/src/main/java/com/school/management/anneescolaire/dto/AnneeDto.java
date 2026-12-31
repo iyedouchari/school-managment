@@ -5,8 +5,9 @@ import jakarta.validation.constraints.*;
 
 public record AnneeDto(
     Long id,
-    @NotBlank String libelle,
+    @NotBlank @Size(max=30) String libelle,
     @NotNull LocalDate debut,
     @NotNull LocalDate fin,
-    @NotNull Boolean cloture
+    @NotNull Boolean cloture,
+    Boolean actif
 ) {}

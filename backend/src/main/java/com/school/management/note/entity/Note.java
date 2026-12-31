@@ -5,11 +5,13 @@ import jakarta.persistence.*;
 import java.math.*;
 
 @Entity
-@Table(name="sc_note")
+@Table(name="NOTE")
 public class Note extends Row {
-    @Column(name="c_evaluation") public Long evaluation;
-    @Column(name="c_inscription") public Long inscription;
-    @Column(name="c_valeur") public BigDecimal valeur;
-    @Column(name="c_commentaire",length=500) public String commentaire;
-    @Column(name="c_date_saisie") public java.time.LocalDateTime dateSaisie;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="EVALUATION_ID", nullable=false) public Long evaluation;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="INSCRIPTION_ID", nullable=false) public Long inscription;
+    @Column(name="VALEUR", nullable=false, precision=14, scale=4) public BigDecimal valeur;
+    @Column(name="COMMENTAIRE", length=500) public String commentaire;
+    @Column(name="DATE_SAISIE", nullable=false) public java.time.LocalDateTime dateSaisie;
 }

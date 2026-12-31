@@ -54,6 +54,15 @@ public abstract class CrudService<E extends Row,D> {
         return mapper.toDto(repository.save(row));
     }
 
+    public void removeAsAdmin(Utilisateur user,Long id){
+        allow("ADMIN".equals(user.role));
+        db.lock();
+        var record=repository.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+        if(record instanceof Utilisateur) require(!user.id.equals(id));
+        repository.delete(record);
+        repository.flush();
+    }
+
     protected abstract void validate(Utilisateur user,E row,E old,D input);
 
     protected Annee year(Long classe){return db.get(Annee.class,db.get(Classe.class,classe).annee);}

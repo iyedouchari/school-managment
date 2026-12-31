@@ -57,7 +57,7 @@ export function StudentDashboard() {
           <Table
             i={34}
             rows={[...notes]
-              .sort((a, b) => ev(b)!.jour.localeCompare(ev(a)!.jour))
+              .sort((a, b) => (ev(b)?.jour ?? '').localeCompare(ev(a)?.jour ?? ''))
               .slice(0, 5)
               .map((n) => [
                 subject(course(ev(n))) + ' — ' + ev(n)?.titre,

@@ -13,10 +13,11 @@ public class AnneeMapper implements DtoMapper<Annee,AnneeDto> {
         entity.debut = input.debut();
         entity.fin = input.fin();
         entity.cloture = input.cloture();
+        entity.actif = input.actif();
         return entity;
     }
 
     public AnneeDto toDto(Annee entity) {
-        return new AnneeDto(entity.id, entity.libelle, entity.debut, entity.fin, entity.cloture);
+        return new AnneeDto(entity.id, entity.libelle, entity.debut, entity.fin, entity.cloture, entity.actif);
     }
 }

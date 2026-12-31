@@ -7,5 +7,6 @@ import jakarta.persistence.*;
 @MappedSuperclass
 public abstract class Row {
     @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
-    public Long id;
+    @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
+    @Column(name="ID",nullable=false) public Long id;
 }
