@@ -53,6 +53,29 @@ public class RessourceService extends CrudService<Ressource,RessourceDto> {
         }
         boolean instructions=f.consignes!=null && !f.consignes.isBlank();
         require(instructions || (!"DEVOIR".equals(f.type) && (f.fichier!=null || f.fichierUrl!=null)));
+        String normTitle=f.titre.strip();
+        f.titre=normTitle;
+        for(var other:db.all(Ressource.class)){
+            if(!other.id.equals(f.id) && other.affectation.equals(f.affectation)
+                && other.type.equals(f.type) && other.titre.strip().equalsIgnoreCase(normTitle)){
+                throw new ResponseStatusException(HttpStatus.CONFLICT,"Publication deja existante pour cette classe.");
+            }
+        }
+    }
+
+    public List<RessourceDto> publishBatch(Utilisateur user,List<Long> affectations,RessourceDto template){
+        db.lock();
+        allow("ENSEIGNANT".equals(user.role));
+        require(affectations!=null && !affectations.isEmpty());
+        var unique=new LinkedHashSet<>(affectations);
+        require(unique.size()==affectations.size());
+        var created=new ArrayList<RessourceDto>(unique.size());
+        for(Long affId:unique){
+            var item=new RessourceDto(null,affId,template.titre(),template.type(),template.modeDevoir(),
+                template.consignes(),template.echeance(),template.fichier(),null,template.fichierUrl(),null);
+            created.add(save(user,null,item));
+        }
+        return created;
     }
     public byte[] download(Utilisateur user,Long id){
         var resource=db.get(Ressource.class,id);

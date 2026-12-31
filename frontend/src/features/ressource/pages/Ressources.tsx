@@ -44,14 +44,27 @@ export function Materials({
     useSchool()
   const i = personal ? (homework ? 20 : 29) : homework ? 10 : 11,
     s = design(i)
+  const taughtSubjects = d.matieres.filter((mat) =>
+    d.affectations.some((af) => af.matiere === mat.id),
+  )
   const [editing, edit] = useState<Row>(),
     [selected, selectDevoir] = useState<number>(0),
+    [subjectId, setSubjectId] = useState<number>(taughtSubjects[0]?.id || 0),
+    [selectedCourses, setSelectedCourses] = useState<number[]>(() => {
+      const first = taughtSubjects[0]?.id || 0
+      const matchAff = d.affectations.find((af) => af.matiere === first)
+      return matchAff ? [matchAff.id] : []
+    }),
     [cFilter, setCFilter] = useState(0),
     [q, search] = useState(''),
     [m, setM] = useState(
       Number(new URLSearchParams(location.search).get('matiere')),
     ),
     [tab, setTab] = useState(0)
+  const availableCourses = d.affectations.filter((af) => af.matiere === subjectId)
+  const allSelected =
+    availableCourses.length > 0 &&
+    availableCourses.every((af) => selectedCourses.includes(af.id))
   const rendus = (d.rendus || []) as Row[]
   const mySub = (ressourceId: number) =>
     rendus.find((x) => x.ressource === ressourceId)
@@ -109,21 +122,32 @@ export function Materials({
           reader.readAsDataURL(file)
         })
       }
-      await api(
-        'ressources' + (editing ? '/' + editing.id : ''),
-        session.token,
-        editing ? 'PUT' : 'POST',
-        {
+      if (editing) {
+        await api('ressources/' + editing.id, session.token, 'PUT', {
           titre: v.get('titre'),
           type: homework ? 'DEVOIR' : v.get('type'),
           modeDevoir: homework ? (v.get('modeDevoir') || 'EXERCICE') : null,
           fichierUrl: v.get('fichierUrl') || null,
-          affectation: editing?.affectation || Number(v.get('cours')),
+          affectation: editing.affectation,
           consignes: v.get('consignes') || null,
           echeance: v.get('date') || null,
           fichier,
-        },
-      )
+        })
+      } else {
+        if (!selectedCourses.length) {
+          throw Error('Sélectionnez au moins une classe destinataire.')
+        }
+        await api('ressources/lot', session.token, 'POST', {
+          affectations: selectedCourses,
+          titre: v.get('titre'),
+          type: homework ? 'DEVOIR' : v.get('type'),
+          modeDevoir: homework ? (v.get('modeDevoir') || 'EXERCICE') : null,
+          fichierUrl: v.get('fichierUrl') || null,
+          consignes: v.get('consignes') || null,
+          echeance: v.get('date') || null,
+          fichier,
+        })
+      }
       form.reset()
       edit(undefined)
     }, 'Publication enregistrée.')
@@ -185,22 +209,78 @@ export function Materials({
                 defaultValue={editing?.titre}
               />
             </Field>
-            <Field label="Classe cible • Matière">
-              <select
-                name="cours"
-                disabled={!!editing}
-                className={t.field}
-                defaultValue={editing?.affectation || ''}
-                required
-              >
-                <option value="">Sélectionner…</option>
-                {d.affectations.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {group(a)} • {subject(a)}
-                  </option>
-                ))}
-              </select>
-            </Field>
+            {editing ? (
+              <Field label="Classe cible • Matière">
+                <input
+                  readOnly
+                  className={t.field}
+                  value={group(course(editing)) + ' • ' + subject(course(editing))}
+                />
+              </Field>
+            ) : (
+              <>
+                <Field label="Matière">
+                  <select
+                    name="matiere"
+                    className={t.field}
+                    value={subjectId}
+                    required
+                    onChange={(ev) => {
+                      const nextMat = Number(ev.target.value)
+                      setSubjectId(nextMat)
+                      const nextCourses = d.affectations.filter((af) => af.matiere === nextMat)
+                      setSelectedCourses(nextCourses.length === 1 ? [nextCourses[0].id] : [])
+                    }}
+                  >
+                    <option value="">Sélectionner…</option>
+                    {taughtSubjects.map((mat) => (
+                      <option key={mat.id} value={mat.id}>
+                        {mat.nom}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+                <Field label="Classes destinataires">
+                  <div className="grid gap-2 rounded border border-light-outline-variant p-3">
+                    {availableCourses.length > 1 && (
+                      <label className="flex items-center gap-2 font-medium border-b border-light-outline-variant pb-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={allSelected}
+                          onChange={(ev) =>
+                            setSelectedCourses(
+                              ev.target.checked
+                                ? availableCourses.map((af) => af.id)
+                                : [],
+                            )
+                          }
+                        />
+                        Sélectionner toutes les classes
+                      </label>
+                    )}
+                    {availableCourses.map((af) => (
+                      <label key={af.id} className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedCourses.includes(af.id)}
+                          onChange={(ev) =>
+                            setSelectedCourses((prev) =>
+                              ev.target.checked
+                                ? [...prev, af.id]
+                                : prev.filter((id) => id !== af.id),
+                            )
+                          }
+                        />
+                        {group(af)}
+                      </label>
+                    ))}
+                    {!availableCourses.length && (
+                      <span className={muted}>Aucune classe affectée pour cette matière.</span>
+                    )}
+                  </div>
+                </Field>
+              </>
+            )}
             {homework && (
               <Field label="Pour le">
                 <input
@@ -252,17 +332,16 @@ export function Materials({
                 {homework ? 'Devoirs publiés' : 'Ressources publiées'} (
                 {rows.length})
               </h2>
-              {homework && (
-                <div className="flex flex-wrap gap-2">
-                  <Pick
-                    rows={d.classes}
-                    value={cFilter}
-                    set={setCFilter}
-                    all="Toutes les classes"
-                  />
-                  <Search q={q} set={search} placeholder="Filtrer..." />
-                </div>
-              )}
+              <div className="flex flex-wrap gap-2">
+                <Pick
+                  rows={d.classes}
+                  value={cFilter}
+                  set={setCFilter}
+                  all="Toutes les classes"
+                />
+                {choose}
+                <Search q={q} set={search} placeholder="Filtrer..." />
+              </div>
             </div>
             {rows.map((r) => {
               const clsRoster = homework ? roster(course(r)) : []
@@ -279,6 +358,7 @@ export function Materials({
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <b>{r.titre}</b>
+                        <Badge>{group(course(r))}</Badge>
                         {homework && (
                           <Badge>
                             {r.modeDevoir === 'RENDRE'
