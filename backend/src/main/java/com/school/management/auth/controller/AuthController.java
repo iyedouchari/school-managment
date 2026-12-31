@@ -48,4 +48,9 @@ public class AuthController {
     @PostMapping("/logout") public void logout(@AuthenticationPrincipal Jwt token){
         service.logout(token);
     }
+    public record Contact(@jakarta.validation.constraints.Size(max=30) String telephone,
+                          @jakarta.validation.constraints.Size(max=500) String adresse){}
+    @PutMapping("/profile") public void updateProfile(@AuthenticationPrincipal Jwt token,@Valid @RequestBody Contact input){
+        service.updateContact(token,input.telephone(),input.adresse());
+    }
 }

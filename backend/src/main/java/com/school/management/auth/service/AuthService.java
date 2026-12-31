@@ -98,6 +98,27 @@ public class AuthService implements ApplicationRunner {
         invalidate(user);
     }
 
+    public void updateContact(Jwt token, String telephone, String adresse){
+        catalog.lock();
+        var user=current(token);
+        String phone=telephone==null || telephone.isBlank()?null:telephone.strip();
+        String addr=adresse==null || adresse.isBlank()?null:adresse.strip();
+        if("ELEVE".equals(user.role)){
+            var student=catalog.all(com.school.management.eleve.entity.Eleve.class).stream()
+                .filter(e->user.id.equals(e.utilisateur)).findFirst()
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+            student.telephone=phone;
+            student.adresse=addr;
+        }else if("ENSEIGNANT".equals(user.role)){
+            var teacher=catalog.all(com.school.management.enseignant.entity.Enseignant.class).stream()
+                .filter(e->user.id.equals(e.utilisateur)).findFirst()
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));
+            teacher.telephone=phone;
+        }else{
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+    }
+
     private void invalidate(Utilisateur user){
         user.resetHash=null;
         user.resetExpiration=null;

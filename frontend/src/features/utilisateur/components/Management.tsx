@@ -111,10 +111,53 @@ export function Management({
   )
 }
 export function Profile({ exit }: { exit: () => void }) {
-  const { session, run, profile } = useSchool()
+  const { d, session, run, profile, busy } = useSchool()
+  const isStudent = session.user.role === 'ELEVE'
+  const isTeacher = session.user.role === 'ENSEIGNANT'
+  const contact = isStudent
+    ? d.eleves.find((x) => x.utilisateur === session.user.id)
+    : isTeacher
+      ? d.enseignants.find((x) => x.utilisateur === session.user.id)
+      : undefined
   return (
     <Panel title={profile}>
       <p>{session.user.email}</p>
+      {(isStudent || isTeacher) && contact && (
+        <form
+          key={contact.id + '-' + (contact.telephone || '') + '-' + (contact.adresse || '')}
+          className="grid gap-4 max-w-md mb-6"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const body = Object.fromEntries(new FormData(e.currentTarget))
+            run(
+              () => api('auth/profile', session.token, 'PUT', body),
+              'Coordonnées mises à jour.',
+            )
+          }}
+        >
+          <Field label="Téléphone">
+            <input
+              className={t.field}
+              type="text"
+              name="telephone"
+              maxLength={30}
+              defaultValue={contact.telephone || ''}
+            />
+          </Field>
+          {isStudent && (
+            <Field label="Adresse">
+              <input
+                className={t.field}
+                type="text"
+                name="adresse"
+                maxLength={500}
+                defaultValue={contact.adresse || ''}
+              />
+            </Field>
+          )}
+          <Action disabled={busy}>Enregistrer mes coordonnées</Action>
+        </form>
+      )}
       <form
         className="grid gap-4 max-w-md"
         onSubmit={(e) => {
@@ -138,7 +181,7 @@ export function Profile({ exit }: { exit: () => void }) {
             required
           />
         </Field>
-        <Action>Modifier et me déconnecter</Action>
+        <Action disabled={busy}>Modifier et me déconnecter</Action>
       </form>
     </Panel>
   )
