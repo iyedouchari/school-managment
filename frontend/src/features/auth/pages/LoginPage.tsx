@@ -6,6 +6,7 @@ import { AuthLayout } from '../../../layouts/AuthLayout'
 import { brand, Theme } from '../../../components/shared/Brand'
 export function LoginPage({ enter }: { enter: (s: Session) => void }) {
   const [msg, set] = useState(''),
+    [ok, setOk] = useState(false),
     [visible, show] = useState(false),
     [busy, wait] = useState(false)
   const [recover, setRecover] = useState(['/forgot-password', '/reset-password'].includes(location.pathname))
@@ -26,7 +27,8 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
         })
         setRecover(false)
         form.reset()
-        set('Mot de passe modifi\u00e9. Connectez-vous.')
+        setOk(true)
+        set('Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe.')
       } else if (register) {
         const data = new FormData(form)
         await api('auth/register', '', 'POST', {
@@ -34,12 +36,20 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
         })
         setRegister(false)
         form.reset()
-        set('Demande enregistr\u00e9e. Un administrateur doit l\u2019activer avant la connexion.')
+        setOk(true)
+        set('Demande de compte enregistrée avec succès. Votre compte est en cours de validation par l’administration : vous pourrez vous connecter dès son activation.')
       } else {
+        setOk(false)
         enter(await login(String(email), String(password)))
       }
     } catch (error) {
-      set((error as Error).message)
+      setOk(false)
+      const message = (error as Error).message
+      set(
+        register && message.startsWith('Doublon')
+          ? 'Cette adresse email est déjà enregistrée. Si votre demande a déjà été envoyée, patientez le temps de sa validation par un administrateur.'
+          : message,
+      )
     } finally {
       wait(false)
     }
@@ -64,7 +74,22 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
           </p>
         </div>
         <form className="grid gap-4" onSubmit={submit}>
-          {msg && <p role="status">{msg}</p>}
+          {msg && (
+            <div
+              role="status"
+              className={
+                'rounded border-l-4 p-3 text-body-sm ' +
+                (ok
+                  ? 'border-light-secondary bg-light-surface-container text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface'
+                  : 'border-light-error bg-light-surface-container text-light-error dark:bg-dark-surface-container dark:text-dark-error')
+              }
+            >
+              <p className="font-semibold mb-0.5">
+                {ok ? 'Confirmation' : 'Attention'}
+              </p>
+              <p>{msg}</p>
+            </div>
+          )}
           {register && (
             <>
               <Field label={"Pr\u00e9nom"}>
@@ -118,14 +143,16 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
           <Action disabled={busy}>{recover ? 'Modifier le mot de passe' : register ? 'Demander un compte' : 'Se connecter'}</Action>
           <button type="button" disabled={busy} className={t.link} onClick={() => {
             set('')
+            setOk(false)
             setRecover(false)
             setRegister(!register)
           }}>
-            {register ? 'Retour \u00e0 la connexion' : 'Cr\u00e9er un compte'}
+            {register ? 'Retour à la connexion' : 'Créer un compte'}
           </button>
           {!register && (
             <button className={t.link} type="button" disabled={busy} onClick={() => {
               set('')
+              setOk(false)
               setRecover(!recover)
             }}>
               {recover ? 'Retour' : 'Mot de passe oubli\u00e9 ?'}
