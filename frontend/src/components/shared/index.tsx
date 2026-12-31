@@ -22,16 +22,19 @@ export function Action({
   icon,
   children,
   outline,
+  className = '',
   ...props
 }: ComponentProps<'button'> & {
   to?: string
   icon?: string
   outline?: boolean
 }) {
-  const c = outline
-    ? 'border border-light-outline-variant dark:border-dark-outline-variant rounded px-4 py-2 flex items-center gap-1 ' +
-      primary
-    : t.button
+  const c =
+    (outline
+      ? 'border border-light-outline-variant dark:border-dark-outline-variant rounded px-4 py-2 flex items-center gap-1 whitespace-nowrap shrink-0 ' +
+        primary
+      : t.button + ' whitespace-nowrap shrink-0') +
+    (className ? ' ' + className : '')
   const content = (
     <>
       {icon && <Icon name={icon} />}
