@@ -1280,12 +1280,12 @@
         "material-symbols-outlined text-[20px] text-light-secondary dark:text-dark-secondary"
       ],
       [
-        "Absences (7 jours)",
+        "Total des absences",
         "person_off",
         "material-symbols-outlined text-[20px] text-light-error dark:text-dark-error"
       ],
       [
-        "Retards (7 jours)",
+        "Total des retards",
         "schedule",
         "material-symbols-outlined text-[20px] text-light-tertiary dark:text-dark-tertiary"
       ],

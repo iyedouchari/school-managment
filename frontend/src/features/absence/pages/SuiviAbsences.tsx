@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { type Row, date, time, match, full, rate } from '../../../utils/school'
+import { date, time, match, full, rate } from '../../../utils/school'
 import {
   Heading,
   Table,
@@ -15,8 +15,9 @@ import {
   Tabs,
 } from '../../../components/shared'
 export function Attendance({ personal = false }: { personal?: boolean }) {
-  const { d, attendance, student, lesson, group, course, presence } =
+  const { d, get, attendance, student, lesson, group, course, presence } =
     useSchool()
+  const activeYear = d['annees-scolaires'].find((y) => y.actif)
   const [q, setQ] = useState(''),
     [c, setC] = useState(0),
     [m, setM] = useState(0),
@@ -26,8 +27,10 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
   const rows = attendance
     .filter((x) => {
       const s = lesson(x) ?? x,
-        a = course(s)
+        a = course(s),
+        cls = a ? get('classes', a.classe) : undefined
       return (
+        (personal || !activeYear || cls?.annee === activeYear.id) &&
         match(q, full(student(x)), student(x)?.matricule) &&
         (!c || a?.classe === c) &&
         (!m || a?.matiere === m) &&
@@ -39,11 +42,6 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
   const abs = rows.filter((x) => x.statut === 'ABSENT' || x.statut === 'JUSTIFIE'),
     late = rows.filter((x) => x.statut === 'RETARD'),
     excused = abs.filter((x) => x.statut === 'JUSTIFIE' || x.justification?.trim())
-  const week = (xs: Row[]) =>
-    xs.filter((x) => {
-      const diff = Date.now() - Date.parse(x.debut)
-      return diff >= 0 && diff < 604800000
-    }).length
   const events = rows.filter((x) => x.statut !== 'PRESENT'),
     list = tab === 1 ? abs : tab === 2 ? late : events
   const i = personal ? 17 : 31
@@ -72,8 +70,8 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
               ]
             : [
                 [presence(rows)],
-                [week(abs)],
-                [week(late)],
+                [abs.length],
+                [late.length],
                 [abs.length - excused.length],
               ]
         }
@@ -89,7 +87,7 @@ export function Attendance({ personal = false }: { personal?: boolean }) {
           </Field>
           <Field label="Classe">
             <Pick
-              rows={d.classes}
+              rows={d.classes.filter((x) => !activeYear || x.annee === activeYear.id)}
               value={c}
               set={setC}
               all="Toutes les classes"
