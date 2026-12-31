@@ -27,7 +27,7 @@ const people=[
   ['ELEVE','Ines','Bouzid','ines','2008-01-19'],
 ].map(([role,prenom,nom,alias,detail])=>({role,prenom,nom,detail,email:alias+domain,password:id()}))
 const [owner]=people
-const accounts=resolve('../comptes.txt')
+const accounts=resolve('../comptes_acces.txt')
 const heading='Lycee El Wifak - Recette locale tunisienne'
 const entries=readFileSync(accounts,'utf8').trim().split(/\r?\n/)
 if(entries[0]!==heading) throw Error('Fichier de comptes inattendu')
@@ -155,4 +155,4 @@ await put('evaluations/'+next.id+'/notes',[{inscription:registration[0].id,valeu
 await add('bulletins/lot',[{inscription:registration[0].id,periode:periods[1].id,statut:'BROUILLON'}],admin)
 }
 await preview({configFile:false,preview:{host:'127.0.0.1',port:5174,strictPort:true,proxy:{'/api':server}}})
-console.log('Recette tunisienne disponible : http://127.0.0.1:5174 - comptes.txt')
+console.log('Recette tunisienne disponible : http://127.0.0.1:5174 - comptes_acces.txt')
