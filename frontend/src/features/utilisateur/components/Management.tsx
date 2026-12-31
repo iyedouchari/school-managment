@@ -64,10 +64,10 @@ export function Management({
               ...cells,
               admin &&
                 !(path === 'utilisateurs' && r.id === session.user.id) && (
-                  <div className="flex gap-2">
-                    <Action outline onClick={() => set(r)}>Modifier</Action>
+                  <div className="flex gap-2 whitespace-nowrap">
+                    <Action outline className="whitespace-nowrap shrink-0" onClick={() => set(r)}>Modifier</Action>
                     {path === 'utilisateurs' && r.actif && r.role !== 'ADMIN' && (
-                      <Action outline disabled={busy} onClick={() => {
+                      <Action outline className="whitespace-nowrap shrink-0" disabled={busy} onClick={() => {
                         if (!confirm('Identit\u00e9 de ' + r.email + ' v\u00e9rifi\u00e9e ?')) return
                         run(async () => {
                           const { code } = await api('auth/recovery/' + r.id, session.token, 'POST')
@@ -78,7 +78,7 @@ export function Management({
                       </Action>
                     )}
                     {!['annees-scolaires', 'periodes'].includes(path) && (
-                      <Action outline disabled={busy} onClick={() => {
+                      <Action outline className="whitespace-nowrap shrink-0" disabled={busy} onClick={() => {
                         if (!confirm('Supprimer cette ligne de ' + label(path) + ' ?')) return
                         run(() => api(path + '/' + r.id, session.token, 'DELETE'), 'Suppression effectu\u00e9e.')
                       }}>
