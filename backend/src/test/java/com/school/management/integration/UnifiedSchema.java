@@ -19,6 +19,30 @@ final class UnifiedSchema {
         }
     }
 
+    static void withAdministrator(String url,org.springframework.core.env.Environment env){
+        prepare(url);
+        try(var connection=DriverManager.getConnection(url,"sa","")){
+            addAdministrator(connection,env.getRequiredProperty("school.email"),
+                env.getRequiredProperty("school.password"),"Integration","Locale");
+        } catch(java.sql.SQLException ex){
+            throw new IllegalStateException("Isolated fixture account failed",ex);
+        }
+    }
+
+    private static void addAdministrator(java.sql.Connection db,String email,String password,
+                                          String given,String family)throws java.sql.SQLException{
+        try(var insert=db.prepareStatement("""
+            insert into utilisateur(email,password_hash,role,actif,prenom,nom)
+            values (?,?,'ADMIN','O',?,?)
+            """)){
+            insert.setString(1,email);
+            insert.setString(2,new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder().encode(password));
+            insert.setString(3,given);
+            insert.setString(4,family);
+            insert.executeUpdate();
+        }
+    }
+
     static String forH2(String sql){
         return sql
                 .replaceAll("(?s)CREATE UNIQUE INDEX UQ_INSCRIPTION_ACTIVE.*?;", """

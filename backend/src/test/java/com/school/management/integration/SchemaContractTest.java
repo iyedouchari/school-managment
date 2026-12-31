@@ -23,11 +23,20 @@ class SchemaContractTest {
         assertEquals(0,jdbc.queryForObject("select count(*) from information_schema.columns where table_name='RESSOURCE' and column_name='FICHIER'",Integer.class));
     }
 
+    @Test void normalProfilesRejectFileOrMemoryFallback(){
+        try(var ctx=new org.springframework.context.support.GenericApplicationContext()){
+            ctx.getEnvironment().setActiveProfiles("dev");
+            ctx.getEnvironment().getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource(
+                "local",java.util.Map.of("spring.datasource.url","jdbc:h2:mem:forbidden")));
+            assertThrows(IllegalStateException.class,()->new com.school.management.config.DatabaseFirstPolicy().initialize(ctx));
+        }
+    }
+
     @Test void databaseFirstWinsOverExternalDdlFlags(){
         try(var context=new org.springframework.context.support.GenericApplicationContext()){
             var env=context.getEnvironment();
             env.getPropertySources().addFirst(new org.springframework.core.env.MapPropertySource("unsafe",
-                java.util.Map.of("spring.jpa.hibernate.ddl-auto","create-drop","spring.flyway.enabled","true",
+                java.util.Map.of("spring.datasource.url","jdbc:oracle:thin:@//127.0.0.1:1521/isolated","spring.jpa.hibernate.ddl-auto","create-drop","spring.flyway.enabled","true",
                     "spring.sql.init.mode","always","spring.jpa.generate-ddl","true")));
             new com.school.management.config.DatabaseFirstPolicy().initialize(context);
             assertEquals("validate",env.getProperty("spring.jpa.hibernate.ddl-auto"));

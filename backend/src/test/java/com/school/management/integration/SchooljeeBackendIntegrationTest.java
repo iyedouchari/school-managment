@@ -24,7 +24,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class SchooljeeBackendIntegrationTest {
     public static class Fixture implements org.springframework.context.ApplicationContextInitializer<org.springframework.context.ConfigurableApplicationContext> {
         public void initialize(org.springframework.context.ConfigurableApplicationContext context){
-            UnifiedSchema.prepare("jdbc:h2:mem:legacy;MODE=Oracle;DB_CLOSE_DELAY=-1");
+            UnifiedSchema.withAdministrator("jdbc:h2:mem:legacy;MODE=Oracle;DB_CLOSE_DELAY=-1",context.getEnvironment());
         }
     }
 

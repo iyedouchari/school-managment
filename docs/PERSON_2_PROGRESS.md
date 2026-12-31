@@ -351,3 +351,8 @@ Added a populated V3 H2 migration test for timestamp defaults, grade precision, 
 - Local commit blocked by approval review. No push or main merge. Keep both source histories. Outstanding DBA-only checks and remaining manual paths in the integration report.
 
 - Last run with the packaged server and compiled SPA. Activated a newly registered student in the management form. Rechecked 34/34 links with populated data, registration, role redirect, grades, publication, attendance and materials. Local commits blocked by approval. Main and the remote were not changed.
+
+- Local functional verification on main. Read-only counts on the historical local H2 file found one original dev fixture (admin@school.local, ADMIN, revision 0) and no other domain rows. Deleted that row only with predicates on role, address, ID, revision and empty related tables. Verified zero users. No Oracle DML or DDL.
+- Removed automatic account creation and dev credentials. Oracle profiles use one SCHOOLJEE schema. H2 and archived Flyway scripts are test-only. The manual test fixture now initializes the account from isolated test inputs before Spring starts.
+
+- Isolated Spring integration tests passed after removing the empty-base initializer. Adapted Test School.cmd and frontend/demo.mjs for explicit preparation with the shared SQL, three roles, fictional Tunisian data and a locally excluded account file. Removed the H2 dependency from the application runtime.

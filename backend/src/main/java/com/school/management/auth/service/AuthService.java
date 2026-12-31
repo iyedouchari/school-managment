@@ -11,7 +11,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
@@ -22,8 +21,6 @@ public class AuthService implements ApplicationRunner {
     final UtilisateurRepository users;
     final BCryptPasswordEncoder passwords;
     final JwtService jwt;
-    @Value("${school.email}") String email;
-    @Value("${school.password}") String password;
     public AuthService(UtilisateurRepository users, BCryptPasswordEncoder passwords, JwtService jwt,
         com.school.management.common.repository.Catalog catalog){
         this.catalog=catalog;
@@ -32,8 +29,6 @@ public class AuthService implements ApplicationRunner {
     
     public void run(ApplicationArguments args){
         catalog.verifyWriteLock();
-        catalog.lock();
-        if(users.count()==0) create(new Credentials(email,password),"ADMIN",true);
     }
     public String hash(String password){
         if(password==null || password.isBlank() || password.length()<10 || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length>72)

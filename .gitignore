@@ -15,3 +15,5 @@ frontend/dist/
 *.trace.db
 
 frontend/dist-scope-check/
+
+/comptes.txt

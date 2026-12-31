@@ -7,4 +7,3 @@ spring:
     password: ${DB_PASSWORD}
 school:
   secret: ${JWT_SECRET}
-  password: ${ADMIN_PASSWORD}

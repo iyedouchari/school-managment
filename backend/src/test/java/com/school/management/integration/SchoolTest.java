@@ -20,7 +20,7 @@ class SchoolTest {
     // Prepare the isolated fixture before Spring starts. The application only validates it.
     public static class TestDatabase implements org.springframework.context.ApplicationContextInitializer<org.springframework.context.ConfigurableApplicationContext> {
         public void initialize(org.springframework.context.ConfigurableApplicationContext context){
-            UnifiedSchema.prepare(URL);
+            UnifiedSchema.withAdministrator(URL,context.getEnvironment());
         }
     }
     @Autowired jakarta.persistence.EntityManagerFactory entityManager;

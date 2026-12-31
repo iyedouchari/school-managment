@@ -10,6 +10,14 @@ public final class DatabaseFirstPolicy implements ApplicationContextInitializer<
     @Override
     public void initialize(ConfigurableApplicationContext context){
         var env=context.getEnvironment();
+        String url=env.getProperty("spring.datasource.url","");
+        boolean isolated=java.util.Arrays.equals(env.getActiveProfiles(),new String[]{"test"});
+        if(isolated){
+            if(!url.startsWith("jdbc:h2:mem:") && !(url.startsWith("jdbc:h2:file:") && url.contains(";IFEXISTS=TRUE")))
+                throw new IllegalStateException("Expected an isolated H2 fixture");
+        }else if(!url.startsWith("jdbc:oracle:")){
+            throw new IllegalStateException("DB_URL must identify Oracle in the application profiles");
+        }
         for(String property:new String[]{"spring.jpa.properties.hibernate.hbm2ddl.auto",
                 "spring.jpa.properties.jakarta.persistence.schema-generation.database.action",
                 "spring.jpa.properties.javax.persistence.schema-generation.database.action",
