@@ -7,6 +7,8 @@ import com.school.management.emploidutemps.dto.SeanceDto;
 import com.school.management.emploidutemps.entity.Seance;
 import com.school.management.emploidutemps.mapper.SeanceMapper;
 import com.school.management.emploidutemps.repository.SeanceRepository;
+import com.school.management.common.validation.Scope;
+import com.school.management.salle.entity.Salle;
 import com.school.management.utilisateur.entity.Utilisateur;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -36,5 +38,35 @@ public class SeanceService extends CrudService<Seance,SeanceDto> {
             if(a.classe.equals(b.classe) || a.enseignant.equals(b.enseignant) || s.salle.equals(other.salle))
                 throw new ResponseStatusException(HttpStatus.CONFLICT);
         }
+    }
+
+    public SeanceDto findOrCreateForAppel(Utilisateur user, SeanceDto input){
+        db.lock();
+        allow("ENSEIGNANT".equals(user.role));
+        var scope=new Scope(db,user);
+        allow(input.affectation()!=null && scope.courses.contains(input.affectation()));
+        for(var existing:db.all(Seance.class)){
+            if(!existing.annulee
+                && existing.affectation.equals(input.affectation())
+                && existing.debut.equals(input.debut())
+                && existing.fin.equals(input.fin())){
+                return mapper.toDto(existing);
+            }
+        }
+        Long salleId=input.salle();
+        if(salleId==null){
+            salleId=db.all(Salle.class).stream()
+                .filter(room->db.all(Seance.class).stream().noneMatch(other->
+                    !other.annulee && other.salle.equals(room.id)
+                    && input.debut().isBefore(other.fin) && input.fin().isAfter(other.debut)))
+                .map(room->room.id)
+                .findFirst()
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.CONFLICT,"Aucune salle disponible sur ce creneau."));
+        }
+        var dto=new SeanceDto(null,input.affectation(),salleId,input.debut(),input.fin(),false,
+            input.type()==null?"COURS":input.type());
+        var entity=mapper.toEntity(dto);
+        validate(user,entity,null,dto);
+        return mapper.toDto(repository.save(entity));
     }
 }

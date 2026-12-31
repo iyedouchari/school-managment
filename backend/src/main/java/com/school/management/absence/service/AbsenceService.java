@@ -38,4 +38,15 @@ public class AbsenceService extends CrudService<Absence,AbsenceDto> {
             save(user,row.id(),new AbsenceDto(row.id(),parentId,row.inscription(),row.statut(),row.justification()));
         }
     }
+
+    public AbsenceDto justify(Utilisateur user,Long id,String justification){
+        db.lock();
+        allow("ADMIN".equals(user.role));
+        var a=db.get(Absence.class,id);
+        require(!"PRESENT".equals(a.statut));
+        require(justification!=null && !justification.isBlank() && justification.length()<=1000);
+        a.statut="JUSTIFIE";
+        a.justification=justification.strip();
+        return mapper.toDto(repository.save(a));
+    }
 }
