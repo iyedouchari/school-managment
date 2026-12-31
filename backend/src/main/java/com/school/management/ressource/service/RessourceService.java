@@ -18,8 +18,15 @@ import static com.school.management.common.validation.Rules.*;
 @Service
 @Transactional
 public class RessourceService extends CrudService<Ressource,RessourceDto> {
+    private final com.school.management.ressource.repository.RenduDevoirRepository rendus;
     public RessourceService(Catalog db,RessourceRepository repository,RessourceMapper mapper){
+        this(db,repository,mapper,null);
+    }
+    @org.springframework.beans.factory.annotation.Autowired
+    public RessourceService(Catalog db,RessourceRepository repository,RessourceMapper mapper,
+            com.school.management.ressource.repository.RenduDevoirRepository rendus){
         super(db,repository,mapper);
+        this.rendus=rendus;
     }
 
     @Override
@@ -27,6 +34,12 @@ public class RessourceService extends CrudService<Ressource,RessourceDto> {
         f.dateAjout=old==null?java.time.LocalDateTime.now().truncatedTo(java.time.temporal.ChronoUnit.MICROS):old.dateAjout;
         if(old!=null) require(java.util.Objects.equals(f.affectation,old.affectation));
         require(Set.of("SUPPORT","DEVOIR","COURS","EXERCICE","CORRECTION","DOCUMENT","AUTRE").contains(f.type));
+        if("DEVOIR".equals(f.type)){
+            if(f.modeDevoir==null || f.modeDevoir.isBlank()) f.modeDevoir="EXERCICE";
+            require(Set.of("EXERCICE","RENDRE").contains(f.modeDevoir));
+        }else{
+            f.modeDevoir=null;
+        }
         if(input.fichier()!=null){
             f.fichier=Base64.getDecoder().decode(input.fichier());
             require(f.fichier.length<=5000000 && f.fichier.length>=5 &&
@@ -52,6 +65,7 @@ public class RessourceService extends CrudService<Ressource,RessourceDto> {
         db.lock();
         var entity=db.get(Ressource.class,id);
         allow(new Scope(db,user).write(entity));
+        if(rendus!=null) rendus.deleteAll(rendus.findByRessource(id));
         repository.delete(entity);
     }
 }

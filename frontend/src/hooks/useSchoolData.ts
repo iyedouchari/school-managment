@@ -19,6 +19,7 @@ import { listNote } from '../features/note/api/noteApi'
 import { listAbsence } from '../features/absence/api/absenceApi'
 import { listBulletin } from '../features/bulletin/api/bulletinApi'
 import { listRessource } from '../features/ressource/api/ressourceApi'
+import { renduSchema } from '../features/ressource/schemas/ressource.schema'
 const loaders = {
   eleves: listEleve,
   enseignants: listEnseignant,
@@ -53,6 +54,7 @@ export function useSchoolData(session: Session) {
     if (session.user.role === 'ADMIN')
       result.utilisateurs = await listUtilisateur(session.token)
     result.dashboard = [dashboardSchema.parse(await api('me/dashboard', session.token))]
+    result.rendus = renduSchema.array().parse(await api('rendus', session.token)) as unknown as Data[string]
     if (session.user.role === 'ELEVE')
       result.statistiques = summarySchema.array().parse(
         await api('me/statistiques', session.token),
