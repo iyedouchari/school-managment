@@ -48,7 +48,9 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
       set(
         register && message.startsWith('Doublon')
           ? 'Cette adresse email est déjà enregistrée. Si votre demande a déjà été envoyée, patientez le temps de sa validation par un administrateur.'
-          : message,
+          : !register && !recover && message === 'Accès refusé.'
+            ? 'Votre compte est en attente de validation par l’administration. Vous pourrez vous connecter dès qu’un administrateur l’aura activé.'
+            : message,
       )
     } finally {
       wait(false)

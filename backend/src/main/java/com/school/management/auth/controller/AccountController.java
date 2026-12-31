@@ -67,6 +67,8 @@ public class AccountController {
         data.put("email",u.email);
         data.put("firstName",u.prenom);
         data.put("lastName",u.nom);
+        data.put("prenom",u.prenom);
+        data.put("nom",u.nom);
         data.put("fullName",((u.prenom==null?"":u.prenom)+" "+(u.nom==null?"":u.nom)).strip());
         data.put("role",u.role);
         data.put("roleLabel",u.role);
