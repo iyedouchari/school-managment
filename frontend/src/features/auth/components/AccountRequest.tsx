@@ -1,3 +1,4 @@
+import { login as signIn } from '../api/authApi'
 import { useState, type FormEvent } from 'react'
 import { GraduationCap, ArrowRight } from 'lucide-react'
 import { api, type Session } from '../../../api/axiosClient'
@@ -24,10 +25,11 @@ export function Auth({ login }: { login: (s: Session) => void }) {
     try {
       const body = Object.fromEntries(new FormData(e.currentTarget))
       if (register) {
-        await api('auth/inscription', '', 'POST', body)
+        const result = await api('auth/register', '', 'POST', body)
         switchPage(false)
-        set('Demande envoyée. La direction doit activer votre compte.')
-      } else login(await api('auth/login', '', 'POST', body))
+        set(result.status === 'ACTIVE' ? "Compte activé. Vous pouvez vous connecter."
+          : "Votre compte a été créé avec succès. Il est en attente de validation par l'administration.")
+      } else login(await signIn(String(body.email), String(body.password)))
     } catch (err) {
       set((err as Error).message)
     } finally {
@@ -86,6 +88,12 @@ export function Auth({ login }: { login: (s: Session) => void }) {
             ? 'Votre compte sera validé par la direction.'
             : 'Accédez à votre espace scolaire.'}
         </p>
+        {register && <>
+          <label>Prénom<input name="firstName" required maxLength={100} /></label>
+          <label>Nom<input name="lastName" required maxLength={100} /></label>
+          <label>Profil<select name="role"><option value="ELEVE">Élève</option><option value="ENSEIGNANT">Enseignant</option></select></label>
+          <label>Code d'activation (si préinscrit)<input name="activationCode" maxLength={64} /></label>
+        </>}
         <label>
           Adresse e-mail
           <input

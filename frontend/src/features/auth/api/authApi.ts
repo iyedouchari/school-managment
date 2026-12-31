@@ -1,13 +1,13 @@
-import { api, axiosClient, type Session } from '../../../api/axiosClient'
+import axios from 'axios'
+import { api, type Session } from '../../../api/axiosClient'
 export async function login(email: string, password: string): Promise<Session> {
-  const res = await axiosClient.request({
-    baseURL: '',
-    url: '/api/auth/login',
-    method: 'POST',
-    data: { email, password },
-  })
-  if (res.status === 403) throw Error('Accès refusé.')
-  if (res.status >= 400) throw Error('Identifiants incorrects ou compte inactif.')
+  const res = await axios.post(
+    '/api/auth/login',
+    { email, password },
+    { validateStatus: () => true },
+  )
+  if (res.status === 403 && res.data?.message) throw Error(res.data.message)
+  if (res.status >= 400) throw Error("Adresse e-mail ou mot de passe incorrect.")
   return res.data
 }
 export function logout(token: string) {

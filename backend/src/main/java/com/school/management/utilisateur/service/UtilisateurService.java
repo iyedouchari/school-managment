@@ -29,7 +29,19 @@ public class UtilisateurService extends CrudService<Utilisateur,UtilisateurDto> 
         require(Set.of("ADMIN","ENSEIGNANT","ELEVE").contains(u.role));
         u.email=u.email.strip().toLowerCase(Locale.ROOT);
         require(u.email.matches("[^@\\s]+@[^@\\s]+"));
+        require(db.all(Utilisateur.class).stream().noneMatch(other ->
+            !other.id.equals(u.id) && other.email.equalsIgnoreCase(u.email)));
         if(old!=null){
+            if(Set.of("EN_ATTENTE","REFUSE","PREINSCRIT").contains(old.statut())){
+                require(!u.actif && old.role.equals(u.role) && old.email.equals(u.email));
+                if("PREINSCRIT".equals(old.statut())){
+                    require(u.prenom!=null && !u.prenom.isBlank() && u.nom!=null && !u.nom.isBlank());
+                }
+                u.etat=old.statut();
+                u.motifRefus=old.motifRefus;
+                u.activationHash=old.activationHash;
+                u.activationExpiration=old.activationExpiration;
+            }else u.etat=u.actif?"ACTIF":"DESACTIVE";
             if(u.nom==null && u.prenom==null){
                 u.nom=old.nom;
                 u.prenom=old.prenom;
@@ -45,7 +57,15 @@ public class UtilisateurService extends CrudService<Utilisateur,UtilisateurDto> 
             u.resetHash=changed?null:old.resetHash;
             u.resetExpiration=changed?null:old.resetExpiration;
         }else{
-            u.hash=accounts.hash(input.password()); u.revision=0;
+            if(input.password()==null && !"ADMIN".equals(u.role)){
+                require(!u.actif && u.prenom!=null && !u.prenom.isBlank() && u.nom!=null && !u.nom.isBlank());
+                u.etat="PREINSCRIT";
+                u.hash=accounts.hash(UUID.randomUUID().toString());
+            }else{
+                u.hash=accounts.hash(input.password());
+                u.etat=u.actif?"ACTIF":"DESACTIVE";
+            }
+            u.revision=0;
         }
     }
     @Override

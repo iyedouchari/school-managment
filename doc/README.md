@@ -1,18 +1,18 @@
 # school managment · Gestion d’établissement scolaire
 
-Une application React en français et une API Spring Boot pour l’administration, les enseignants et les élèves. Le dossier [Architecture et API](docs/architecture.md) décrit le modèle, les accès et les choix de conception.
+Une application React en français et une API Spring Boot pour l’administration, les enseignants et les élèves. Le dossier [Architecture et API](architecture.md) décrit le modèle, les accès et les choix de conception.
 
 ## Organisation du projet
 
 Les pages 3 et 4 du dossier de conception définissent la structure par fonctionnalité. Ouvrir ce dossier dans l’IDE pour voir les deux applications côte à côte.
 
-- [Backend](backend/src/main/java/com/school/management/) — modules Spring Boot, dont [eleve](backend/src/main/java/com/school/management/eleve/), [auth](backend/src/main/java/com/school/management/auth/) et [dashboard](backend/src/main/java/com/school/management/dashboard/).
-- [Frontend](frontend/src/) — [features](frontend/src/features/), [pages](frontend/src/pages/), [layouts](frontend/src/layouts/), [routes](frontend/src/routes/), [context](frontend/src/context/) et [providers](frontend/src/providers/).
-- [Documentation](docs/architecture.md) — responsabilités des couches, modèle relationnel et contrats HTTP.
+- [Backend](../backend/src/main/java/com/school/management) — modules Spring Boot, dont [eleve](../backend/src/main/java/com/school/management/eleve), [auth](../backend/src/main/java/com/school/management/auth) et [dashboard](../backend/src/main/java/com/school/management/dashboard).
+- [Frontend](../frontend/src) — [features](../frontend/src/features), [pages](../frontend/src/pages), [layouts](../frontend/src/layouts), [routes](../frontend/src/routes), [context](../frontend/src/context) et [providers](../frontend/src/providers).
+- [Documentation](architecture.md) — responsabilités des couches, modèle relationnel et contrats HTTP.
 
 ## Démarrage local sous Windows
 
-**Database First**. Preparer la base SCHOOLJEE manuellement avant le premier demarrage. Suivre [la procedure Oracle et H2](database/README.md) et [le rapport de validation](docs/integration-report.md).
+**Database First**. Preparer la base SCHOOLJEE manuellement avant le premier demarrage. Suivre [la procedure Oracle et H2](database/README.md) et [le rapport de validation](integration-report.md).
 
 Double-cliquer sur **Start School Managment.cmd** pour lancer les deux services. Attendre le démarrage de Spring Boot puis ouvrir http://127.0.0.1:5173. Après une modification du backend, reconstruire le JAR avec le wrapper Maven fourni. Aucun Maven global requis.
 
@@ -36,7 +36,7 @@ Ouvrir [le portail](http://127.0.0.1:5173). Vite transfère les requêtes /api v
 
 Sur une base locale vide, utiliser **admin@school.local** et **Campus-Local-2026**. Utiliser ADMIN_PASSWORD avant la première initialisation pour choisir un autre mot de passe local. Les variables ADMIN_EMAIL et ADMIN_PASSWORD s’appliquent lors de la création initiale. Le JWT de développement expire après une heure et sa clé est régénérée au démarrage. La session reste active dans l’onglet après actualisation.
 
-Les écrans EduGestion reprennent les exports Stitch. Voir [les routes et leurs sources](docs/stitch.md).
+Les écrans EduGestion reprennent les exports Stitch. Voir [les routes et leurs sources](stitch.md).
 
 ## Tester le parcours pédagogique
 
@@ -46,7 +46,7 @@ Le menu Gestion scolaire du compte ADMIN donne accès aux comptes, aux classes e
 
 ## Oracle et déploiement
 
-Faire préparer le schéma SCHOOLJEE par le DBA. Limiter le compte applicatif aux droits DML. Avec le profil prod, fournir DB_URL, DB_USER, DB_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD et JWT_SECRET (au moins 32 octets). Voir le [rapport de validation](docs/integration-report.md).
+Faire préparer le schéma SCHOOLJEE par le DBA. Limiter le compte applicatif aux droits DML. Avec le profil prod, fournir DB_URL, DB_USER, DB_PASSWORD, ADMIN_EMAIL, ADMIN_PASSWORD et JWT_SECRET (au moins 32 octets). Voir le [rapport de validation](integration-report.md).
 
 Construire le frontend avec `npm.cmd run build` dans frontend. Servir dist derrière HTTPS avec repli sur index.html pour les routes React et transfert de /api au serveur Java de même origine. Prévoir sauvegardes et test de restauration avant usage réel.
 

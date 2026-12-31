@@ -10,6 +10,20 @@ public class Utilisateur extends Row {
     @Column(name="RESET_HASH",length=100) public String resetHash;
     @com.fasterxml.jackson.annotation.JsonIgnore
     @Column(name="RESET_EXPIRATION") public java.time.LocalDateTime resetExpiration;
+    @Column(name="ETAT_COMPTE",length=20) public String etat;
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name="MOTIF_REFUS",length=500) public String motifRefus;
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name="ACTIVATION_HASH",length=100) public String activationHash;
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name="ACTIVATION_EXPIRATION") public java.time.LocalDateTime activationExpiration;
+
+    public String statut(){
+        return etat==null ? (actif?"ACTIF":"DESACTIVE") : etat;
+    }
+    public boolean autorise(){
+        return Boolean.TRUE.equals(actif) && "ACTIF".equals(statut());
+    }
     @Column(name="EMAIL", nullable=false, length=254) public String email;
     @com.fasterxml.jackson.annotation.JsonIgnore
     @Column(name="PASSWORD_HASH", nullable=false, length=255) public String hash;

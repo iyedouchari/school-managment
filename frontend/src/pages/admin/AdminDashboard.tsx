@@ -75,6 +75,9 @@ export function AdminDashboard() {
           Générer les bulletins
         </Action>
       </Heading>
+      <Link to="/admin/demandes" className={t.link}>
+        Demandes d'inscription en attente ({d.utilisateurs.filter(u => u.etat === 'EN_ATTENTE').length})
+      </Link>
       <Stats
         i={32}
         items={[

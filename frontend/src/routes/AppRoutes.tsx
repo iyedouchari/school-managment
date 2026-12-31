@@ -42,7 +42,10 @@ function Account() {
   return <Profile exit={exit} />
 }
 
+import { Requests } from '../features/utilisateur/components/Requests'
+
 export const routes = [
+  ['admin/demandes', 32, <Requests />],
   ...administration.map((slug) => [
     'admin/' + slug, 32,
     <Management key={slug} path={slug === 'emploi-du-temps' ? 'seances' : slug} structure={[]} />,

@@ -1,12 +1,12 @@
 # Architecture et API
 
-La base Oracle est geree par le DBA. SQL puis mapping JPA, repository, service, DTO et REST. Le contrat est consomme par React avec validation Zod. Voir [le referentiel](../database/README.md) et [la matrice des 18 modules](integration-report.md). Hibernate valide les colonnes et la connexion. L'application utilise uniquement les transactions metier.
+La base Oracle est geree par le DBA. SQL puis mapping JPA, repository, service, DTO et REST. Le contrat est consomme par React avec validation Zod. Voir [le referentiel](database/README.md) et [la matrice des 18 modules](integration-report.md). Hibernate valide les colonnes et la connexion. L'application utilise uniquement les transactions metier.
 
 ## Backend · page 3
 
-Le monolithe Spring Boot organise ses modules sous [com.school.management](../backend/src/main/java/com/school/management/). Les packages composés suivent la convention minuscule autorisée dans le dossier de conception. Les deux modules anneescolaire et emploidutemps contiennent les entités Annee et Seance.
+Le monolithe Spring Boot organise ses modules sous [com.school.management](../backend/src/main/java/com/school/management). Les packages composés suivent la convention minuscule autorisée dans le dossier de conception. Les deux modules anneescolaire et emploidutemps contiennent les entités Annee et Seance.
 
-Exemple pour [eleve](../backend/src/main/java/com/school/management/eleve/)
+Exemple pour [eleve](../backend/src/main/java/com/school/management/eleve)
 
 | Couche | Fichier | Responsabilité |
 | --- | --- | --- |

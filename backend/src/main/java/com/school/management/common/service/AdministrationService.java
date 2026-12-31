@@ -181,6 +181,7 @@ public class AdministrationService {
             return found.get();
         }
         var u=accounts.create(credentials,role,false);
+        u.etat="PREINSCRIT";
         u.prenom=name[0];
         u.nom=name[1];
         return u;
@@ -193,7 +194,12 @@ public class AdministrationService {
             email=email.toLowerCase(Locale.ROOT);
             require(validator.validate(new Credentials(email,UUID.randomUUID().toString())).isEmpty());
             if(!email.equals(user.email)){
+                require(!Set.of("EN_ATTENTE","REFUSE","PREINSCRIT").contains(user.statut()));
+                require(db.all(Utilisateur.class).stream().noneMatch(other ->
+                    !other.id.equals(user.id) && other.email.equalsIgnoreCase(text(body,"email").strip())));
                 user.email=email;
+                user.activationHash=null;
+                user.activationExpiration=null;
                 user.resetExpiration=null;
                 user.resetHash=null;
                 user.revision++;
@@ -244,7 +250,7 @@ public class AdministrationService {
                 var name=split(required(b,"fullName"));
                 var uid=id==null?account(b,"ENSEIGNANT",name).id:db.get(Enseignant.class,id).utilisateur;
                 if(id!=null) syncAccount(b,uid,name);
-                yield persist(actor,id,enseignants,new EnseignantDto(id,uid,required(b,"code"),name[1],name[0],
+                yield persist(actor,id,enseignants,new EnseignantDto(id,uid,text(b,"code"),name[1],name[0],
                     text(b,"specialty"),text(b,"phone"),date(text(b,"hireDate"))),Enseignant.class,EnseignantDto::id);
             }
             case "students" -> {
@@ -303,7 +309,7 @@ public class AdministrationService {
         var name=split(fullName);
         var uid=id==null?account(b,"ELEVE",name).id:db.get(Eleve.class,id).utilisateur;
         if(id!=null) syncAccount(b,uid,name);
-        return persist(actor,id,eleves,new EleveDto(id,uid,b.path("matricule").asText("EL-"+uid),
+        return persist(actor,id,eleves,new EleveDto(id,uid,text(b,"matricule"),
             name[1],name[0],date(text(b,"birthDate")),text(b,"guardianPhone")!=null?text(b,"guardianPhone"):text(b,"guardianContact"),text(b,"address")),Eleve.class,EleveDto::id);
     }
 
@@ -525,6 +531,10 @@ public class AdministrationService {
         var u=db.get(Utilisateur.class,id);
         data.put("utilisateurId",id);
         data.put("email",u.email);
-        data.put("status",u.actif?"ACTIVE":"PENDING");
+        data.put("status",switch(u.statut()){
+            case "ACTIF" -> "ACTIVE";
+            case "EN_ATTENTE" -> "PENDING";
+            default -> u.statut();
+        });
     }
 }

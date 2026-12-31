@@ -3,6 +3,7 @@ export const navigation: Record<string, string[][]> = {
     ['Administration'],
     ['dashboard', 'dashboard', 'Tableau de bord'],
     ['Gestion scolaire'],
+    ['demandes', 'how_to_reg', "Demandes d'inscription"],
     ['utilisateurs', 'manage_accounts', 'Utilisateurs'],
     ['eleves', 'school', '\u00c9l\u00e8ves'],
     ['enseignants', 'groups', 'Enseignants'],

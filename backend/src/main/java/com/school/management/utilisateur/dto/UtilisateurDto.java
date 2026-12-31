@@ -9,5 +9,11 @@ public record UtilisateurDto(
     @NotNull Boolean actif,
     @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.WRITE_ONLY) String password,
     @Size(max=100) String prenom,
-    @Size(max=100) String nom
-) {}
+    @Size(max=100) String nom,
+    @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY) String etat,
+    @com.fasterxml.jackson.annotation.JsonProperty(access=com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY) String motifRefus
+) {
+    public UtilisateurDto(Long id,String email,String role,Boolean actif,String password,String prenom,String nom){
+        this(id,email,role,actif,password,prenom,nom,null,null);
+    }
+}

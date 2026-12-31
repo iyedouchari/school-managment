@@ -226,7 +226,7 @@ class SchoolTest {
         String email="pending@school.local";
         String credentials="{'email':'"+email+"','password':'Campus-Local-2026'}";
         send(post(root+"auth/inscription"),null,credentials,200);
-        send(post(root+"auth/login"),null,credentials,401);
+        send(post(root+"auth/login"),null,credentials,403);
         var user=send(get(root+"utilisateurs?q=pending"),admin,"",200).get(0);
         assertFalse(user.get("actif").asBoolean());
         assertFalse(user.has("password"));
@@ -234,8 +234,14 @@ class SchoolTest {
         String path=root+"utilisateurs/"+user.get("id");
         send(put(path),teacher,body,403);
         send(put(path),student,body,403);
-        send(put(path),admin,body,200);
-        String token=login("pending");
+        send(put(path),admin,body,400);
+        send(post(root+"auth/demandes/"+user.get("id")+"/valider"),admin,"{}",400);
+        send(post(root+"auth/demandes/"+user.get("id")+"/refuser"),admin,"{'motif':'Dossier incomplet'}",200);
+        send(post(root+"auth/login"),null,credentials,403);
+        email="security@school.local";
+        credentials=credentials.replace("pending@school.local",email);
+        user=send(post(root+"utilisateurs"),admin,"{'email':'"+email+"','role':'ELEVE','actif':true,'password':'Campus-Local-2026'}",201);
+        String token=login("security");
         send(get(root+"auth/me"),token,"",200);
         send(post(root+"auth/password"),token,"{'previous':'Campus-Local-2026','password':'Changed-Local-2026'}",200);
         send(get(root+"auth/me"),token,"",401);

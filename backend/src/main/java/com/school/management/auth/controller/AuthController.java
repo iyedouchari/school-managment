@@ -15,6 +15,13 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
     private final AuthService service;
     public AuthController(AuthService service){this.service=service;}
+    public record Decision(String motif){}
+    @PostMapping("/demandes/{id}/{action}")
+    public org.springframework.http.ResponseEntity<Map<String,String>> decide(@AuthenticationPrincipal Jwt jwt,
+            @PathVariable Long id,@PathVariable String action,@RequestBody Decision body){
+        return org.springframework.http.ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
+            .body(service.decide(jwt,id,action,body.motif()));
+    }
     @PostMapping("/recovery/{id}")
     public org.springframework.http.ResponseEntity<Map<String,String>> issue(@AuthenticationPrincipal Jwt jwt,@PathVariable Long id){
         return org.springframework.http.ResponseEntity.ok().cacheControl(org.springframework.http.CacheControl.noStore())
@@ -30,7 +37,7 @@ public class AuthController {
     @ResponseStatus(org.springframework.http.HttpStatus.CREATED)
     public Map<String,Object> signup(@Valid @RequestBody AccountController.Registration request){
         return AccountController.profile(service.requestAccount(new Credentials(request.email(),request.password()),
-            request.firstName(),request.lastName(),request.role()==null?"ELEVE":request.role()));
+            request.firstName(),request.lastName(),request.role()==null?"ELEVE":request.role(),request.activationCode()));
     }
 
     @PostMapping("/inscription") public void register(@Valid @RequestBody Credentials c){

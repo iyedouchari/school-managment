@@ -38,8 +38,15 @@ export function Editor({
           ? ['SUPPORT', 'DEVOIR', 'COURS', 'EXERCICE', 'CORRECTION', 'DOCUMENT', 'AUTRE']
           : ['Contrôle', 'Examen', 'Devoir', 'Projet', 'Oral'],
   }
-  const inputs = fields(path)
-  if (path === 'utilisateurs' && !row.id)
+  const pre = path === 'utilisateurs' && !!row.preinscription
+  const managed = path === 'utilisateurs' && (pre ||
+    ['EN_ATTENTE', 'REFUSE', 'PREINSCRIT'].includes(String(row.etat)))
+  const automaticNumber = path === 'eleves' || path === 'enseignants'
+  const inputs = fields(path).filter(({ key }) =>
+    !(managed && key === 'actif') && !(automaticNumber && key === 'matricule'),
+  )
+  if (pre) options.role = ['ELEVE', 'ENSEIGNANT']
+  if (path === 'utilisateurs' && !row.id && !pre)
     inputs.push({ key: 'password', type: 'password', required: true })
   function choices(type: string) {
     let rows = data[type] || []
@@ -66,6 +73,7 @@ export function Editor({
       const form = new FormData(e.currentTarget)
       const body: RecordData = {}
       for (const { key, type } of inputs) {
+        if (row.locked === key) { body[key] = row[key]; continue }
         const v = form.get(key)
         if (type === 'f') {
           if (v instanceof File && v.size) {
@@ -87,6 +95,7 @@ export function Editor({
                 ? Number(v)
                 : String(v)
       }
+      if (managed) body.actif = false
       await save(body)
       close()
     } catch (err) {
@@ -111,10 +120,13 @@ export function Editor({
             <X />
           </Button>
         </div>
+        {automaticNumber && (
+          <p>Matricule : {row.matricule || "attribu\u00e9 automatiquement lors de l'enregistrement"}</p>
+        )}
         {inputs.map(({ key, type, required }) => {
           const props = {
             name: key,
-            required,
+            required: required || (pre && ['nom', 'prenom'].includes(key)),
             defaultValue: type === 't' ? String(row[key] ?? '').slice(0, 16) : String(row[key] ?? (path === 'seances' && key === 'type' ? 'COURS' : '')),
           }
           return (
@@ -126,7 +138,7 @@ export function Editor({
               ) : schema[type] || options[key] ? (
                 <select
                   {...props}
-                  disabled={!!row.id && !!schema[type] && key !== 'salle'}
+                  disabled={(!!row.locked && key === row.locked) || !!row.id && !!schema[type] && key !== 'salle'}
                   onChange={(e) =>
                     setValues({ ...values, [key]: Number(e.target.value) })
                   }

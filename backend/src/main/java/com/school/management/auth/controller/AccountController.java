@@ -20,7 +20,7 @@ public class AccountController {
 
     public record Registration(@NotBlank @Size(max=100) String firstName,
         @NotBlank @Size(max=100) String lastName, @NotBlank @Email String email,
-        @Pattern(regexp="ELEVE|ENSEIGNANT") String role,@NotBlank @Size(min=10,max=72) String password){}
+        @Pattern(regexp="ELEVE|ENSEIGNANT") String role,@NotBlank @Size(min=10,max=72) String password, @Size(max=64) String activationCode){}
     public record Password(@NotBlank String currentPassword,@NotBlank @Size(min=10,max=72) String newPassword){}
 
     public record Recovery(@NotBlank @Email String email,@NotBlank @Size(max=64) String code,
@@ -41,12 +41,12 @@ public class AccountController {
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String,Object> register(@RequestBody @Valid Registration request){
         return profile(accounts.requestAccount(new Credentials(request.email(),request.password()),
-            request.firstName(),request.lastName(),request.role()==null?"ELEVE":request.role()));
+            request.firstName(),request.lastName(),request.role()==null?"ELEVE":request.role(),request.activationCode()));
     }
 
     @PostMapping("/login")
     public Map<String,Object> login(@RequestBody @Valid Credentials input){
-        var response=accounts.login(input,true);
+        var response=accounts.login(input);
         return Map.of("token",response.get("token"),"user",profile((Utilisateur)response.get("user")));
     }
 
@@ -72,7 +72,7 @@ public class AccountController {
         data.put("fullName",((u.prenom==null?"":u.prenom)+" "+(u.nom==null?"":u.nom)).strip());
         data.put("role",u.role);
         data.put("roleLabel",u.role);
-        data.put("status",u.actif?"ACTIVE":"PENDING");
+        data.put("status",u.autorise()?"ACTIVE":("EN_ATTENTE".equals(u.statut())?"PENDING":u.statut()));
         return data;
     }
 }

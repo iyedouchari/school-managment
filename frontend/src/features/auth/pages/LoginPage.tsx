@@ -31,13 +31,15 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
         set('Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe.')
       } else if (register) {
         const data = new FormData(form)
-        await api('auth/register', '', 'POST', {
-          email, password, firstName: data.get('firstName'), lastName: data.get('lastName'), role: data.get('role'),
+        const result = await api('auth/register', '', 'POST', {
+          email, password, firstName: data.get('firstName'), lastName: data.get('lastName'), role: data.get('role'), activationCode: data.get('activationCode') || null,
         })
         setRegister(false)
         form.reset()
         setOk(true)
-        set('Demande de compte enregistrée avec succès. Votre compte est en cours de validation par l’administration : vous pourrez vous connecter dès son activation.')
+        set(result.status === 'ACTIVE'
+          ? 'Votre compte est activé. Vous pouvez vous connecter.'
+          : "Votre compte a été créé avec succès. Il est en attente de validation par l'administration.")
       } else {
         setOk(false)
         enter(await login(String(email), String(password)))
@@ -48,8 +50,8 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
       set(
         register && message.startsWith('Doublon')
           ? 'Cette adresse email est déjà enregistrée. Si votre demande a déjà été envoyée, patientez le temps de sa validation par un administrateur.'
-          : !register && !recover && message === 'Accès refusé.'
-            ? 'Votre compte est en attente de validation par l’administration. Vous pourrez vous connecter dès qu’un administrateur l’aura activé.'
+          : register && new FormData(form).get('activationCode')
+            ? "Vérifiez le code d'activation, votre identité et le profil demandé."
             : message,
       )
     } finally {
@@ -107,6 +109,11 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
                 </select>
               </Field>
             </>
+          )}
+          {register && (
+            <Field label="Code d'activation (si préinscrit)">
+              <input className={t.field} name="activationCode" autoComplete="one-time-code" maxLength={64} />
+            </Field>
           )}
           <Field label="Adresse email">
             <input

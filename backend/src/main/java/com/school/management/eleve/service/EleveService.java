@@ -2,6 +2,7 @@ package com.school.management.eleve.service;
 
 import com.school.management.common.repository.Catalog;
 import com.school.management.common.service.CrudService;
+import com.school.management.common.service.Matricule;
 import com.school.management.eleve.dto.EleveDto;
 import com.school.management.eleve.entity.Eleve;
 import com.school.management.eleve.mapper.EleveMapper;
@@ -20,6 +21,8 @@ public class EleveService extends CrudService<Eleve,EleveDto> {
 
     @Override
     protected void validate(Utilisateur user,Eleve e,Eleve old,EleveDto input){
+        e.matricule=Matricule.assign(db,"EL",e.utilisateur,
+            old==null?null:old.matricule,input.matricule());
         if(old!=null) require(java.util.Objects.equals(e.utilisateur,old.utilisateur));
         require(db.get(Utilisateur.class,e.utilisateur).role.equals("ELEVE"));
     }
