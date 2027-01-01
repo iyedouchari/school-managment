@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { api, type Session } from '../../../api/axiosClient'
 import { Icon, Action, Field, t, design } from '../../../components/shared'
-import { login } from '../api/authApi'
+import { login, TemporaryPassword } from '../api/authApi'
 import { AuthLayout } from '../../../layouts/AuthLayout'
 import { brand, Theme } from '../../../components/shared/Brand'
 export function LoginPage({ enter }: { enter: (s: Session) => void }) {
@@ -10,7 +10,9 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
     [visible, show] = useState(false),
     [busy, wait] = useState(false)
   const [recover, setRecover] = useState(['/forgot-password', '/reset-password'].includes(location.pathname))
+  const [activation, setActivation] = useState(false)
   const [register, setRegister] = useState(location.pathname === '/register')
+  const [change, setChange] = useState(false)
   const s = design(3)
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -32,8 +34,9 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
       } else if (register) {
         const data = new FormData(form)
         const result = await api('auth/register', '', 'POST', {
-          email, password, firstName: data.get('firstName'), lastName: data.get('lastName'), role: data.get('role'), activationCode: data.get('activationCode') || null,
+          email, password, firstName: data.get('firstName'), lastName: data.get('lastName'), role: data.get('role'), activationCode: activation ? data.get('activationCode') : undefined,
         })
+        setActivation(false)
         setRegister(false)
         form.reset()
         setOk(true)
@@ -42,15 +45,18 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
           : "Votre compte a été créé avec succès. Il est en attente de validation par l'administration.")
       } else {
         setOk(false)
-        enter(await login(String(email), String(password)))
+        const replacement = change ? String(new FormData(form).get('replacement')) : undefined
+        if (change && replacement === password) throw Error('Choisissez un mot de passe différent.')
+        enter(await login(String(email), String(password), replacement))
       }
     } catch (error) {
+      if (error instanceof TemporaryPassword) setChange(true)
       setOk(false)
       const message = (error as Error).message
       set(
         register && message.startsWith('Doublon')
           ? 'Cette adresse email est déjà enregistrée. Si votre demande a déjà été envoyée, patientez le temps de sa validation par un administrateur.'
-          : register && new FormData(form).get('activationCode')
+          : activation
             ? "Vérifiez le code d'activation, votre identité et le profil demandé."
             : message,
       )
@@ -72,7 +78,7 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
           <Theme />
         </div>
         <div>
-          <h1 className={t.heading}>{recover ? 'R\u00e9initialisation' : register ? 'Demande de compte' : s.title}</h1>
+          <h1 className={t.heading}>{recover ? 'R\u00e9initialisation' : activation ? 'Activer mon compte' : register ? 'Demande de compte' : s.title}</h1>
           <p className={t.subtitle}>
             Accédez à votre portail Administrateur, Enseignant ou Élève.
           </p>
@@ -110,9 +116,9 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
               </Field>
             </>
           )}
-          {register && (
-            <Field label="Code d'activation (si préinscrit)">
-              <input className={t.field} name="activationCode" autoComplete="one-time-code" maxLength={64} />
+          {activation && (
+            <Field label="Code remis par la direction">
+              <input className={t.field} name="activationCode" required autoComplete="one-time-code" maxLength={64} />
             </Field>
           )}
           <Field label="Adresse email">
@@ -129,7 +135,7 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
               <input className={t.field} name="code" autoComplete="one-time-code" required />
             </Field>
           )}
-          <Field label={recover ? 'Nouveau mot de passe' : 'Mot de passe'}>
+          <Field label={change ? 'Mot de passe temporaire' : recover ? 'Nouveau mot de passe' : 'Mot de passe'}>
             <div className="relative">
               <input
                 className={t.field}
@@ -149,19 +155,38 @@ export function LoginPage({ enter }: { enter: (s: Session) => void }) {
               </button>
             </div>
           </Field>
-          <Action disabled={busy}>{recover ? 'Modifier le mot de passe' : register ? 'Demander un compte' : 'Se connecter'}</Action>
+          {change && (
+            <Field label="Nouveau mot de passe personnel">
+              <input className={t.field} name="replacement" type="password" minLength={10} maxLength={72}
+                autoComplete="new-password" required />
+            </Field>
+          )}
+          <Action disabled={busy}>{change ? 'Modifier et se connecter' : recover ? 'Modifier le mot de passe' : activation ? 'Activer mon compte' : register ? 'Demander un compte' : 'Se connecter'}</Action>
           <button type="button" disabled={busy} className={t.link} onClick={() => {
             set('')
             setOk(false)
             setRecover(false)
+            setChange(false)
+            setActivation(false)
             setRegister(!register)
           }}>
             {register ? 'Retour à la connexion' : 'Créer un compte'}
           </button>
+          {!register && !recover && !change && (
+            <button className={t.link} type="button" disabled={busy} onClick={() => {
+              set('')
+              setOk(false)
+              setActivation(true)
+              setRegister(true)
+            }}>
+              Activer un dossier préinscrit
+            </button>
+          )}
           {!register && (
             <button className={t.link} type="button" disabled={busy} onClick={() => {
               set('')
               setOk(false)
+              setChange(false)
               setRecover(!recover)
             }}>
               {recover ? 'Retour' : 'Mot de passe oubli\u00e9 ?'}

@@ -218,6 +218,9 @@ class SchoolTest {
         send(delete(root+"niveaux/1"),teacher,"",403);
         send(delete(root+"niveaux/1"),admin,"",409);
         send(delete(root+"utilisateurs/1"),admin,"",400);
+        send(delete(root+"utilisateurs/2/dossier/999999"),admin,"",400);
+        send(delete(root+"utilisateurs/2/dossier/1"),teacher,"",403);
+        send(get(root+"auth/me"),teacher,"",200);
         send(delete(root+"periodes/1"),admin,"",405);
         var level=send(post(root+"niveaux"),admin,"{'nom':'Temporary'}",201);
         String levelPath=root+"niveaux/"+level.get("id");

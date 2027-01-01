@@ -44,9 +44,13 @@ public class AccountController {
             request.firstName(),request.lastName(),request.role()==null?"ELEVE":request.role(),request.activationCode()));
     }
 
+    public record Login(@NotBlank @Email String email,@NotBlank @Size(min=10,max=72) String password,
+                        @Size(min=10,max=72) String newPassword){}
+
     @PostMapping("/login")
-    public Map<String,Object> login(@RequestBody @Valid Credentials input){
-        var response=accounts.login(input);
+    public Map<String,Object> login(@RequestBody @Valid Login input){
+        var response=accounts.login(new Credentials(input.email(),input.password()),input.newPassword());
+        if(response.containsKey("changeRequired")) return response;
         return Map.of("token",response.get("token"),"user",profile((Utilisateur)response.get("user")));
     }
 

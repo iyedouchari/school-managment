@@ -20,10 +20,16 @@ public class EleveService extends CrudService<Eleve,EleveDto> {
     }
 
     @Override
+    protected boolean archived(Eleve profile){
+        return profile.utilisateur==null;
+    }
+
+    @Override
     protected void validate(Utilisateur user,Eleve e,Eleve old,EleveDto input){
+        if(old==null) require(e.utilisateur!=null);
         e.matricule=Matricule.assign(db,"EL",e.utilisateur,
             old==null?null:old.matricule,input.matricule());
         if(old!=null) require(java.util.Objects.equals(e.utilisateur,old.utilisateur));
-        require(db.get(Utilisateur.class,e.utilisateur).role.equals("ELEVE"));
+        if(e.utilisateur!=null) require(db.get(Utilisateur.class,e.utilisateur).role.equals("ELEVE"));
     }
 }

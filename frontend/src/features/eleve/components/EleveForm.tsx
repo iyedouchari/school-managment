@@ -50,6 +50,8 @@ export function Editor({
     inputs.push({ key: 'password', type: 'password', required: true })
   function choices(type: string) {
     let rows = data[type] || []
+    if (!row.id && (type === 'eleves' || type === 'enseignants'))
+      rows = rows.filter(profile => profile.utilisateur != null)
     if (type === 'utilisateurs')
       rows = rows.filter(
         (u) => u.role === (path === 'eleves' ? 'ELEVE' : 'ENSEIGNANT'),

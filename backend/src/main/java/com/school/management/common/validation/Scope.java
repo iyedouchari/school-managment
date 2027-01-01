@@ -33,7 +33,7 @@ public final class Scope {
         teacher=user.role.equals("ENSEIGNANT");
         if(admin) return;
         if(teacher){
-            for(var e:db.all(Enseignant.class)) if(e.utilisateur.equals(user.id)) teachers.add(e.id);
+            for(var e:db.all(Enseignant.class)) if(user.id.equals(e.utilisateur)) teachers.add(e.id);
             for(var a:db.all(Affectation.class)) if(teachers.contains(a.enseignant)){
                 classes.add(a.classe); courses.add(a.id);
             }
@@ -41,7 +41,7 @@ public final class Scope {
                 students.add(i.eleve); registrations.add(i.id);
             }
         } else {
-            for(var e:db.all(Eleve.class)) if(e.utilisateur.equals(user.id)) students.add(e.id);
+            for(var e:db.all(Eleve.class)) if(user.id.equals(e.utilisateur)) students.add(e.id);
             for(var i:db.all(Inscription.class)) if(students.contains(i.eleve)){
                 registrations.add(i.id);
                 if("ACTIVE".equals(i.statut)) classes.add(i.classe);

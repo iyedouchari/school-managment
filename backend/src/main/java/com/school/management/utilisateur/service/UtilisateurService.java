@@ -9,6 +9,12 @@ import com.school.management.utilisateur.dto.UtilisateurDto;
 import com.school.management.utilisateur.entity.Utilisateur;
 import com.school.management.utilisateur.mapper.UtilisateurMapper;
 import com.school.management.utilisateur.repository.UtilisateurRepository;
+import com.school.management.eleve.repository.EleveRepository;
+import com.school.management.enseignant.repository.EnseignantRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import com.school.management.inscription.repository.InscriptionRepository;
+import com.school.management.affectation.repository.AffectationRepository;
 import java.util.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,9 +24,56 @@ import static com.school.management.common.validation.Rules.*;
 @Transactional
 public class UtilisateurService extends CrudService<Utilisateur,UtilisateurDto> {
     private final AuthService accounts;
-    public UtilisateurService(Catalog db,UtilisateurRepository repository,UtilisateurMapper mapper, AuthService accounts){
+    private final InscriptionRepository enrollments;
+    private final AffectationRepository assignments;
+    private final EleveRepository students;
+    private final EnseignantRepository teachers;
+
+    public UtilisateurService(Catalog db,UtilisateurRepository repository,UtilisateurMapper mapper,
+            AuthService accounts,EleveRepository students,EnseignantRepository teachers,
+            InscriptionRepository enrollments,AffectationRepository assignments){
         super(db,repository,mapper);
         this.accounts=accounts;
+        this.enrollments=enrollments;
+        this.assignments=assignments;
+        this.students=students;
+        this.teachers=teachers;
+    }
+
+    @Override
+    public void removeAsAdmin(Utilisateur actor,Long id){
+        removeAccount(actor,id,null);
+    }
+
+    public void removeWithProfile(Utilisateur actor,Long id,Long dossierId){
+        require(dossierId!=null);
+        removeAccount(actor,id,dossierId);
+    }
+
+    private void removeAccount(Utilisateur actor,Long id,Long expectedProfile){
+        allow("ADMIN".equals(actor.role));
+        require(!actor.id.equals(id));
+        db.lock();
+        var account=db.get(Utilisateur.class,id);
+        var student=students.findByUtilisateur(id).orElse(null);
+        var teacher=teachers.findByUtilisateur(id).orElse(null);
+        if(student!=null){
+            require("ELEVE".equals(account.role) && teacher==null);
+            require(expectedProfile==null || student.id.equals(expectedProfile));
+            enrollments.deleteWithoutHistory(student.id);
+            if(enrollments.existsByEleve(student.id)) student.utilisateur=null;
+            else students.delete(student);
+            students.flush();
+        }else if(teacher!=null){
+            require("ENSEIGNANT".equals(account.role));
+            require(expectedProfile==null || teacher.id.equals(expectedProfile));
+            assignments.deleteWithoutHistory(teacher.id);
+            if(assignments.existsByEnseignant(teacher.id)) teacher.utilisateur=null;
+            else teachers.delete(teacher);
+            teachers.flush();
+        }else require(expectedProfile==null);
+        repository.delete(account);
+        repository.flush();
     }
 
     @Override
@@ -29,8 +82,9 @@ public class UtilisateurService extends CrudService<Utilisateur,UtilisateurDto> 
         require(Set.of("ADMIN","ENSEIGNANT","ELEVE").contains(u.role));
         u.email=u.email.strip().toLowerCase(Locale.ROOT);
         require(u.email.matches("[^@\\s]+@[^@\\s]+"));
-        require(db.all(Utilisateur.class).stream().noneMatch(other ->
-            !other.id.equals(u.id) && other.email.equalsIgnoreCase(u.email)));
+        if(db.all(Utilisateur.class).stream().anyMatch(other ->
+                !other.id.equals(u.id) && other.email.equalsIgnoreCase(u.email)))
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
         if(old!=null){
             if(Set.of("EN_ATTENTE","REFUSE","PREINSCRIT").contains(old.statut())){
                 require(!u.actif && old.role.equals(u.role) && old.email.equals(u.email));
@@ -47,11 +101,12 @@ public class UtilisateurService extends CrudService<Utilisateur,UtilisateurDto> 
                 u.prenom=old.prenom;
             }
             if(!old.role.equals(u.role)){
-                require(db.all(Eleve.class).stream().noneMatch(e->e.utilisateur.equals(u.id)));
-                require(db.all(Enseignant.class).stream().noneMatch(e->e.utilisateur.equals(u.id)));
+                require(db.all(Eleve.class).stream().noneMatch(e->u.id.equals(e.utilisateur)));
+                require(db.all(Enseignant.class).stream().noneMatch(e->u.id.equals(e.utilisateur)));
             }
             u.dateModification=java.time.LocalDateTime.now();
             u.hash=old.hash;
+            u.temporaire=old.temporaire;
             boolean changed=!old.email.equals(u.email) || !old.role.equals(u.role) || !old.actif.equals(u.actif);
             u.revision=changed?old.revision+1:old.revision;
             u.resetHash=changed?null:old.resetHash;

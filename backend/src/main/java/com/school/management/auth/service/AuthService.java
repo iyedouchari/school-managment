@@ -76,11 +76,23 @@ public class AuthService implements ApplicationRunner {
         create(c,"ELEVE",false).etat="EN_ATTENTE";
     }
     public Map<String,Object> login(Credentials c){
+        return login(c,null);
+    }
+
+    public Map<String,Object> login(Credentials c,String replacement){
+        if(replacement!=null) catalog.lock();
         var u=users.findByEmailIgnoreCase(c.email().strip().toLowerCase(Locale.ROOT));
         if(c.password().getBytes(java.nio.charset.StandardCharsets.UTF_8).length>72
                 || u==null || !passwords.matches(c.password(),u.hash))
             throw new org.springframework.security.authentication.BadCredentialsException("Identifiants incorrects");
         if(!u.autorise()) throw new LoginDenied(u.statut());
+        if(Boolean.TRUE.equals(u.temporaire)){
+            if(replacement==null) return Map.of("changeRequired",true);
+            require(!passwords.matches(replacement,u.hash));
+            u.hash=hash(replacement);
+            u.temporaire=false;
+            invalidate(u);
+        }else require(replacement==null);
         return Map.of("user",u,"token",jwt.issue(u));
     }
     public static class LoginDenied extends RuntimeException {
@@ -150,7 +162,7 @@ public class AuthService implements ApplicationRunner {
     public Utilisateur current(Jwt token){
         if(token==null || token.getSubject()==null || !token.getSubject().matches("[0-9]{1,18}")) throw unauthorized();
         var u=users.findById(Long.valueOf(token.getSubject())).orElseThrow(this::unauthorized);
-        if(!u.autorise() || !u.revision.toString().equals(token.getClaimAsString("rev"))) throw unauthorized();
+        if(!u.autorise() || Boolean.TRUE.equals(u.temporaire) || !u.revision.toString().equals(token.getClaimAsString("rev"))) throw unauthorized();
         return u;
     }
     
@@ -176,6 +188,7 @@ public class AuthService implements ApplicationRunner {
                 || !passwords.matches(code,user.resetHash))
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         user.hash=hash(password);
+        user.temporaire=false;
         invalidate(user);
     }
 

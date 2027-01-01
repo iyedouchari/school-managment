@@ -1,3 +1,4 @@
+import { CreateAccount } from './CreateAccount'
 import { useState } from 'react'
 import { Editor } from '../../eleve/components/EleveForm'
 import { fields, format, label } from '../../../utils/labels'
@@ -20,8 +21,30 @@ export function Management({
   structure: string[]
 }) {
   const { session, d, refresh, run, busy } = useSchool()
+  const [creating, create] = useState(false)
   const [edit, set] = useState<RecordData | null>(null),
     [q, search] = useState('')
+  const [archives, showArchives] = useState(false)
+  const history = d[path + '-archives'] || []
+  const hasArchives = history.length > 0
+  const viewingArchives = archives && hasArchives
+  const rows = viewingArchives ? history : (d[path + '-actifs'] ?? d[path])
+  const display = viewingArchives ? {
+    ...d,
+    eleves: [...d.eleves, ...d['eleves-archives']],
+    enseignants: [...d.enseignants, ...d['enseignants-archives']],
+  } : d
+  function remove(row: RecordData) {
+    const message = path === 'utilisateurs'
+      ? 'Supprimer définitivement le compte ' + row.email + ' ? ' +
+        (row.role === 'ADMIN' ? '' : 'La fiche et les ' +
+          (row.role === 'ELEVE' ? 'inscriptions' : 'affectations') +
+          ' sans historique seront supprimées. Les données scolaires liées seront archivées.')
+      : 'Supprimer cette ligne de ' + label(path) + ' ?'
+    if (!confirm(message)) return
+    const url = path + '/' + row.id
+    run(() => api(url, session.token, 'DELETE'), 'Suppression effectuée.')
+  }
   const columns = fields(path),
     admin = session.user.role === 'ADMIN'
   return (
@@ -29,11 +52,12 @@ export function Management({
       <div className="flex justify-between">
         <h1 className={t.heading}>{label(path)}</h1>
         {admin && (
-          <Action icon="add" onClick={() => set({})}>
+          <Action icon="add" onClick={() => path === 'utilisateurs' ? create(true) : set({})}>
             Ajouter
           </Action>
         )}
       </div>
+      {creating && <CreateAccount close={() => create(false)} />}
       {structure.includes(path) && (
         <nav className="flex flex-wrap gap-2">
           {structure.map((x) => (
@@ -48,21 +72,27 @@ export function Management({
         </nav>
       )}
       <Panel>
+        {hasArchives && (
+          <label className="flex items-center gap-2">
+            <input type="checkbox" checked={archives} onChange={e => showArchives(e.target.checked)} />
+            Archives des comptes supprimés
+          </label>
+        )}
         <Search q={q} set={search} />
         <Table
           i={4}
           headers={[...columns.map((f) => label(f.key)), '']}
-          rows={d[path]
+          rows={rows
             .map((r) => ({
               r,
-              cells: columns.map((f) => format(d, f.type, r[f.key])),
+              cells: columns.map((f) => format(display, f.type, r[f.key])),
             }))
             .filter(({ cells }) =>
               cells.join(' ').toLowerCase().includes(q.toLowerCase()),
             )
             .map(({ r, cells }) => [
               ...cells,
-              admin &&
+              admin && !viewingArchives &&
                 !(path === 'utilisateurs' && r.id === session.user.id) && (
                   <div className="flex gap-2 whitespace-nowrap">
                     <Action outline className="whitespace-nowrap shrink-0" onClick={() => set(r)}>Modifier</Action>
@@ -78,10 +108,7 @@ export function Management({
                       </Action>
                     )}
                     {!['annees-scolaires', 'periodes'].includes(path) && (
-                      <Action outline className="whitespace-nowrap shrink-0" disabled={busy} onClick={() => {
-                        if (!confirm('Supprimer cette ligne de ' + label(path) + ' ?')) return
-                        run(() => api(path + '/' + r.id, session.token, 'DELETE'), 'Suppression effectu\u00e9e.')
-                      }}>
+                      <Action outline className="whitespace-nowrap shrink-0" disabled={busy} onClick={() => remove(r)}>
                         Supprimer
                       </Action>
                     )}

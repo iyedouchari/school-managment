@@ -139,7 +139,7 @@ public class DashboardService {
         Map<Long,String> result=new HashMap<>();
         for(var id:scope.students){
             var e=db.get(Eleve.class,id);
-            result.put(id,db.get(Utilisateur.class,e.utilisateur).email);
+            if(e.utilisateur!=null) result.put(id,db.get(Utilisateur.class,e.utilisateur).email);
         }
         return result;
     }

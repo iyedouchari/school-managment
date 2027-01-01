@@ -7,7 +7,7 @@ import jakarta.persistence.*;
 @Table(name="ELEVE")
 public class Eleve extends Row {
     @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
-    @Column(name="UTILISATEUR_ID", nullable=false) public Long utilisateur;
+    @Column(name="UTILISATEUR_ID") public Long utilisateur;
     @Column(name="MATRICULE", nullable=false, length=30) public String matricule;
     @Column(name="NOM", nullable=false, length=100) public String nom;
     @Column(name="PRENOM", nullable=false, length=100) public String prenom;

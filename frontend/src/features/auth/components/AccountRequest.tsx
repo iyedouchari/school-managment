@@ -1,4 +1,4 @@
-import { login as signIn } from '../api/authApi'
+import { login as signIn, TemporaryPassword } from '../api/authApi'
 import { useState, type FormEvent } from 'react'
 import { GraduationCap, ArrowRight } from 'lucide-react'
 import { api, type Session } from '../../../api/axiosClient'
@@ -11,10 +11,12 @@ export const brand = (
   </div>
 )
 export function Auth({ login }: { login: (s: Session) => void }) {
+  const [change, setChange] = useState(false)
   const [register, toggle] = useState(location.pathname === '/inscription')
   const [msg, set] = useState('')
   const [busy, busySet] = useState(false)
   function switchPage(next: boolean) {
+    setChange(false)
     toggle(next)
     set('')
     history.replaceState({}, '', next ? '/inscription' : '/login')
@@ -29,8 +31,10 @@ export function Auth({ login }: { login: (s: Session) => void }) {
         switchPage(false)
         set(result.status === 'ACTIVE' ? "Compte activé. Vous pouvez vous connecter."
           : "Votre compte a été créé avec succès. Il est en attente de validation par l'administration.")
-      } else login(await signIn(String(body.email), String(body.password)))
+      } else login(await signIn(String(body.email), String(body.password),
+        change ? String(body.replacement) : undefined))
     } catch (err) {
+      if (err instanceof TemporaryPassword) setChange(true)
       set((err as Error).message)
     } finally {
       busySet(false)
@@ -92,7 +96,6 @@ export function Auth({ login }: { login: (s: Session) => void }) {
           <label>Prénom<input name="firstName" required maxLength={100} /></label>
           <label>Nom<input name="lastName" required maxLength={100} /></label>
           <label>Profil<select name="role"><option value="ELEVE">Élève</option><option value="ENSEIGNANT">Enseignant</option></select></label>
-          <label>Code d'activation (si préinscrit)<input name="activationCode" maxLength={64} /></label>
         </>}
         <label>
           Adresse e-mail
@@ -116,6 +119,9 @@ export function Auth({ login }: { login: (s: Session) => void }) {
             autoComplete={register ? 'new-password' : 'current-password'}
           />
         </label>
+        {change && <label>Nouveau mot de passe personnel
+          <input name="replacement" type="password" minLength={10} maxLength={72} required autoComplete="new-password" />
+        </label>}
         {msg && <p role="status">{msg}</p>}
         <Button disabled={busy}>
           {register ? 'Envoyer ma demande' : 'Se connecter'}

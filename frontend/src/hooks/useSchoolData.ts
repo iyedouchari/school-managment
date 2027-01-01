@@ -1,7 +1,7 @@
 import { dashboardSchema, summarySchema } from '../features/dashboard/schemas/dashboard.schema'
 import { useQueryClient } from '@tanstack/react-query'
 import { listUtilisateur } from '../features/utilisateur/api/utilisateurApi'
-import { api, type Session, type Data } from '../api/axiosClient'
+import { api, collection, type Session, type Data } from '../api/axiosClient'
 import { listEleve } from '../features/eleve/api/eleveApi'
 import { listEnseignant } from '../features/enseignant/api/enseignantApi'
 import { listAnneeScolaire } from '../features/anneeScolaire/api/anneeScolaireApi'
@@ -43,6 +43,7 @@ export function useSchoolData(session: Session) {
   const client = useQueryClient()
   return async () => {
     const result: Data = {}
+    await client.invalidateQueries({ queryKey: ['school', session.user.id], refetchType: 'none' })
     await Promise.all(
       Object.entries(loaders).map(async ([path, load]) => {
         result[path] = await client.fetchQuery({
@@ -51,8 +52,23 @@ export function useSchoolData(session: Session) {
         })
       }),
     )
-    if (session.user.role === 'ADMIN')
+    if (session.user.role === 'ADMIN') {
       result.utilisateurs = await listUtilisateur(session.token)
+      const [students, teachers] = await Promise.all([
+        collection(session.token, 'eleves/archives'),
+        collection(session.token, 'enseignants/archives'),
+      ])
+      result['eleves-archives'] = students
+      result['enseignants-archives'] = teachers
+      const studentIds = new Set(students.map(s => s.id))
+      const teacherIds = new Set(teachers.map(t => t.id))
+      for (const [path, ids, key] of [
+        ['inscriptions', studentIds, 'eleve'], ['affectations', teacherIds, 'enseignant'],
+      ] as const) {
+        result[path + '-actifs'] = result[path].filter(row => !ids.has(row[key]))
+        result[path + '-archives'] = result[path].filter(row => ids.has(row[key]))
+      }
+    }
     result.dashboard = [dashboardSchema.parse(await api('me/dashboard', session.token))]
     result.rendus = renduSchema.array().parse(await api('rendus', session.token)) as unknown as Data[string]
     if (session.user.role === 'ELEVE')

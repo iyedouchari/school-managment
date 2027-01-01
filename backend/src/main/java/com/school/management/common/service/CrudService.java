@@ -31,13 +31,25 @@ public abstract class CrudService<E extends Row,D> {
         this.mapper=mapper;
     }
 
+    protected boolean archived(E row){ return false; }
+
+    @Transactional(readOnly=true)
+    public List<D> archivedProfiles(Utilisateur user,int page,int size){
+        allow("ADMIN".equals(user.role));
+        return page(user,"",page,size,true);
+    }
+
     @Transactional(readOnly=true)
     public List<D> list(Utilisateur user,String query,int page,int size){
+        return page(user,query,page,size,false);
+    }
+
+    private List<D> page(Utilisateur user,String query,int page,int size,boolean history){
         require(page>=0 && size>0 && size<=500);
         var scope=new Scope(db,user);
         String q=query.toLowerCase(Locale.ROOT);
         return repository.findAll(Sort.by("id")).stream()
-            .filter(scope::read).map(mapper::toDto)
+            .filter(scope::read).filter(r -> archived(r)==history).map(mapper::toDto)
             .filter(dto->q.isBlank() || dto.toString().toLowerCase(Locale.ROOT).contains(q))
             .skip((long)page*size).limit(size).toList();
     }

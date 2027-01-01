@@ -30,6 +30,9 @@ public class Utilisateur extends Row {
     @Column(name="ROLE", nullable=false, length=20) public String role;
     @Convert(converter=com.school.management.common.entity.OuiNon.class)
     @Column(name="ACTIF", nullable=false) public Boolean actif;
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Convert(converter=com.school.management.common.entity.OuiNon.class)
+    @Column(name="MDP_TEMPORAIRE",nullable=false) public Boolean temporaire=false;
     @org.hibernate.annotations.JdbcTypeCode(java.sql.Types.NUMERIC)
     @com.fasterxml.jackson.annotation.JsonIgnore
     @Column(name="REVISION", nullable=false) public Integer revision;

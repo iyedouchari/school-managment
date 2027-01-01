@@ -20,10 +20,16 @@ public class EnseignantService extends CrudService<Enseignant,EnseignantDto> {
     }
 
     @Override
+    protected boolean archived(Enseignant profile){
+        return profile.utilisateur==null;
+    }
+
+    @Override
     protected void validate(Utilisateur user,Enseignant e,Enseignant old,EnseignantDto input){
+        if(old==null) require(e.utilisateur!=null);
         e.matricule=Matricule.assign(db,"ENS",e.utilisateur,
             old==null?null:old.matricule,input.matricule());
         if(old!=null) require(java.util.Objects.equals(e.utilisateur,old.utilisateur));
-        require(db.get(Utilisateur.class,e.utilisateur).role.equals("ENSEIGNANT"));
+        if(e.utilisateur!=null) require(db.get(Utilisateur.class,e.utilisateur).role.equals("ENSEIGNANT"));
     }
 }

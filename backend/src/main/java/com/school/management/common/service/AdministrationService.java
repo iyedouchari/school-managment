@@ -188,6 +188,7 @@ public class AdministrationService {
     }
 
     private void syncAccount(JsonNode body,Long uid,String[] name){
+        if(uid==null) return;
         var user=db.get(Utilisateur.class,uid);
         String email=text(body,"email");
         if(email!=null){
@@ -528,6 +529,7 @@ public class AdministrationService {
     }
 
     private void profile(Map<String,Object> data,Long id){
+        if(id==null){ data.put("status","SANS_COMPTE"); return; }
         var u=db.get(Utilisateur.class,id);
         data.put("utilisateurId",id);
         data.put("email",u.email);

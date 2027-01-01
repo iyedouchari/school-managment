@@ -89,10 +89,10 @@ echo [OK] Connexion Oracle EDUGESTION_DEV verifiee.
 
 :: 4. Recompile automatically only when Java or React sources changed or build is missing
 set "BUILD_BE=0"
-powershell -NoProfile -Command "$jar='%ROOT%backend\target\school-managment-1.1.0.jar'; if(!(Test-Path $jar)){exit 1}; $jt=(Get-Item $jar).LastWriteTime; $newer=Get-ChildItem '%ROOT%backend\src','%ROOT%backend\pom.xml' -Recurse -File | Where-Object {$_.LastWriteTime -gt $jt} | Select-Object -First 1; if($newer){exit 1}else{exit 0}" >nul 2>&1
+powershell -NoProfile -Command "$jar='%ROOT%backend\target\school-managment-1.1.0.jar'; if(!(Test-Path $jar)){exit 1}; Add-Type -AssemblyName System.IO.Compression.FileSystem; try{$zip=[IO.Compression.ZipFile]::OpenRead($jar); $reader=[IO.StreamReader]::new($zip.GetEntry('META-INF/MANIFEST.MF').Open()); if($reader.ReadToEnd() -notmatch '(?m)^Main-Class: \S+'){exit 1}}catch{exit 1}finally{if($reader){$reader.Dispose()}; if($zip){$zip.Dispose()}}; $jt=(Get-Item $jar).LastWriteTime; $newer=Get-ChildItem '%ROOT%backend\src','%ROOT%backend\pom.xml' -Recurse -File | Where-Object {$_.LastWriteTime -gt $jt} | Select-Object -First 1; if($newer){exit 1}else{exit 0}" >nul 2>&1
 if errorlevel 1 set "BUILD_BE=1"
 if "%BUILD_BE%"=="1" (
-  echo [INFO] Sources Java modifiees ou JAR absent - compilation du backend...
+  echo [INFO] Sources Java modifiees ou JAR absent ou invalide - compilation du backend...
   pushd "%ROOT%backend"
   call mvnw.cmd -o package -DskipTests
   if errorlevel 1 ( popd & pause & exit /b 1 )
